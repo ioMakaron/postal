@@ -2,7 +2,18 @@ extends Node3D
 const Paper=preload("res://paper.gd")
 const Archive=preload("res://archive.gd")
 var save_path:="user://shift_v1.dat"
+var balance_assist:=false
+var settings_path:="user://graphics_settings.cfg"
 var sensitivity:=.003
+var graphics_quality:=1
+var render_scale:=1.0
+var gameplay_fov:=68.0
+var camera_distance:=5.0
+var shoulder:=1.0
+var photo_mode:=false
+var photo_yaw:=0.0
+var photo_distance:=5.0
+var prior_pitch:=0.0
 var selected:=-1
 var card:PanelContainer
 var orbit:=PI+.3
@@ -37,6 +48,7 @@ var ip:=LineEdit.new()
 var hud:=Label.new()
 var note:=""
 func _ready()->void:
+	load_settings()
 	add_child(field)
 	for i in 2:
 		var c:=Courier.new()
@@ -117,7 +129,9 @@ func joined(id:int)->void:
 		enable_guest(true)
 func left(id:int)->void:
 	if id==guest:
-		if players[1].seat>=0:bike.exit_seat(players[1])
+		var guest_player:=players[1]
+		if guest_player.seat>=0 or guest_player.carried_by>=0:
+			guest_player.stand_at(guest_player.position)
 		depot.release(1)
 		for b in depot.boxes:
 			if b.place==1:depot.discard(1,b)
@@ -163,19 +177,81 @@ func play(mode:String)->void:
 		b.replica=local==1
 		b.locate(b.place,b.slot)
 	field.visible=true
-	var environment:Environment=field.get_child(0).environment
-	environment.background_color=Color("a3cada")
-	field.sun.light_energy=.68
-	field.sun.rotation_degrees=Vector3(-45,-33,0)
+	field.configure_world_light()
+	apply_graphics()
 	hud.visible=true
-	cam.fov=68
-	arm.spring_length=5
+	cam.fov=gameplay_fov
+	arm.spring_length=camera_distance
 	arm.rotation.x=-.21
 	cam.h_offset=0
 	active=true
 	menu("")
+func load_settings()->void:
+	var settings:=ConfigFile.new()
+	if settings.load(settings_path)!=OK:return
+	balance_assist=settings.get_value("gameplay","balance_assist",false)==true
+	var quality:Variant=settings.get_value("graphics","quality",1)
+	var scale:Variant=settings.get_value("graphics","scale",1.0)
+	var fov:Variant=settings.get_value("camera","fov",68.0)
+	var mouse:Variant=settings.get_value("camera","sensitivity",.003)
+	if quality is int:graphics_quality=clampi(quality,0,3)
+	if scale is float and is_finite(scale):render_scale=clampf(scale,.65,1.0)
+	if fov is float and is_finite(fov):gameplay_fov=clampf(fov,60.0,84.0)
+	if mouse is float and is_finite(mouse):sensitivity=clampf(mouse,.0015,.006)
+
+func save_settings()->void:
+	var settings:=ConfigFile.new()
+	settings.set_value("gameplay","balance_assist",balance_assist)
+	settings.set_value("graphics","quality",graphics_quality)
+	settings.set_value("graphics","scale",render_scale)
+	settings.set_value("camera","fov",gameplay_fov)
+	settings.set_value("camera","sensitivity",sensitivity)
+	if settings.save(settings_path)!=OK:note="Ошибка сохранения настроек"
+
+func switch_renderer()->void:
+	if active:return
+	var current:=RenderingServer.get_current_rendering_method()
+	var target:="gl_compatibility" if current=="forward_plus" else "forward_plus"
+	var args:=PackedStringArray(["--rendering-method",target])
+	if OS.has_feature("editor"):args.append_array(["--path",ProjectSettings.globalize_path("res://")])
+	OS.set_restart_on_exit(true,args)
+	get_tree().quit()
+
+func apply_graphics()->void:
+	get_viewport().scaling_3d_scale=render_scale
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X,Viewport.MSAA_4X][graphics_quality]
+	if active or field.visible:field.apply_graphics_quality(graphics_quality)
+
 func menu(which:String)->void:
+	if photo_mode and which!="":set_photo_mode(false)
 	card.get_parent().open_page(which)
+
+func set_photo_mode(enabled:bool)->void:
+	if enabled and (not active or page!=""):return
+	if photo_mode==enabled:return
+	photo_mode=enabled
+	if enabled:
+		clear_controls()
+		photo_yaw=yaw
+		photo_distance=camera_distance
+		prior_pitch=arm.rotation.x
+	else:
+		arm.rotation.x=prior_pitch
+	card.get_parent().gauges.visible=not enabled
+	hud.visible=false
+
+func capture_photo(directory:="user://photos")->String:
+	if not photo_mode:return ""
+	await RenderingServer.frame_post_draw
+	if not photo_mode:return ""
+	if DirAccess.make_dir_recursive_absolute(directory)!=OK:
+		note="Не удалось создать каталог фотографий"
+		return ""
+	var path:=directory.path_join("postal-%d-%d.png"%[int(Time.get_unix_time_from_system()),Time.get_ticks_msec()])
+	var result:=get_viewport().get_texture().get_image().save_png(path)
+	note="Фотография сохранена: "+path.get_file() if result==OK else "Ошибка записи фотографии"
+	return path if result==OK else ""
+
 func state()->Array:
 	return [players[0].state(),players[1].state(),depot.state(),bike.state()]
 func save_world()->void:
@@ -198,36 +274,147 @@ func load_world()->void:
 	bike.last=bike.linear_velocity
 	yaw=players[0].rotation.y
 	note="Смена восстановлена"
-const SECOND_KEYS:={KEY_ENTER:KEY_E,KEY_KP_ENTER:KEY_E,KEY_PERIOD:KEY_F,KEY_COMMA:KEY_G,KEY_SLASH:KEY_T,KEY_BACKSLASH:KEY_V,KEY_P:KEY_SPACE}
+const Focus=preload("res://interaction.gd")
+const SECOND_KEYS:={KEY_ENTER:KEY_E,KEY_KP_ENTER:KEY_E,KEY_PERIOD:KEY_F,KEY_COMMA:KEY_G,KEY_SLASH:KEY_T,KEY_P:KEY_SPACE}
+var lift_time:=[0.0,0.0]
+var balance_buttons:=0
+
+func clear_controls()->void:
+	balance_buttons=0
+	lift_time.fill(0.0)
+
+func _notification(what:int)->void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:clear_controls()
+
+func options(i:int)->Focus:
+	var pull:=pressed(KEY_S) if i==local else second_pressed(KEY_DOWN)
+	var side:=pressed(KEY_CTRL) if i==local else 0
+	return Focus.new(self,i,pull!=0,side!=0)
+
+func use_key(i:int,key:int,pressed_now:bool)->void:
+	if not pressed_now:
+		if key==KEY_E:lift_time[i]=0.0
+		return
+	var choice:=options(i)
+	if key==KEY_E and choice.primary==Focus.LIFT:
+		lift_time[i]=.001
+		return
+	use_choice(i,choice,choice.primary if key==KEY_E else choice.secondary)
+
+func update_lift(i:int,dt:float)->void:
+	if lift_time[i]<=0:return
+	var choice:=options(i)
+	if choice.primary!=Focus.LIFT:
+		lift_time[i]=0.0
+		return
+	lift_time[i]+=dt
+	if lift_time[i]>=Focus.LIFT_SECONDS:
+		lift_time[i]=0.0
+		use_choice(i,choice,Focus.LIFT)
+
+func use_choice(i:int,choice:Focus,command:int)->void:
+	if command==Focus.NONE:return
+	if command==Focus.ORDERS:
+		if i==local:menu("Заказы")
+		return
+	if local==0:interact(i,command,choice.target)
+	elif connected():request_use.rpc_id(1,command,choice.target)
+
+@rpc("any_peer","reliable")
+func request_use(command:int,target:int)->void:
+	if not multiplayer.is_server() or guest!=multiplayer.get_remote_sender_id() or tick-last_action<3:return
+	last_action=tick
+	interact(1,command,target)
+
+func interact(i:int,command:int,target:int)->void:
+	var choice:=Focus.new(self,i,command==Focus.PULL,target==2)
+	if choice.target!=target or command not in [choice.primary,choice.secondary]:return
+	var c:=players[i]
+	var partner:=players[1-i]
+	match command:
+		Focus.GRAB,Focus.RELEASE:depot.grab(i)
+		Focus.PACK:pack_load(i)
+		Focus.LOW_GRIP,Focus.HIGH_GRIP:depot.change_grip(i)
+		Focus.REST:action(i,KEY_Z)
+		Focus.RIDE:bike.board(c,target)
+		Focus.EXIT:bike.exit_seat(c)
+		Focus.LOAD,Focus.UNLOAD:bike.interact(i,KEY_C)
+		Focus.RIGHT_BIKE:bike.interact(i,KEY_Y)
+		Focus.REFUEL:bike.interact(i,KEY_U)
+		Focus.PUSH,Focus.PULL:
+			if target<0:
+				bike.interact(i,KEY_H if command==Focus.PULL else KEY_B)
+			else:
+				var box:=depot.boxes[target]
+				var axis:=(box.position-c.position).slide(Vector3.UP).normalized()
+				box.nudge(-axis if command==Focus.PULL else axis,12)
+		Focus.SHOVE,Focus.TUG:
+			var axis:=(partner.position-c.position).slide(Vector3.UP).normalized()
+			partner.force=axis*(-6 if command==Focus.TUG else 8)
+		Focus.LIFT:
+			partner.reset_movement()
+			partner.carried_by=i
+			partner.collision_layer=0
+		Focus.LOWER:partner.stand_at(partner.position)
+		Focus.GET_OFF:c.stand_at(c.position)
+
 func _unhandled_input(e:InputEvent)->void:
 	if not active:return
-	if duo and page not in ["Блокнот","Пауза"] and e is InputEventKey and e.pressed and not e.echo and SECOND_KEYS.has(e.physical_keycode):
-		action(1,SECOND_KEYS[e.physical_keycode])
-		return
 	if e.is_action_pressed("ui_cancel"):
-		menu("Пауза" if page=="" else "")
+		if photo_mode:set_photo_mode(false)
+		else:menu("Пауза" if page=="" else "")
 		return
 	if page!="":
 		if page in ["Экипировка","Ведомость"] and e is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):orbit-=e.relative.x*.01
 		return
 	if e is InputEventMouseMotion:
-		yaw-=e.relative.x*sensitivity
+		if photo_mode:photo_yaw-=e.relative.x*sensitivity
+		else:yaw-=e.relative.x*sensitivity
 		arm.rotation.x=clampf(arm.rotation.x-e.relative.y*sensitivity,-1.2,.45)
-	if e is InputEventMouseButton and e.pressed:
-		if e.button_index==4:arm.spring_length=maxf(2,arm.spring_length-.45)
-		if e.button_index==5:arm.spring_length=minf(12,arm.spring_length+.45)
-	if e is InputEventKey and e.pressed and not e.echo:
-		if e.physical_keycode==KEY_N:menu("Блокнот")
+	if e is InputEventMouseButton:
+		if not photo_mode and e.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+			var bit:=4 if e.button_index==MOUSE_BUTTON_LEFT else 8
+			if e.pressed:balance_buttons|=bit
+			else:balance_buttons&=~bit
+			return
+		if not e.pressed:return
+		var zoom:=float(int(e.button_index==5)-int(e.button_index==4))*.45
+		if photo_mode:photo_distance=clampf(photo_distance+zoom,1.8,18.0)
+		else:camera_distance=clampf(camera_distance+zoom,2.0,12.0)
+	if e is InputEventKey and not e.echo:
+		var key:int=e.physical_keycode
+		if not photo_mode:
+			if key in [KEY_E,KEY_F]:
+				use_key(local,key,e.pressed)
+				return
+			if duo and SECOND_KEYS.has(key):
+				var second:int=SECOND_KEYS[key]
+				if second in [KEY_E,KEY_F]:use_key(1,second,e.pressed)
+				elif e.pressed:action(1,second)
+				return
+		if not e.pressed:return
+		if key==KEY_F5:set_photo_mode(not photo_mode)
+		elif photo_mode:
+			if e.physical_keycode==KEY_F9:capture_photo()
+			return
+		elif e.physical_keycode==KEY_F4:shoulder=-shoulder
+		elif e.physical_keycode==KEY_N:menu("Блокнот")
 		elif e.physical_keycode==KEY_K:menu("Карта")
-		elif e.physical_keycode==KEY_L:menu("Связь")
+		elif e.physical_keycode==KEY_L and not duo:menu("Связь")
 		elif e.physical_keycode==KEY_F2:menu("Снабжение")
 		elif e.physical_keycode==KEY_TAB:menu("Ведомость")
 		elif e.physical_keycode==KEY_O:menu("Заказы")
 		elif e.physical_keycode==KEY_I:menu("Квитанции")
 		elif OS.is_debug_build() and e.physical_keycode==KEY_F1:debug_on=not debug_on
 		elif OS.is_debug_build() and local==0 and e.physical_keycode==KEY_F6:bike.recover()
-		elif e.physical_keycode==KEY_E and players[local].held<0 and depot.nearest(local)<0 and players[local].position.distance_to(Vector3(-3,0,2))<4.5:menu("Заказы")
-		else:act(e.physical_keycode)
+		elif key in [KEY_SPACE,KEY_G,KEY_T,KEY_X,KEY_1,KEY_2]:
+			act(key)
+func pack_load(i:int)->void:
+	if depot.auto_pack(i):return
+	var text:="Нет безопасной укладки. Груз остался на месте."
+	if i==local:note=text
+	elif guest:receive_signal.rpc_id(guest,text)
+
 func act(key:int)->void:
 	if local==0:action(0,key)
 	elif connected():
@@ -255,21 +442,12 @@ func send_signal(i:int,phone:bool)->void:
 
 func action(i:int,key:int)->void:
 	var c:=players[i]
-	if c.down>0:return
+	if c.down>0 or c.carried_by>=0:return
 	var other:=players[1-i]
-	if c.carried_by>=0:
-		c.carried_by=-1
-		c.collision_layer=2
-		return
-	if key==KEY_M and other.visible and c.seat<0 and c.held<0 and other.seat<0:
-		if other.carried_by==i:
-			other.carried_by=-1
-			other.collision_layer=2
+	if other.carried_by==i:
+		if key==KEY_T:
+			other.stand_at(other.position)
 			other.force=-c.basis.z*6+Vector3.UP*4
-		elif c.position.distance_to(other.position)<2.5:
-			depot.release(1-i)
-			other.carried_by=i
-			other.collision_layer=0
 		return
 	if key in [800,801] and depot.jobs[key-800]==1:depot.jobs[key-800]=3
 	if key in [825,826]:
@@ -301,20 +479,20 @@ func action(i:int,key:int)->void:
 	if c.seat>=0:return
 	if key==KEY_SPACE:c.jump=true
 	if key==KEY_E:
-		if c.position.distance_to(Vector3(-3,0,2))<4.5 and c.held<0 and depot.nearest(i)<0:
+		if field.can_order(c.position) and c.held<0 and depot.nearest(i)<0:
 			if i==local:menu("Заказы")
 		else:depot.grab(i)
-	if key==KEY_F:depot.auto_pack(i)
+	if key==KEY_F:pack_load(i)
 	if key==KEY_T:
 		if c.held>=0:c.motion.signal_pose("Toss")
 		depot.release(i,true)
 	if key==KEY_G:depot.drop(i)
 	if key==KEY_X:c.turn+=PI/2
-	if key in [KEY_1,KEY_2]:depot.accept(i,key-KEY_1)
-	if key in [KEY_B,KEY_H]:
-		var k:=depot.nearest(i)
-		if other.visible and other.position.distance_to(c.position)<2.1:other.force=-c.basis.z*8
-		elif k>=0:depot.boxes[k].apply_central_impulse(-c.basis.z*(32 if key==KEY_H else 14))
+	if key in [KEY_1,KEY_2]:
+		var index:=key-KEY_1
+		var available:bool=depot.jobs[index]==0
+		depot.accept(i,index)
+		if i==local and available and depot.jobs[index]==1 and field.is_inside_post(c.position):note="Груз выдан на погрузочной площадке"
 	if key>=1000 and key<1200:
 		var id:=floori((key-1000)/12.0)
 		var s:=(key-1000)%12
@@ -339,10 +517,42 @@ func control(v:Vector2,r:float,f:int)->void:
 		last_input=tick
 		players[1].move=v.limit_length()
 		players[1].yaw=wrapf(r,-PI,PI)
-		players[1].flags=f&15
+		players[1].flags=f&31
 # Send small datagrams. Drop incomplete snapshots instead of mixing ticks.
+func network_state()->Array:
+	# Keep transient contacts out of shift saves. Restoring a shift releases hands.
+	var frame:=state()
+	for i in 2:
+		var c:=players[i]
+		var anchor:Vector3=depot.boxes[c.held].anchor(i) if c.held>=0 else Vector3.ZERO
+		frame[i].append_array([anchor,c.low_grip,c.grip_fraction,c.pitch_load,c.footing,c.stumble,c.flags,c.is_on_floor(),c.hold_facing])
+	return frame
+
+func apply_network_state(frame:Array)->void:
+	depot.apply(frame[2],.34)
+	bike.apply(frame[3],.34)
+	for i in 2:
+		var c:=players[i]
+		var s:Array=frame[i]
+		var old:=c.held
+		c.apply(s,.34)
+		if old>=0 and old!=c.held:depot.boxes[old].grips.erase(i)
+		if s.size()<23:continue
+		c.low_grip=s[15]
+		c.grip_fraction=s[16]
+		c.pitch_load=s[17]
+		c.footing=s[18]
+		c.stumble=s[19]
+		if i!=local:c.flags=s[20]
+		c.remote_floor=s[21]
+		c.hold_facing=s[22]
+		if c.held>=0:
+			var box:=depot.boxes[c.held]
+			box.grips[i]=s[14]
+			box.grip_depth[i]=c.grip_fraction
+
 func send_snapshot()->void:
-	var data:=var_to_bytes(state())
+	var data:=var_to_bytes(network_state())
 	for offset in range(0,data.size(),SNAPSHOT_PART):
 		var end:=mini(offset+SNAPSHOT_PART,data.size())
 		snapshot.rpc_id(guest,tick,offset,end==data.size(),data.slice(offset,end))
@@ -360,7 +570,7 @@ func snapshot(frame:int,offset:int,last:bool,data:PackedByteArray)->void:
 func second_pressed(key:int)->int:
 	return int(page not in ["Блокнот","Пауза"] and Input.is_physical_key_pressed(key))
 func pressed(key:int)->int:
-	return int(page=="" and Input.is_physical_key_pressed(key))
+	return int(page=="" and not photo_mode and Input.is_physical_key_pressed(key))
 func _physics_process(dt:float)->void:
 	if not active:
 		if page=="Главная":players[0].animate(dt)
@@ -370,9 +580,13 @@ func _physics_process(dt:float)->void:
 	if not delivery_test and smoke!="" and tick%60==0:print("net ",multiplayer.get_unique_id()," ",connected()," ",multiplayer.get_peers())
 	var me:=players[local]
 	me.move=Vector2(pressed(KEY_D)-pressed(KEY_A),pressed(KEY_S)-pressed(KEY_W)).limit_length()
-	me.flags=pressed(KEY_SHIFT)+2*pressed(KEY_CTRL)+4*pressed(KEY_Q)+8*pressed(KEY_R)
+	me.flags=pressed(KEY_SHIFT)+2*pressed(KEY_CTRL)+int(balance_assist)*Courier.ASSIST
+	if page=="" and not photo_mode and me.seat<0:me.flags|=balance_buttons
+	update_lift(local,dt)
 	me.yaw=yaw
 	if duo:
+		update_lift(1,dt)
+		players[1].flags=4*second_pressed(KEY_Q)+8*second_pressed(KEY_R)+int(balance_assist)*Courier.ASSIST
 		players[1].move=Vector2(second_pressed(KEY_RIGHT)-second_pressed(KEY_LEFT),second_pressed(KEY_DOWN)-second_pressed(KEY_UP)).limit_length()
 		players[1].yaw+=dt*2*(second_pressed(KEY_J)-second_pressed(KEY_L))
 	if delivery_test:delivery_test.step(self)
@@ -381,36 +595,43 @@ func _physics_process(dt:float)->void:
 	if local==1:
 		if connected() and tick%2==0:control.rpc_id(1,me.move,yaw,me.flags)
 		if frames.size():
-			for i in 2:players[i].apply(frames[i],.34)
-			depot.apply(frames[2],.34)
-			bike.apply(frames[3],.34)
+			apply_network_state(frames)
 	else:
-		if not duo and tick-last_input>24:players[1].move=Vector2.ZERO
+		if not duo and tick-last_input>24:
+			players[1].move=Vector2.ZERO
+			players[1].flags&=Courier.ASSIST
 		for c in players:
-			if c.visible:
-				if c.carried_by>=0:
-					var helper:=players[c.carried_by]
-					if helper.down>0 or not helper.visible:
-						c.carried_by=-1
-						c.collision_layer=2
-					else:
-						c.transform=helper.transform.translated_local(Vector3(0,.74,-.85))
-						c.stamina=minf(100,c.stamina+dt*6)
-				c.step(dt,field)
+			if c.visible:c.step(dt,field)
+		# Follow the helper's current pose regardless of player order.
+		for c in players:
+			if not c.visible or c.carried_by<0:continue
+			var helper:=players[c.carried_by]
+			if helper.down>0 or not helper.visible:
+				c.stand_at(c.position)
+			else:
+				c.transform=helper.transform.translated_local(Vector3(0,.74,-.85))
+				c.stamina=minf(100,c.stamina+dt*6)
 		depot.update(dt)
 		bike.step(dt)
 		if guest and tick%3==0:send_snapshot()
 	for c in players:
 		if c.visible:c.animate(dt)
+	field.update_water_visuals(dt,players,depot.boxes,bike)
 	for box in depot.boxes:
 		if box.place in [0,1]:
-			box.visual.global_transform=players[box.place].motion.pack_pose(Depot.OFF[box.slot])
-	pivot.position=pivot.position.lerp(me.position+Vector3.UP*1.35,dt*12)
-	pivot.rotation.y=orbit if page in ["Экипировка","Ведомость"] else yaw
-	cam.h_offset=-.52 if page in ["Экипировка","Ведомость"] else 0.0
-	if page in ["Экипировка","Ведомость"]:arm.spring_length=3.4
+			box.visual.global_transform=players[box.place].motion.pack_pose(Depot.OFF[box.slot],box.spec.size.z*.5)
+	var inventory:=page in ["Экипировка","Ведомость"]
+	var target_height:=1.35+clampf(me.moment.y/180.0,0.0,.38)
+	pivot.position=pivot.position.lerp(me.position+Vector3.UP*target_height,clampf(dt*12.0,0,1))
+	var target_yaw:=orbit if inventory else (photo_yaw if photo_mode else yaw)
+	pivot.rotation.y=lerp_angle(pivot.rotation.y,target_yaw,clampf(dt*15.0,0,1))
+	var side_offset:=-.52 if inventory else (0.0 if photo_mode else shoulder*.38)
+	cam.h_offset=lerpf(cam.h_offset,side_offset,clampf(dt*9.0,0,1))
+	var target_distance:=3.4 if inventory else (photo_distance if photo_mode else clampf(camera_distance+me.load_kg/65.0+me.moment.y/180.0,2.0,13.4))
+	arm.spring_length=lerpf(arm.spring_length,target_distance,clampf(dt*8.0,0,1))
 	if me.seat==0 and absf(me.move.y)>.01:yaw=lerp_angle(yaw,bike.rotation.y,dt*2)
 	card.get_parent().update_hud(dt)
+	if photo_mode:hud.visible=false
 	if smoke=="lab":
 		lab()
 		return

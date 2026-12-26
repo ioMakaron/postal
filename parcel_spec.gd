@@ -3,6 +3,8 @@ class_name ParcelSpec extends Resource
 @export var kg:float
 @export var size:Vector3
 @export var fragile:=false
+# Maximum mass supported by the sealed carton above this address.
+var top_limit:=0.0
 @export var upright:=false
 @export var expiry:=0.0
 const DATA:=[
@@ -17,6 +19,7 @@ static func make(kind:int)->ParcelSpec:
 	s.kg=DATA[kind][1]
 	s.size=DATA[kind][2]
 	s.fragile=kind==3
+	s.top_limit=0 if s.fragile else maxf(6,s.kg*2)
 	s.upright=kind in [7,9]
 	s.expiry=240 if kind==6 else 0
 	return s

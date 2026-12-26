@@ -32,6 +32,8 @@ func run()->void:
 	scene=load("res://TestGround.tscn").instantiate()
 	var scratch:=OS.get_environment("TEMP").path_join("postal-test-notes-%d.txt"%OS.get_process_id())
 	scene.set_meta("notes_path",scratch)
+	var settings_path:="user://postal-settings-test-%d.cfg"%OS.get_process_id()
+	scene.settings_path=settings_path
 	root.add_child(scene)
 	scene.card.get_parent().notes_path=scratch
 	await show_page("Главная",1)
@@ -83,6 +85,27 @@ func run()->void:
 	expect(paid>0 and d.money==paid and d.receipts.size()==1,"read-only receipt")
 	await show_page("Пауза",14)
 	await show_page("Управление",15)
+	var settings=scene.card.get_parent()
+	settings.graphics_change()
+	expect(scene.graphics_quality==2 and root.msaa_3d==Viewport.MSAA_4X,"graphics preset")
+	settings.scale_change()
+	expect(is_equal_approx(root.scaling_3d_scale,.65),"render scale")
+	settings.fov_change()
+	expect(is_equal_approx(scene.cam.fov,76.0),"camera FOV")
+	scene.graphics_quality=0
+	scene.render_scale=1.0
+	scene.gameplay_fov=68.0
+	scene.load_settings()
+	expect(scene.graphics_quality==2 and is_equal_approx(scene.render_scale,.65) and is_equal_approx(scene.gameplay_fov,76.0),"settings persistence")
+	DirAccess.remove_absolute(settings_path)
+	scene.menu("")
+	scene.set_photo_mode(true)
+	expect(scene.photo_mode and not settings.gauges.visible,"photo mode")
+	scene.set_photo_mode(false)
+	expect(not scene.photo_mode and settings.gauges.visible,"photo mode exit")
+	c.position=Vector3(-14.35,.42,-4.8)
+	scene.action(0,KEY_2)
+	expect(d.jobs[1]==1 and d.boxes[12].place==-1,"indoor order counter")
 	if FileAccess.file_exists(scratch):DirAccess.remove_absolute(scratch)
 	print("TEST interface ",ok)
 	quit(0 if ok else 1)

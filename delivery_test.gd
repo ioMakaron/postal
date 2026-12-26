@@ -3,7 +3,8 @@ extends RefCounted
 var phase:=0
 var changed:=0
 var waypoint:=0
-const ROUTE:=[Vector2(9.8,3.2),Vector2(10,-37.5),Vector2(0,-37.5)]
+# Pass in front of the parked sidecar at (4,4) without moving it.
+const ROUTE:=[Vector2(1,1.1),Vector2(10,1.1),Vector2(10,-37.5),Vector2(0,-37.5)]
 
 func advance(s)->void:
 	phase+=1
@@ -42,21 +43,21 @@ func step(s)->void:
 			if d.nearest(0)!=10:
 				finish(s,false)
 				return
-			s.act(KEY_E)
+			s.interact(0,s.Focus.GRAB,10)
 			if c.held!=-1 or b.grips.keys()!=[1]:
 				finish(s,false)
 				return
 			print("D1 contested box=10 owner=1")
 			advance(s)
 		elif age>=12 and d.nearest(s.local)==10:
-			s.act(KEY_E)
+			s.use_key(s.local,KEY_E,true)
 			advance(s)
 		return
 	if phase==2:
 		if host:
 			if b.place==1:advance(s)
 		elif c.held==10 and age>=8:
-			s.act(KEY_F)
+			s.use_key(s.local,KEY_F,true)
 			advance(s)
 		return
 	if phase==3:

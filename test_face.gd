@@ -18,6 +18,8 @@ func sample(cat:bool,fps:int)->Dictionary:
 	var face=c.motion.expression
 	var meshes:=c.skin.find_children("*","MeshInstance3D",true,false)
 	expect(meshes.size()==1 and meshes[0].mesh.get_surface_count()==1,"one surface")
+	var arrays:Array=meshes[0].mesh.surface_get_arrays(0)
+	expect(arrays[Mesh.ARRAY_TEX_UV2]!=null and arrays[Mesh.ARRAY_TEX_UV2].size()==arrays[Mesh.ARRAY_VERTEX].size(),"rest-space material UV")
 	expect(c.rig.get_bone_count()==19 and c.motion.clips.size()==23,"skeleton and clips")
 	var dt:=1.0/fps
 	for i in fps:face.update(dt,"Idle",i*dt,0,100,0)

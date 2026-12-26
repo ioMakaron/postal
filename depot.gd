@@ -12,7 +12,8 @@ signal report
 func setup(p:Array[Courier],map:RangeMap)->void:
 	people=p
 	field=map
-	for i in 2:p[i].fallen.connect(drop.bind(i))
+	for i in 2:
+		p[i].fallen.connect(drop.bind(i))
 	for k:int in [0,1,2,3,4,5,6,7,8,9,1,3,6,7]:
 		var b:=Parcel.new()
 		add_child(b)
@@ -24,7 +25,7 @@ func setup(p:Array[Courier],map:RangeMap)->void:
 		if id==9:b.position=Vector3(0,1,-5)
 		if id>=10:b.locate(-2)
 func accept(i:int,j:int)->void:
-	if jobs[j]!=0 or people[i].position.distance_to(Vector3(-3,0,2))>4.5:return
+	if jobs[j]!=0 or not field.can_order(people[i].position):return
 	jobs[j]=1
 	for k in 2:
 		var b:=boxes[10+j*2+k]
@@ -48,8 +49,19 @@ func release(i:int,toss:=false)->void:
 	var c:=people[i]
 	if c.held<0:return
 	var b:=boxes[c.held]
+	var shared:=b.grips.size()==2
 	b.grips.erase(i)
 	c.held=-1
+	c.low_grip=false
+	c.grip_fraction=0
+	c.reach_error=Vector3.ZERO
+	c.hold_facing=Vector3.ZERO
+	if shared:
+		var partner:=people[1-i]
+		# Only an unbalanced handoff generates a sideways jolt.
+		var arm:=partner.to_local(b.position)
+		partner.lean+=clampf(arm.x*b.mass*.009,-.4,.4)
+		partner.stamina=maxf(0,partner.stamina-b.mass*.055)
 	if toss and b.grips.is_empty():b.apply_central_impulse((-c.basis.z+Vector3.UP*.34)*minf(75,b.mass*10))
 	if b.grips.is_empty():unload(b)
 func nearest(i:int)->int:
@@ -59,6 +71,9 @@ func nearest(i:int)->int:
 	for k in boxes.size():
 		var b:=boxes[k]
 		if b.place!=-1:continue
+		if b.grips.size()==1:
+			if b.kind<8:continue
+			if b.to_local(c.position).dot(b.grips.values()[0])>0:continue
 		var rel:=b.position-c.position-Vector3.UP*.95
 		var d:=rel.length()+maxf(0,rel.dot(c.basis.z))
 		if d<best:
@@ -77,22 +92,49 @@ func grab(i:int)->void:
 	var point:=Vector3.ZERO
 	if b.kind>=8:
 		var axis:=Vector3.RIGHT if b.kind==8 else Vector3.BACK
-		point=axis*(1.24 if b.kind==8 else .42)*signf(b.to_local(c.position).dot(axis)+.001)
-		if b.grips.size():point=-b.grips.values()[0]
+		point=axis*(b.spec.size.x*.5 if b.kind==8 else b.spec.size.z*.5)*signf(b.to_local(c.position).dot(axis)+.001)
+		if b.grips.size():
+			if point.dot(b.grips.values()[0])>0:return
+			point=-b.grips.values()[0]
 	c.held=id
 	c.turn=0
+	c.low_grip=false
+	b.grip_depth[i]=0.0
 	b.grips[i]=point
 	b.sleeping=false
-func permitted(b:Parcel,i:int,s:int)->bool:
-	if b.kind>=8 or s<0 or s>=OFF.size():return false
+func change_grip(i:int)->void:
+	var c:=people[i]
+	if c.down>0 or c.held<0:return
+	var box:=boxes[c.held]
+	if box.kind>=8 and box.grips.has(i):c.low_grip=not c.low_grip
+
+func fits(b:Parcel,s:int,plan:Dictionary)->bool:
+	if b.kind>=8 or s<0 or s>=OFF.size() or plan.has(s):return false
 	if b.spec.size.x>.55 and s>2:return false
 	if s>5 and b.mass>10:return false
-	for other in boxes:
-		if other==b or other.place!=i:continue
-		if other.slot==s:return false
-		if s<3 and other.slot<3:
-			if (s>other.slot and other.spec.fragile) or (s<other.slot and b.spec.fragile):return false
+	var weight_above:=0.0
+	for slot:int in plan:
+		var other:Parcel=plan[slot]
+		var gap:Vector3=OFF[slot]-OFF[s]
+		var extent:=(b.spec.size+other.spec.size)*.5
+		if absf(gap.x)<extent.x and absf(gap.y)<extent.y and absf(gap.z)<extent.z:return false
+		if slot<3 and s<3:
+			if slot>s:weight_above+=other.mass
+			elif other.spec.fragile or b.mass>other.spec.top_limit:return false
+	if s<3 and weight_above>b.spec.top_limit:return false
+	# Inserting a middle parcel must also respect the bottom parcel.
+	if s<3 and plan.has(0):
+		var base:Parcel=plan[0]
+		var top:float=plan[1].mass+0.0 if plan.has(1) else 0.0
+		if plan.has(2):top+=plan[2].mass
+		if top+b.mass>base.spec.top_limit:return false
 	return true
+
+func permitted(b:Parcel,i:int,s:int)->bool:
+	var plan:Dictionary={}
+	for other in boxes:
+		if other!=b and other.place==i:plan[other.slot]=other
+	return fits(b,s,plan)
 func pack(i:int,id:int,s:int)->void:
 	if id<0 or id>=boxes.size():return
 	var b:=boxes[id]
@@ -100,29 +142,35 @@ func pack(i:int,id:int,s:int)->void:
 	if not permitted(b,i,s):return
 	if people[i].held==id:people[i].held=-1
 	b.locate(i,s)
-func auto_pack(i:int)->void:
+func auto_pack(i:int)->bool:
+	# Plan before changing ownership, transforms or grips. An unsuccessful
+	# placement must leave the entire load exactly as the player arranged it.
 	var items:Array[Parcel]=[]
 	for b in boxes:
-		if b.place==i or (b.grips.has(i) and b.kind<8):
-			items.append(b)
-			b.locate(-1)
-			if people[i].held==boxes.find(b):people[i].held=-1
-	items.sort_custom(func(a:Parcel,b:Parcel)->bool:return a.mass+int(not a.spec.fragile)*50>b.mass+int(not b.spec.fragile)*50)
+		if b.place==i or (b.grips.has(i) and b.kind<8):items.append(b)
+	items.sort_custom(func(a:Parcel,b:Parcel)->bool:
+		if a.spec.fragile!=b.spec.fragile:return not a.spec.fragile
+		return a.mass>b.mass)
+	var plan:Dictionary={}
 	var moment:=Vector3.ZERO
 	for b in items:
 		var score:=INF
 		var pick:=-1
 		for s in OFF.size():
-			if not permitted(b,i,s):continue
+			if not fits(b,s,plan):continue
 			var m:Vector3=moment+OFF[s]*b.mass
 			var cost:=absf(m.x)*3+absf(m.z)+m.y*.54+float(s>2)*b.mass*.56
 			if cost<score:
 				score=cost
 				pick=s
-		if pick>=0:
-			b.locate(i,pick)
-			moment+=OFF[pick]*b.mass
-		else:discard(i,b)
+		if pick<0:return false
+		plan[pick]=b
+		moment+=OFF[pick]*b.mass
+	for slot:int in plan:
+		var b:Parcel=plan[slot]
+		if b.grips.has(i):people[i].held=-1
+		b.locate(i,slot)
+	return true
 func discard(i:int,b:Parcel)->void:
 	b.locate(-1)
 	b.transform=people[i].transform.translated_local(Vector3(0,1,-1.25))
@@ -138,6 +186,10 @@ func update(dt:float)->void:
 	for c in people:
 		c.load_kg=0
 		c.moment=Vector3.ZERO
+		c.reach_error=Vector3.ZERO
+		c.hold_facing=Vector3.ZERO
+		c.grip_fraction=0
+		if c.held<0:c.low_grip=false
 	for b in boxes:
 		if b.place==-2:continue
 		b.step(dt,field)
@@ -151,10 +203,21 @@ func update(dt:float)->void:
 					if above.place==b.place and above.slot>b.slot and above.slot<3 and above.mass>b.mass*2:b.condition=maxf(0,b.condition-dt)
 		elif b.place==-1:
 			for i:int in b.grips.keys():
+				if b.to_global(b.anchor(i)).distance_to(people[i].position)>3.2:release(i)
+			for i:int in b.grips.keys():
 				var c:=people[i]
-				var kg:=b.mass/b.grips.size()
+				if b.grips.size()==2:
+					var to_helper:Vector3=(people[1-i].position-c.position).slide(Vector3.UP)
+					if to_helper.length_squared()>.04:
+						c.hold_facing=to_helper.normalized()
+				b.grip_depth[i]=move_toward(b.grip_depth[i],float(c.low_grip),dt*2.6)
+				var kg:=b.share(i)
 				c.load_kg+=kg
-				c.moment+=c.to_local(b.position)*kg
+				var arm:=c.to_local(b.position)
+				if b.kind>=8:
+					arm=c.to_local(b.to_global(b.anchor(i)))
+					arm.y+=b.spec.size.y*.15
+				c.moment+=arm*kg
 				if not b.pull(i,c,dt):release(i)
 			if b.grips.is_empty() and b.order>=0:unload(b)
 func state()->Array:

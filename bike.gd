@@ -56,10 +56,22 @@ func occupied(s:int)->bool:
 		if c.seat==s:return true
 	return false
 func exit_seat(c:Courier)->void:
-	c.position=transform*Vector3(2 if c.seat==2 else -1.65,.3,0)
-	c.seat=-1
-	c.collision_layer=2
-	c.velocity=linear_velocity
+	# Use a horizontal offset even if the sidecar has rolled over.
+	var right:=Vector3.UP.cross(basis.z).normalized()
+	if right.is_zero_approx():right=Vector3.RIGHT
+	var side:=1 if c.seat==2 else -1
+	for direction in [side,-side]:
+		var at:=position+right*(2.0 if direction==1 else -1.65)
+		var ray:=PhysicsRayQueryParameters3D.create(at+Vector3.UP,at-Vector3.UP*2,1)
+		var floor_hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+		if not floor_hit.is_empty():
+			if floor_hit.normal.y<cos(c.floor_max_angle):continue
+			at.y=floor_hit.position.y+.02
+		var pose:=Transform3D(Basis(Vector3.UP,c.yaw),at)
+		if c.test_move(pose,Vector3.ZERO):continue
+		c.stand_at(at)
+		c.velocity=linear_velocity
+		return
 func load_box(i:int,item:Parcel)->void:
 	var c:=depot.people[i]
 	if c.seat>=0 or c.position.distance_to(position)>3.3 or occupied(2) or item.kind>=8:return
@@ -70,6 +82,14 @@ func load_box(i:int,item:Parcel)->void:
 		if held:c.held=-1
 		item.locate(2,slot)
 		return
+
+func board(c:Courier,seat:int)->void:
+	if seat<0 or seat>2 or occupied(seat) or c.held>=0 or c.seat>=0:return
+	if c.position.distance_to(position)>3.3:return
+	if seat==2 and depot.boxes.any(func(b:Parcel)->bool:return b.place==2):return
+	c.seat=seat
+	c.collision_layer=0
+	c.reset_movement()
 
 func interact(i:int,key:int)->void:
 	var c:=depot.people[i]
@@ -83,9 +103,7 @@ func interact(i:int,key:int)->void:
 	if key==KEY_V and c.held<0:
 		for s in ([2,1,0] if c.flags&2 else [0,1,2]):
 			if not occupied(s) and (s!=2 or cargo.is_empty()):
-				c.seat=s
-				c.collision_layer=0
-				c.velocity=Vector3.ZERO
+				board(c,s)
 				return
 	if key==KEY_C and not occupied(2):
 		if c.held>=0:

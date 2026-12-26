@@ -23,6 +23,8 @@ func setup(model:Node3D)->void:
 	material.set_shader_parameter("lids",PROFILE)
 	material.set_shader_parameter("features",FEATURES)
 	material.set_shader_parameter("cat",model.name=="Cat")
+	for pair in [["uniform_albedo","uniform_albedo"],["uniform_normal","uniform_normal"],["uniform_arm","uniform_arm"],["leather_albedo","leather_albedo"],["leather_normal","leather_normal"],["leather_arm","leather_arm"]]:
+		material.set_shader_parameter(pair[0],load("res://characters/textures/"+pair[1]+".jpg"))
 	face.material_override=material
 	if model.name=="Cat":
 		clock=.38
@@ -48,7 +50,7 @@ func drive(key:String,target:float,dt:float,rate:float)->float:
 	controls[key]=value
 	return value
 
-func update(dt:float,state:String,age:float,kg:float,stamina:float,turn:float)->void:
+func update(dt:float,state:String,age:float,kg:float,stamina:float,turn:float,load_effort:=0.0,lean:=0.0)->void:
 	clock+=dt
 	if clock>next_blink+.250:
 		next_blink+=[3.28,2.67,.34,4.83,2.92,3.57][blink_index%6]
@@ -61,12 +63,14 @@ func update(dt:float,state:String,age:float,kg:float,stamina:float,turn:float)->
 		blink=maxf(blink,smoothstep(.39,.48,age)*(1-smoothstep(1.06,1.18,age)))
 	var fright:=state in ["BraceL","BraceR","Air"] or (state=="Tumble" and age<.42)
 	var effort:=clampf(maxf(kg/39.0,(39-stamina)/39.0),0,1)
-	if state in ["Sprint","Take","Together","Toss","Tumble"]:effort=maxf(effort,.87)
+	effort=maxf(effort,load_effort)
+	fright=fright or absf(lean)>.74
+	if state in ["Sprint","Toss","Tumble"]:effort=maxf(effort,.87)
 	if state=="Ride":effort=maxf(effort,.38)
 	var breath:=fposmod(clock,1.16)
 	var pant:=smoothstep(.0,.38,breath)*(1-smoothstep(.54,1.14,breath))
 	var glance:=fposmod(clock,5.8)
-	var look:=clampf(turn,-1,1)*.82
+	var look:=clampf(turn*.82-lean*.56,-1,1)
 	if state=="Idle":
 		look+=.87*(smoothstep(.32,.43,glance)-smoothstep(1.18,1.31,glance))-.78*(smoothstep(2.38,2.54,glance)-smoothstep(3.44,3.58,glance))
 	var up:=-.72 if state in ["Take","Place"] else (.36 if fright else 0.0)

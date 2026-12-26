@@ -221,7 +221,7 @@ func signature()->Array:
 			var v:=[c.held,roundi(c.load_kg),scene.bike.occupied(2),c.position.distance_to(scene.bike.position)<3.3]
 			for b in d.boxes:v.append(Vector2i(b.place,b.slot))
 			return v
-		"Квитанции","Заказы":return [d.jobs.duplicate(),d.receipts.size(),d.money,c.position.distance_to(Vector3(-3,0,2))<=4.5]
+		"Квитанции","Заказы":return [d.jobs.duplicate(),d.receipts.size(),d.money,scene.field.can_order(c.position)]
 		"Снабжение","Экипировка":return [d.money,c.gear,c.supplies]
 	return []
 
@@ -240,13 +240,13 @@ func update_hud(dt:float)->void:
 
 func open_page(which:String)->void:
 	if page in ["Ведомость","Экипировка"] and which!=page:
-		scene.arm.spring_length=5
 		scene.selected=-1
 	if page=="Блокнот" and which!=page:save_notes()
 	if which=="Ведомость" and page!=which:scene.orbit=scene.yaw+.4
 	if which=="Экипировка" and page!=which:scene.orbit=scene.yaw+PI-.35
 	page=which
 	scene.page=page
+	if page!="":scene.clear_controls()
 	scene.hud.hide()
 	if page in ["","Главная"]:history.clear()
 	for list in [ui,footer]:
@@ -276,7 +276,7 @@ func open_page(which:String)->void:
 			link("Один курьер","Личное дело")
 			action(ui,"Вдвоём на одной клавиатуре",scene.play.bind("duo"))
 			action(ui,"Создать сетевую смену",scene.play.bind("host"))
-			line("У стойки нажмите 1, чтобы получить первый заказ. Подойдите к коробке и нажмите E.",17)
+			line("E у стойки открывает заказы. У коробки нажмите E, затем F, чтобы убрать её в рюкзак.",17)
 		"Присоединиться":
 			line("Адрес хоста     /     UDP 24580")
 			ui.add_child(scene.ip)
@@ -298,10 +298,10 @@ func open_page(which:String)->void:
 		"Управление":controls()
 		"Пауза":pause_menu()
 	if page!="Главная":foot("Esc    Назад",back)
-	if first:focus_current.call_deferred(first)
+	if first:focus_current.call_deferred()
 
-func focus_current(node:Control)->void:
-	if is_instance_valid(node) and node==first and node.is_visible_in_tree() and not (node is Button and node.disabled):node.grab_focus()
+func focus_current()->void:
+	if is_instance_valid(first) and first.is_visible_in_tree() and not (first is Button and first.disabled):first.grab_focus()
 
 func home()->void:
 	var items:=[]
@@ -344,12 +344,61 @@ func checkpoint(restore:bool)->void:
 
 func controls()->void:
 	action(ui,"Чувствительность   × %.1f"%(scene.sensitivity/.003),sensitivity_change)
-	for k in ["WASD   Движение     Shift   Спринт","Ctrl   Шаг или тормоз     Пробел   Прыжок","Q / R   Равновесие     M   Напарник","E   Взять или отпустить     F   Уложить","G   Снять      X   Повернуть      T   Бросить","V   Сесть или выйти      C   Коляска","U   Топливо      B / H   Толкать или тянуть","Y   Перевернуть     Tab   Ведомость","O   Заказы     I   Квитанции     K   Карта","N   Блокнот     F2   Снабжение     L   Связь"]:
+	line("Графика    /    "+RenderingServer.get_current_rendering_method(),17,true)
+	if not scene.active:
+		var renderer:="Compatibility" if RenderingServer.get_current_rendering_method()=="forward_plus" else "Forward+"
+		action(ui,"Перезапуск    •    "+renderer,scene.switch_renderer)
+	action(ui,"Качество    •    "+["Низкое","Среднее","Высокое","Максимальное"][scene.graphics_quality],graphics_change)
+	action(ui,"Масштаб рендера    •    %d %%"%roundi(scene.render_scale*100),scale_change)
+	action(ui,"Поле зрения    •    %d°"%scene.gameplay_fov,fov_change)
+	action(ui,"Помощь с балансом    •    "+("Вкл" if scene.balance_assist else "Выкл"),toggle_balance)
+	line("Движение",19,true)
+	line("WASD   Идти     Shift   Бег     Пробел   Прыжок",17)
+	line("Мышь   Обзор     Ctrl   Шаг / тормоз",17)
+	line("Баланс     ЛКМ   Влево     ПКМ   Вправо",17)
+	line("Взаимодействие",19,true)
+	for k in ["E   Взять / отпустить, сесть / выйти, открыть заказы",
+		"F   Уложить груз или толкнуть     S + F   Потянуть к себе",
+		"F   Сменить хват доски или холодильника",
+		"Удерживать E   Поднять напарника     E   Поставить",
+		"Ctrl + E   Сесть в коляску     F   Загрузить / выгрузить",
+		"G   Снять     X   Поворот     T   Бросок     Tab   Груз",
+		"O   Заказы     I   Квитанции     K   Карта     N   Блокнот",
+		"F2   Снабжение     L   Связь в соло и сети     Esc   Пауза",
+		"F4   Плечо     F5   Фоторежим    F9   Снимок"]:
 		line(k,17)
+
+	line("Второй курьер на одной клавиатуре",19,true)
+	line("Стрелки   Ход   J/L   Поворот   Q/R   Баланс   P   Прыжок",17)
+	line("Enter   Как E     Точка   Как F     ↓ + точка   Тянуть",17)
+
+func toggle_balance()->void:
+	scene.balance_assist=not scene.balance_assist
+	scene.save_settings()
+	open_page(page)
 
 func sensitivity_change()->void:
 	scene.sensitivity=.0015 if scene.sensitivity>=.006 else scene.sensitivity+.0015
+	scene.save_settings()
 	open_page(page)
+func graphics_change()->void:
+	scene.graphics_quality=(scene.graphics_quality+1)%4
+	scene.apply_graphics()
+	scene.save_settings()
+	open_page(page)
+
+func scale_change()->void:
+	scene.render_scale=.65 if scene.render_scale>=1.0 else minf(1.0,scene.render_scale+.175)
+	scene.apply_graphics()
+	scene.save_settings()
+	open_page(page)
+
+func fov_change()->void:
+	scene.gameplay_fov=60.0 if scene.gameplay_fov>=84.0 else scene.gameplay_fov+8.0
+	if scene.active:scene.cam.fov=scene.gameplay_fov
+	scene.save_settings()
+	open_page(page)
+
 func editor()->void:
 	var name_edit:=LineEdit.new()
 	ui.add_child(name_edit)
@@ -397,8 +446,8 @@ func orders(d:Depot,c:Courier)->void:
 		line("%s    /    %d кг    %s"%[b.spec.title,b.mass,"Хрупкое" if b.spec.fragile else ""],20)
 		if b.spec.expiry>0:line("Срок %d с"%maxf(0,b.spec.expiry-b.age),16,true)
 	if d.jobs[order_id]==0:
-		if c.position.distance_to(Vector3(-3,0,2))<=4.5:action(ui,"Принять заказ",order_action.bind(KEY_1+order_id))
-		else:line("Подойдите к стойке для получения.",17,true)
+		if scene.field.can_order(c.position):action(ui,"Принять заказ",order_action.bind(KEY_1+order_id))
+		else:line("Подойдите к стойке или войдите на почту.",17,true)
 	elif d.jobs[order_id]==1:action(ui,"Отказаться от остатка",order_action.bind(800+order_id))
 	foot("Карта",navigate.bind("Карта"))
 	foot("Квитанции",navigate.bind("Квитанции"))
@@ -467,11 +516,16 @@ func manifest(d:Depot,c:Courier)->void:
 	var bar:=ProgressBar.new()
 	ui.add_child(bar)
 	bar.show_percentage=false
-	bar.max_value=45
+	bar.max_value=Courier.CAPACITY
 	bar.value=c.load_kg
 	bar.custom_minimum_size.y=14
 	bar.add_theme_stylebox_override("background",plate(Color("e1caaa"),INK,0,0))
-	bar.add_theme_stylebox_override("fill",plate(RED if c.load_kg>45 else INK,INK,0,0))
+	bar.add_theme_stylebox_override("fill",plate(RED if c.load_kg>Courier.CAPACITY else INK,INK,0,0))
+	if c.load_kg>0:
+		var cm:Vector3=c.moment/c.load_kg
+		line("Центр груза     /     высота %.2f м     /     %s"%[cm.y,"по центру" if absf(cm.x)<.04 else "%d см %s"%[roundi(absf(cm.x)*100),"вправо" if cm.x>0 else "влево"]],16)
+		if c.load_kg>Courier.CAPACITY:line("Перегруз • сбавьте шаг или разделите груз",16,true)
+	if scene.note:line(scene.note,16,true)
 	link("Заказы","Заказы")
 	foot("F    Автоукладка",arrange.bind(KEY_F))
 	foot("R    Повернуть",rotate_preview)

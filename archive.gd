@@ -11,7 +11,10 @@ static func checkpoint(data:Array,path:String)->bool:
 	f.close()
 	if not ok or read(path+".tmp").is_empty():return false
 	if FileAccess.file_exists(path):
-		if DirAccess.rename_absolute(path,path+".bak")!=OK:return false
+		if read(path).is_empty():
+			# Keep the last valid backup when recovering a damaged current save.
+			if DirAccess.remove_absolute(path)!=OK:return false
+		elif DirAccess.rename_absolute(path,path+".bak")!=OK:return false
 	if DirAccess.rename_absolute(path+".tmp",path)!=OK:
 		if FileAccess.file_exists(path+".bak"):DirAccess.rename_absolute(path+".bak",path)
 		return false
