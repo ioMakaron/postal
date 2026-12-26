@@ -1,0 +1,19 @@
+{
+  "vertices": 3548,
+  "triangles": 7112,
+  "shells": [
+    3548
+  ],
+  "nonmanifold": 0,
+  "degenerate": 0,
+  "parts": {
+    "Body": 2436,
+    "Head": 1007,
+    "Arm-1": 840,
+    "Leg-1": 517,
+    "Arm1": 848,
+    "Leg1": 517,
+    "Mask": 947
+  },
+  "height_m": 1.73
+}

@@ -1,0 +1,37 @@
+{
+  "socket_collisions": 0,
+  "triangles": 11898,
+  "affected": 118,
+  "max_depth_mm": 61,
+  "nonmanifold_edges": 0,
+  "joints": 19,
+  "clips": [
+    "Air",
+    "BraceL",
+    "BraceR",
+    "Burden",
+    "Carry",
+    "Exit",
+    "Haul",
+    "Hold",
+    "Idle",
+    "Land",
+    "Mount",
+    "Passenger",
+    "Place",
+    "Rescue",
+    "Ride",
+    "Run",
+    "Sidecar",
+    "Sprint",
+    "Take",
+    "Together",
+    "Toss",
+    "Tumble",
+    "Walk"
+  ],
+  "controls": [
+    "FlattenL",
+    "FlattenR"
+  ]
+}

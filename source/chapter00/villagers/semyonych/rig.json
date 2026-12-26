@@ -1,0 +1,26 @@
+{
+  "vertices": 3548,
+  "triangles": 7112,
+  "shells": [
+    3548
+  ],
+  "nonmanifold": 0,
+  "degenerate": 0,
+  "Idle": {
+    "cycle_frames": 90,
+    "max_motion_m": 0.01415,
+    "loop_error_m": 0.0
+  },
+  "Talk": {
+    "cycle_frames": 60,
+    "max_motion_m": 0.27724,
+    "loop_error_m": 0.0
+  },
+  "bones": 15,
+  "material_count": 1,
+  "clips": [
+    "Idle",
+    "Talk"
+  ],
+  "reimport_ok": true
+}
