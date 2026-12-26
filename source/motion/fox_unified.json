@@ -1,0 +1,283 @@
+{
+  "Air": {
+    "frames": [
+      0,
+      42
+    ],
+    "intervals": 42
+  },
+  "BraceL": {
+    "frames": [
+      0,
+      32
+    ],
+    "intervals": 32
+  },
+  "BraceR": {
+    "frames": [
+      0,
+      32
+    ],
+    "intervals": 32
+  },
+  "Burden": {
+    "frames": [
+      0,
+      144
+    ],
+    "intervals": 144,
+    "loop_mm": 0.0,
+    "loop_deg": 0.105
+  },
+  "Carry": {
+    "frames": [
+      0,
+      26
+    ],
+    "intervals": 26,
+    "loop_mm": 0.0,
+    "loop_deg": 0.097,
+    "Boot1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        2,
+        8
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        15,
+        21
+      ]
+    }
+  },
+  "Exit": {
+    "frames": [
+      0,
+      28
+    ],
+    "intervals": 28
+  },
+  "Haul": {
+    "frames": [
+      0,
+      36
+    ],
+    "intervals": 36,
+    "loop_mm": 0.0,
+    "loop_deg": 0.088,
+    "Boot1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        3,
+        15
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        21,
+        33
+      ]
+    }
+  },
+  "Hold": {
+    "frames": [
+      0,
+      120
+    ],
+    "intervals": 120,
+    "loop_mm": 0.0,
+    "loop_deg": 0.097
+  },
+  "Idle": {
+    "frames": [
+      0,
+      180
+    ],
+    "intervals": 180,
+    "loop_mm": 0.0,
+    "loop_deg": 0.088
+  },
+  "Land": {
+    "frames": [
+      0,
+      19
+    ],
+    "intervals": 19
+  },
+  "Mount": {
+    "frames": [
+      0,
+      34
+    ],
+    "intervals": 34
+  },
+  "Passenger": {
+    "frames": [
+      0,
+      100
+    ],
+    "intervals": 100,
+    "loop_mm": 0.0,
+    "loop_deg": 0.112
+  },
+  "Place": {
+    "frames": [
+      0,
+      24
+    ],
+    "intervals": 24
+  },
+  "Rescue": {
+    "frames": [
+      0,
+      90
+    ],
+    "intervals": 90
+  },
+  "Ride": {
+    "frames": [
+      0,
+      100
+    ],
+    "intervals": 100,
+    "loop_mm": 0.0,
+    "loop_deg": 0.112
+  },
+  "Run": {
+    "frames": [
+      0,
+      24
+    ],
+    "intervals": 24,
+    "loop_mm": 0.0,
+    "loop_deg": 0.088,
+    "Boot1": {
+      "drift_mm": 0.007,
+      "height_mm": 0.001,
+      "frames": [
+        2,
+        5
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.007,
+      "height_mm": 0.001,
+      "frames": [
+        14,
+        17
+      ]
+    }
+  },
+  "Sidecar": {
+    "frames": [
+      0,
+      100
+    ],
+    "intervals": 100,
+    "loop_mm": 0.0,
+    "loop_deg": 0.148
+  },
+  "Sprint": {
+    "frames": [
+      0,
+      18
+    ],
+    "intervals": 18,
+    "loop_mm": 0.0,
+    "loop_deg": 0.285,
+    "Boot1": {
+      "drift_mm": 0.009,
+      "height_mm": 0.001,
+      "frames": [
+        1,
+        3
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.009,
+      "height_mm": 0.001,
+      "frames": [
+        10,
+        12
+      ]
+    }
+  },
+  "Take": {
+    "frames": [
+      0,
+      25
+    ],
+    "intervals": 25
+  },
+  "Together": {
+    "frames": [
+      0,
+      36
+    ],
+    "intervals": 36,
+    "loop_mm": 0.0,
+    "loop_deg": 0.097,
+    "Boot1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        3,
+        15
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.008,
+      "height_mm": 0.001,
+      "frames": [
+        21,
+        33
+      ]
+    }
+  },
+  "Toss": {
+    "frames": [
+      0,
+      23
+    ],
+    "intervals": 23
+  },
+  "Tumble": {
+    "frames": [
+      0,
+      93
+    ],
+    "intervals": 93
+  },
+  "Walk": {
+    "frames": [
+      0,
+      32
+    ],
+    "intervals": 32,
+    "loop_mm": 0.0,
+    "loop_deg": 0.088,
+    "Boot1": {
+      "drift_mm": 0.007,
+      "height_mm": 0.001,
+      "frames": [
+        3,
+        12
+      ]
+    },
+    "Boot-1": {
+      "drift_mm": 0.007,
+      "height_mm": 0.001,
+      "frames": [
+        19,
+        28
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+interface:
+  display_name: Анимация почтальонов
+  short_description: Анимация курьеров в Blender и проверка в Godot
+  default_prompt: Используй $postal-animation для постановки и проверки движений курьера
+    в Blender и Godot.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

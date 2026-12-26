@@ -1,0 +1,17 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>До востребования · Модельная мастерская</title><style>
+*{box-sizing:border-box}body{margin:3vw;background:#f7eedb;color:#1d3047;font:16px system-ui}h1{margin:10px 0;font:bold clamp(30px,4vw,56px) Georgia}header{border-top:6px solid #853628;border-bottom:1px solid #28344b;padding:18px 0}small{letter-spacing:.17em;color:#873829;font-weight:700}nav{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}button,a{font:inherit;color:inherit}button{cursor:pointer;background:none;padding:8px;border:1px solid #988771}button[aria-pressed=true],button:hover{color:#fff1d5;background:#88392c}section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}figure{margin:0}img{width:100%;display:block}figcaption{padding:8px 0;color:#664735}article{display:flex;gap:10px}article a{width:50%}p{line-height:1.6}@media(max-width:720px){section{grid-template-columns:1fr 1fr}article{display:block}}</style>
+<header><small>ПОЧТОВАЯ СЛУЖБА　 /　 МАСТЕРСКАЯ　 № 04</small><h1>До востребования</h1>Лис　·　6 850 треугольников　/　15 костей　/　Blender 5.3.1</header>
+<nav></nav><section></section><p id=desc></p><p><a href="Fox.blend">Fox.blend</a>　 <a href="../fox.glb">fox.glb</a>　 <a href="Cat.blend">Cat.blend</a>　 <a href="Sidecar.blend">Sidecar.blend</a></p>
+<h2>Godot 4.8　 /　 OpenGL</h2><article><a href=Godot.png><img src=Godot.png></a><a href=Field.png><img src=Field.png></a></article>
+<script>
+const titles=['Голова','Глаза','Уши','Туловище','Конечности','Хвост','Одежда','Материалы','Риг','Кот','Мотоцикл'];
+const notes=['Поперечные сечения по виду спереди и в профиль. Два угловатых пучка шерсти на каждой щеке.','Края век, зрачки и светлая часть глаза повторяют кривизну головы.','Внутренний контур ушной раковины утоплен относительно края.','Короткое туловище, расширение к нижней кромке куртки.','Отдельные пальцы, манжеты, ботинки с протектором и шнуровкой.','Цельная сетка с контрастным кончиком. Нейтральная поза соответствует виду сзади.','Стоячий воротник, фуражка, карманы и знак конверта.','Цвета заданы материалами без текстур.','Показана нейтральная поза. В игре хвост поворачивается вбок. Для просмотра костей в Blender включите наложения и видимость CourierRig.','Кот использует тот же скелет. У него короткая морда, усы и тонкий загнутый хвост.','Три колеса вращаются независимо. Четвёртый вид получен камерой Blender Low-Poly Assets.'];
+function pick(i){
+ document.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ document.querySelector('section').innerHTML=['Спереди','Сбоку','Сзади','Три четверти'].map((t,k)=>{
+ let p=i==10?'bike/final/'+['front','side','back','three_quarter'][k]+'.png':(i==9?'feline':'redfox')+'/view'+Math.min(9,i+1)+'_'+k+'.png';
+ return '<figure><a href="'+p+'"><img src="'+p+'" alt="'+t+'"></a><figcaption>'+t+'</figcaption></figure>'}).join('');
+ document.getElementById('desc').textContent=notes[i]
+}
+titles.forEach((t,i)=>{const b=document.createElement('button');b.textContent=(i<9?i+1+'  ':'')+t;b.onclick=()=>pick(i);document.querySelector('nav').append(b)});pick(8)
+</script></html>

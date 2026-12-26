@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "collection": "ASSET",
+  "resolution": 480,
+  "input_blend_unchanged": true,
+  "source_blend": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8.blend",
+  "source_sha256": "b7cd0382582aacb709998bff631e8d3abb4ae06733bb61125966bf3201cbfa12",
+  "views": {
+    "front": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\front.png",
+      "ortho_scale": 2.096710205078125,
+      "sha256": "61871962e0f1f52f12177fef9cdd451c5624c750b950572502b42a7bde5182e7",
+      "width": 480,
+      "height": 480
+    },
+    "side": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\side.png",
+      "ortho_scale": 2.096710205078125,
+      "sha256": "70f9273289fd768426e1cc8e8ae9245339d057383569bfd726e94456f5665d6c",
+      "width": 480,
+      "height": 480
+    },
+    "back": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\back.png",
+      "ortho_scale": 2.096710443496704,
+      "sha256": "c304059f58c133cc5767c8f9fecb3082262e46e200973901dea959038592bfc2",
+      "width": 480,
+      "height": 480
+    },
+    "three_quarter": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\three_quarter.png",
+      "ortho_scale": 2.29107666015625,
+      "sha256": "04e3a7d398fa2b6c5e09e879044ccbb1d80337c9699b492178f93404ac718d50",
+      "width": 480,
+      "height": 480
+    },
+    "game_camera": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\game_camera.png",
+      "ortho_scale": 2.2652742862701416,
+      "sha256": "1a61deb9efd040375f8da5652102e147e885b72058fd3e2f5041a67ab3f9e7c8",
+      "width": 480,
+      "height": 480
+    }
+  }
+}

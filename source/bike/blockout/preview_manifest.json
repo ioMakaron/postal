@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "collection": "ASSET",
+  "resolution": 320,
+  "input_blend_unchanged": true,
+  "source_blend": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\blockout.blend",
+  "source_sha256": "61b127eb960899f87d7d207c5b48f7950e071fab9c80f7634635cac1196ec7d7",
+  "views": {
+    "three_quarter": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\blockout\\three_quarter.png",
+      "ortho_scale": 2.7616517543792725,
+      "sha256": "4afeac59c851046dbd485ae8ef73f9af0fa30d70867949679cecfa09c77e4f93",
+      "width": 320,
+      "height": 320
+    },
+    "game_camera": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\blockout\\game_camera.png",
+      "ortho_scale": 3.019416332244873,
+      "sha256": "e585a4ce724eedb244a2411596d2d79a68eefc0666672d7ed844e5411d8ab86f",
+      "width": 320,
+      "height": 320
+    }
+  }
+}

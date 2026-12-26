@@ -1,0 +1,39 @@
+{
+  "before": {
+    "objects": 7,
+    "materials": 13,
+    "shells": 78,
+    "triangles": 6994
+  },
+  "after": {
+    "objects": 1,
+    "materials": 1,
+    "shells": 1,
+    "triangles": 9398
+  },
+  "actions": [
+    "Air",
+    "BraceL",
+    "BraceR",
+    "Burden",
+    "Carry",
+    "Exit",
+    "Haul",
+    "Hold",
+    "Idle",
+    "Land",
+    "Mount",
+    "Passenger",
+    "Place",
+    "Rescue",
+    "Ride",
+    "Run",
+    "Sidecar",
+    "Sprint",
+    "Take",
+    "Together",
+    "Toss",
+    "Tumble",
+    "Walk"
+  ]
+}

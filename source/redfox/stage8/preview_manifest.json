@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "collection": "ASSET",
+  "resolution": 480,
+  "input_blend_unchanged": true,
+  "source_blend": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8.blend",
+  "source_sha256": "0e09f3bc8adadeaa4f8d49174448bb6fe0d42458da0ea16ff085377d9dad1c52",
+  "views": {
+    "front": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8\\front.png",
+      "ortho_scale": 2.2370758056640625,
+      "sha256": "9fc2c43316494c802ffe198293d912fe9040dc7e04f3cefdada3cb2e674cb243",
+      "width": 480,
+      "height": 480
+    },
+    "side": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8\\side.png",
+      "ortho_scale": 2.2370758056640625,
+      "sha256": "e1572979759de413f4dcb542409b7884f153ccfedb5a7fed3b53a4c6b99abe9f",
+      "width": 480,
+      "height": 480
+    },
+    "back": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8\\back.png",
+      "ortho_scale": 2.2370760440826416,
+      "sha256": "cb5281ba7c17eaea74cf03014b7483be429ef4b10a490643b2e60eef48b3d575",
+      "width": 480,
+      "height": 480
+    },
+    "three_quarter": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8\\three_quarter.png",
+      "ortho_scale": 2.442014455795288,
+      "sha256": "1a813188b45ec9c26dae93fd10b4766c7b3437491b6cf4b469d6fae4cb6db794",
+      "width": 480,
+      "height": 480
+    },
+    "game_camera": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\redfox\\stage8\\game_camera.png",
+      "ortho_scale": 2.4223713874816895,
+      "sha256": "1ba20954e47a7592be3959384ce29e802b3aba6b3280bf551f221856bb861b60",
+      "width": 480,
+      "height": 480
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "vertices": 1938,
+  "triangles": 3632,
+  "objects": 4,
+  "mesh_objects": 4,
+  "materials": 7,
+  "non_manifold_edges": 0,
+  "degenerate_faces": 0,
+  "loose_vertices": 0,
+  "estimated_primitives": 15,
+  "bounds": {
+    "min": [
+      -1.25,
+      -1.2523833513259888,
+      0.0
+    ],
+    "max": [
+      0.9080126881599426,
+      1.2772293090820312,
+      1.4911696910858154
+    ]
+  },
+  "validation_passed": true,
+  "glb_export_success": true,
+  "errors": [],
+  "warnings": [],
+  "meshes": [
+    {
+      "name": "Wheel0",
+      "vertices": 310,
+      "triangles": 596,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.039919942275064804,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.00020504778204723587,
+        0.00020504778996015488,
+        0.00020504781943632538,
+        0.029617614822958178,
+        0.0053387363635314005,
+        0.003938352714840221,
+        0.0002050477561220237,
+        0.0002050477496595704
+      ]
+    },
+    {
+      "name": "Frame",
+      "vertices": 1008,
+      "triangles": 1844,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.428093027274779,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.008343590701315406,
+        0.008343590372897816,
+        0.008343592853975679,
+        0.01625202231203578,
+        0.0051828431975688245,
+        0.016252022719830467,
+        0.005182842457240137,
+        0.05884485891086418,
+        0.00408116808913898,
+        0.006104882696571358,
+        0.005488414043693035,
+        0.004081167755256716,
+        0.00610488409475765,
+        0.005488410601160311,
+        0.012899911107676113,
+        0.0016035816077722604,
+        0.002311198245688447,
+        0.013180242287008323,
+        0.14809053762534555,
+        0.005019302014261484,
+        0.016074003651738167,
+        0.0006923989661421123,
+        0.0006923989688705964,
+        0.0006923990792226201,
+        0.0006923990792226201,
+        0.0004960671997331056,
+        0.003321882324598846,
+        0.0033218788973196447,
+        0.0033218788564681745,
+        0.0033218787679440234,
+        0.003321878965380165,
+        0.0033218789794015415,
+        0.03257599902766136,
+        0.0008308743827001308,
+        0.00013323022701065517,
+        0.0006898948357350794,
+        0.005512099705706911,
+        0.000830874699204287,
+        0.00013323023604211914,
+        0.0006898949671570639,
+        0.005514073542258302,
+        0.0006831992359366268,
+        2.962030642568909e-05
+      ]
+    },
+    {
+      "name": "Wheel1",
+      "vertices": 310,
+      "triangles": 596,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.03991994229692755,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.02961761304322863,
+        0.0053387363683820395,
+        0.003938352073263905,
+        0.00020504774935640552,
+        0.00020504779213699272,
+        0.00020504776445541377,
+        0.00020504778365603923,
+        0.0002050476870691017
+      ]
+    },
+    {
+      "name": "Wheel2",
+      "vertices": 310,
+      "triangles": 596,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.0399199510554244,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.029617625505585703,
+        0.0053387358905941555,
+        0.003938348347977201,
+        0.00020504752804602808,
+        0.0002050477432968049,
+        0.00020504776189036273,
+        0.00020504775816239848,
+        0.0002050477184323887
+      ]
+    }
+  ],
+  "blender_version": "5.3.1",
+  "schema_version": 2,
+  "status": "passed",
+  "source_validation_passed": true,
+  "preview_source_match": true,
+  "primitive_count": 15,
+  "approximate_draw_calls": 15,
+  "draw_call_note": "Primitive instances per pass; not a target-engine performance guarantee",
+  "artifacts": {
+    "source": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final.blend",
+      "sha256": "56088311747ebbcbf389e5bae1f4ec35c7d0455de5ebcb27e12079e726c3265e"
+    },
+    "glb": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\bike.glb",
+      "sha256": "271e40508f60e41a645234683098a635005efa2cb1d7ba83b978e8bae5446f79"
+    },
+    "previews": {
+      "front": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final\\front.png",
+        "sha256": "eb0ddd65a14cdec6cbc52212e3724b03ef1df082e2ec415200b1ae51c3d75e0a",
+        "width": 480,
+        "height": 480
+      },
+      "side": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final\\side.png",
+        "sha256": "6dbd02db6232c63f369f45dac7e699202d943f8cd12bf2d478acc76e9fb58e00",
+        "width": 480,
+        "height": 480
+      },
+      "three_quarter": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final\\three_quarter.png",
+        "sha256": "5abbcac48abfd3f0d78f1704a7471f5d9555d3537a3781ac2e9bd55e29f8984e",
+        "width": 480,
+        "height": 480
+      },
+      "game_camera": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final\\game_camera.png",
+        "sha256": "6bf42c990d4e32e634bfd9555b5c37829b128c8ddfdb8aea3050041b9ab964ef",
+        "width": 480,
+        "height": 480
+      }
+    },
+    "preview_manifest": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\final\\preview_manifest.json",
+      "sha256": "ee04b9132715e4d4e922514c7b68db1c25636f383839bc75729a210505d5fdfe"
+    }
+  },
+  "roundtrip_passed": true,
+  "exported_vertices": 6864,
+  "output": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\bike\\bike.glb",
+  "bytes": 197568
+}

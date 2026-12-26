@@ -1,0 +1,239 @@
+{
+  "vertices": 3605,
+  "triangles": 6886,
+  "objects": 7,
+  "mesh_objects": 7,
+  "materials": 11,
+  "non_manifold_edges": 0,
+  "degenerate_faces": 0,
+  "loose_vertices": 0,
+  "estimated_primitives": 30,
+  "bounds": {
+    "min": [
+      -0.6717675924301147,
+      -0.3107049763202667,
+      0.0
+    ],
+    "max": [
+      0.5625746846199036,
+      0.5456919074058533,
+      1.8720626831054688
+    ]
+  },
+  "validation_passed": true,
+  "glb_export_success": true,
+  "errors": [],
+  "warnings": [],
+  "meshes": [
+    {
+      "name": "Head",
+      "vertices": 1355,
+      "triangles": 2630,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.24283241908476455,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.0010012048296944205,
+        9.46370313741988e-07,
+        0.0010012051170609955,
+        9.463703929725916e-07,
+        4.389652539238398e-07,
+        3.8256882560835e-05,
+        0.01612019849907161,
+        0.01612019804785329,
+        0.018327527104006366,
+        0.0011086048787185682,
+        0.00013883364185810856,
+        0.0001431428342897334,
+        0.00013883363082930109,
+        0.00014314282551926757,
+        0.1292472226789793,
+        0.006263250908205009,
+        0.006263250539632281,
+        0.04487196512553545,
+        0.0003878889170465527,
+        0.001515357733296696
+      ]
+    },
+    {
+      "name": "Body",
+      "vertices": 514,
+      "triangles": 976,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.0540330558926915,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.0005370464429805821,
+        0.00043108218187626335,
+        4.485436170398316e-05,
+        0.0005370465300992107,
+        0.03650333003113815,
+        0.011308758297526348,
+        0.0004310821950639365,
+        4.4854359506037625e-05,
+        4.855787175565377e-05,
+        0.0002990287927483829,
+        2.897730034116345e-05,
+        2.2391575536554836e-05,
+        0.003796046249400812
+      ]
+    },
+    {
+      "name": "Arm-1",
+      "vertices": 328,
+      "triangles": 628,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.006572003855174415,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.00014073892448940306,
+        0.0001575063881981235,
+        0.00017753098331626158,
+        0.00018821819406715049,
+        0.004236343835065472,
+        0.0006948080083012537,
+        0.0009768576835110637
+      ]
+    },
+    {
+      "name": "Leg-1",
+      "vertices": 490,
+      "triangles": 916,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.018429290349276043,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.00014987514565708201,
+        0.0001132755284582269,
+        0.0033155886195115336,
+        0.00011327550992253539,
+        4.1239945791489894e-05,
+        4.123994354486108e-05,
+        2.6142468719239397e-05,
+        0.00011327552265546122,
+        0.0032046932882892065,
+        0.00011327550336659442,
+        0.0001498751456665559,
+        0.00014987515722471775,
+        0.00014987515096720472,
+        0.010448032476925087,
+        0.00014987516234062545,
+        0.00014987513984957937
+      ]
+    },
+    {
+      "name": "Arm1",
+      "vertices": 328,
+      "triangles": 628,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.0065720042678597615,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.000157506397356455,
+        0.004236343540042525,
+        0.0006948078713027902,
+        0.0009768579790916585,
+        0.00014073892420133718,
+        0.0001775309406074991,
+        0.00018821822218499187
+      ]
+    },
+    {
+      "name": "Leg1",
+      "vertices": 490,
+      "triangles": 916,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.018429290326197296,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.00014987514710619173,
+        0.00014987515729103507,
+        0.00014987515255408349,
+        0.00014987515334041746,
+        0.00014987513859902415,
+        0.00011327551160415321,
+        0.0033155885927595996,
+        0.00011327552473971991,
+        4.123994013598605e-05,
+        4.123993760507538e-05,
+        2.6142468133633757e-05,
+        0.00011327550680088432,
+        0.0032046934858271925,
+        0.00011327552533657581,
+        0.00014987515898686374,
+        0.010448033207362428
+      ]
+    },
+    {
+      "name": "Tail",
+      "vertices": 100,
+      "triangles": 192,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume": 0.010051603135280808,
+      "inconsistent_winding_edges": 0,
+      "closed_shell_volumes": [
+        0.002851286364636015,
+        0.007200320654436136
+      ]
+    }
+  ],
+  "blender_version": "5.3.1",
+  "schema_version": 2,
+  "status": "passed",
+  "source_validation_passed": true,
+  "preview_source_match": true,
+  "primitive_count": 30,
+  "approximate_draw_calls": 30,
+  "draw_call_note": "Primitive instances per pass; not a target-engine performance guarantee",
+  "artifacts": {
+    "source": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8.blend",
+      "sha256": "b7cd0382582aacb709998bff631e8d3abb4ae06733bb61125966bf3201cbfa12"
+    },
+    "glb": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\feline.glb",
+      "sha256": "d188af145c05dbe128cae40e00dbc92692e405674cdc6e4ca86627ecaadfdad7"
+    },
+    "previews": {
+      "front": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\front.png",
+        "sha256": "61871962e0f1f52f12177fef9cdd451c5624c750b950572502b42a7bde5182e7",
+        "width": 480,
+        "height": 480
+      },
+      "side": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\side.png",
+        "sha256": "70f9273289fd768426e1cc8e8ae9245339d057383569bfd726e94456f5665d6c",
+        "width": 480,
+        "height": 480
+      },
+      "three_quarter": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\three_quarter.png",
+        "sha256": "04e3a7d398fa2b6c5e09e879044ccbb1d80337c9699b492178f93404ac718d50",
+        "width": 480,
+        "height": 480
+      },
+      "game_camera": {
+        "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\game_camera.png",
+        "sha256": "1a61deb9efd040375f8da5652102e147e885b72058fd3e2f5041a67ab3f9e7c8",
+        "width": 480,
+        "height": 480
+      }
+    },
+    "preview_manifest": {
+      "path": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\stage8\\preview_manifest.json",
+      "sha256": "559b30d8d686027bd3c9290d70afca9f4438346c1539bf3362f1b0b143850e42"
+    }
+  },
+  "roundtrip_passed": true,
+  "exported_vertices": 18468,
+  "output": "C:\\Users\\io\\Downloads\\Godot_v4.8-stable_win64.exe\\Postal\\source\\feline\\feline.glb",
+  "bytes": 506740
+}
