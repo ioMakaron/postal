@@ -1,5 +1,6 @@
 shader_type spatial;
-render_mode specular_disabled;
+// Palette remains anchored to the original rig and expression atlas.
+varying vec3 surface_pos;
 
 // Non-colour data maps. No texture frame switches or mesh morphs.
 uniform sampler2D lids : filter_linear, repeat_disable;
@@ -15,9 +16,27 @@ uniform vec3 amber : source_color = vec3(1.0, 0.72, 0.23);
 uniform vec3 palate : source_color = vec3(0.38, 0.13, 0.12);
 uniform vec3 tongue : source_color = vec3(0.8, 0.29, 0.22);
 
+float detail_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 h = fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i+vec2(1,0),vec2(127.1,311.7)),dot(i+vec2(0,1),vec2(127.1,311.7)),dot(i+vec2(1,1),vec2(127.1,311.7)))) * 43758.5453);
+	return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
+}
+void vertex() {
+	surface_pos = VERTEX;
+}
 void fragment() {
 	// glTF palette values are linear. Compatibility performs lighting in sRGB.
 	vec3 paint = OUTPUT_IS_SRGB ? pow(COLOR.rgb,vec3(1.0/2.2)) : COLOR.rgb;
+	float cloth = smoothstep(0.0,0.012,COLOR.b-COLOR.r) * (1.0-smoothstep(0.045,0.12,max(COLOR.r,COLOR.b)));
+	float leather = smoothstep(0.025,0.075,COLOR.r-COLOR.b) * (1.0-smoothstep(0.18,0.35,COLOR.r));
+	vec2 fabric_uv = vec2(surface_pos.x + surface_pos.z, surface_pos.y);
+	float fur_grain = detail_noise(fabric_uv*vec2(98.0,40.0));
+	float weave = sin(fabric_uv.x*280.0)*sin(fabric_uv.y*280.0);
+	float patina = detail_noise(fabric_uv*28.0);
+	paint *= 0.96 + fur_grain*0.08 + cloth*weave*0.025 - leather*patina*0.055;
+	float eye_finish = 0.0;
 	vec2 p = UV * vec2(288.0,180.0) + vec2(-144.0,280.0);
 	float x = abs(p.x);
 	float aa = clamp(fwidth(p.y)*0.52,0.48,3.5);
@@ -49,6 +68,7 @@ void fragment() {
 			light *= 1.0-smoothstep(0.75,0.97,blink);
 			vec3 iris = mix(ink,cat ? amber : light_fur,light);
 			paint = mix(paint,iris,smoothstep(-aa,aa,outline));
+			eye_finish = smoothstep(-aa,aa,sclera)*(1.0-blink);
 		}
 		if (x < 38.0 && p.y > 401.0) {
 			float open = mouth.x;
@@ -71,5 +91,6 @@ void fragment() {
 		}
 	}
 	ALBEDO = paint;
-	ROUGHNESS = 0.91;
+	ROUGHNESS = mix(mix(0.84,0.94,cloth)-leather*0.13,0.36,eye_finish);
+	SPECULAR = mix(0.18,0.36,eye_finish);
 }

@@ -42,12 +42,12 @@ static func signpost(parent:Node3D, p:Vector3, title:String) -> void:
 	parent.add_child(tag)
 	tag.text=title
 	tag.font_size=44
-	tag.pixel_size=.009
-	tag.outline_size=14
+	tag.pixel_size=.0055
+	tag.outline_size=8
 	tag.modulate=Color("fff1cc")
 	tag.outline_modulate=Color("1c3045")
 	tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	tag.position=p+Vector3.UP*2.25
-	tag.visibility_range_end=65
+	tag.visibility_range_end=42
 
 

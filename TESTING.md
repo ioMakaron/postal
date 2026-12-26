@@ -15,3 +15,12 @@
 
 - `godot --headless --script res://test_archive.gd` проверяет сохранение, замену, повреждение основного файла и повторную запись после восстановления. Использует отдельный файл с PID, затем удаляет его.
 - `godot --rendering-method gl_compatibility --resolution 1920x1080 --disable-vsync --script res://benchmark.gd` измеряет статическую стартовую сцену. `POSTAL_BENCH_SCREENSHOT` позволяет указать абсолютный путь PNG. Методика и результаты в PERFORMANCE.md.
+
+
+## Проверки графического маршрута
+
+- `godot --headless --script res://test_environment.gd` проверяет физические высоты асфальта, моста, брода и нового рельефа.
+- `test_interface.gd` дополнительно проверяет пресет, масштаб рендера, FOV, сохранение настроек и вход/выход из фоторежима.
+- `godot --rendering-method gl_compatibility --resolution 1280x720 --script res://environment/test_photo.gd` проверяет реальную запись PNG, удаляя временный файл после проверки.
+- `POSTAL_REVIEW_DIR=/tmp POSTAL_GRAPHICS_QUALITY=2 godot --rendering-method gl_compatibility --resolution 1920x1080 --script res://environment/review.gd` — фиксированные камеры почты, реки, адреса и модели персонажей. Повторить с Forward+.
+- `POSTAL_GRAPHICS_QUALITY=0 godot --rendering-method gl_compatibility --resolution 1920x1080 --disable-vsync --script res://benchmark.gd` — замер выбранного пресета 0–3. Методика в PERFORMANCE.md.

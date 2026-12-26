@@ -240,7 +240,6 @@ func update_hud(dt:float)->void:
 
 func open_page(which:String)->void:
 	if page in ["Ведомость","Экипировка"] and which!=page:
-		scene.arm.spring_length=5
 		scene.selected=-1
 	if page=="Блокнот" and which!=page:save_notes()
 	if which=="Ведомость" and page!=which:scene.orbit=scene.yaw+.4
@@ -344,12 +343,38 @@ func checkpoint(restore:bool)->void:
 
 func controls()->void:
 	action(ui,"Чувствительность   × %.1f"%(scene.sensitivity/.003),sensitivity_change)
-	for k in ["WASD   Движение     Shift   Спринт","Ctrl   Шаг или тормоз     Пробел   Прыжок","Q / R   Равновесие     M   Напарник","E   Взять или отпустить     F   Уложить","G   Снять      X   Повернуть      T   Бросить","V   Сесть или выйти      C   Коляска","U   Топливо      B / H   Толкать или тянуть","Y   Перевернуть     Tab   Ведомость","O   Заказы     I   Квитанции     K   Карта","N   Блокнот     F2   Снабжение     L   Связь"]:
+	line("Графика    /    "+RenderingServer.get_current_rendering_method(),17,true)
+	if not scene.active:
+		var renderer:="Compatibility" if RenderingServer.get_current_rendering_method()=="forward_plus" else "Forward+"
+		action(ui,"Перезапуск    •    "+renderer,scene.switch_renderer)
+	action(ui,"Качество    •    "+["Низкое","Среднее","Высокое","Максимальное"][scene.graphics_quality],graphics_change)
+	action(ui,"Масштаб рендера    •    %d %%"%roundi(scene.render_scale*100),scale_change)
+	action(ui,"Поле зрения    •    %d°"%scene.gameplay_fov,fov_change)
+	for k in ["WASD   Движение     Shift   Спринт","Ctrl   Шаг или тормоз     Пробел   Прыжок","Q / R   Равновесие     M   Напарник","E   Взять или отпустить     F   Уложить","G   Снять      X   Повернуть      T   Бросить","V   Сесть или выйти      C   Коляска","U   Топливо      B / H   Толкать или тянуть","Y   Перевернуть     Tab   Ведомость","O   Заказы     I   Квитанции     K   Карта","N   Блокнот     F2   Снабжение     L   Связь","F4   Плечо     F5   Фоторежим    F9   Снимок"]:
 		line(k,17)
 
 func sensitivity_change()->void:
 	scene.sensitivity=.0015 if scene.sensitivity>=.006 else scene.sensitivity+.0015
+	scene.save_settings()
 	open_page(page)
+func graphics_change()->void:
+	scene.graphics_quality=(scene.graphics_quality+1)%4
+	scene.apply_graphics()
+	scene.save_settings()
+	open_page(page)
+
+func scale_change()->void:
+	scene.render_scale=.65 if scene.render_scale>=1.0 else minf(1.0,scene.render_scale+.175)
+	scene.apply_graphics()
+	scene.save_settings()
+	open_page(page)
+
+func fov_change()->void:
+	scene.gameplay_fov=60.0 if scene.gameplay_fov>=84.0 else scene.gameplay_fov+8.0
+	if scene.active:scene.cam.fov=scene.gameplay_fov
+	scene.save_settings()
+	open_page(page)
+
 func editor()->void:
 	var name_edit:=LineEdit.new()
 	ui.add_child(name_edit)

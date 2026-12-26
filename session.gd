@@ -2,7 +2,17 @@ extends Node3D
 const Paper=preload("res://paper.gd")
 const Archive=preload("res://archive.gd")
 var save_path:="user://shift_v1.dat"
+var settings_path:="user://graphics_settings.cfg"
 var sensitivity:=.003
+var graphics_quality:=1
+var render_scale:=1.0
+var gameplay_fov:=68.0
+var camera_distance:=5.0
+var shoulder:=1.0
+var photo_mode:=false
+var photo_yaw:=0.0
+var photo_distance:=5.0
+var prior_pitch:=0.0
 var selected:=-1
 var card:PanelContainer
 var orbit:=PI+.3
@@ -37,6 +47,7 @@ var ip:=LineEdit.new()
 var hud:=Label.new()
 var note:=""
 func _ready()->void:
+	load_settings()
 	add_child(field)
 	for i in 2:
 		var c:=Courier.new()
@@ -163,19 +174,78 @@ func play(mode:String)->void:
 		b.replica=local==1
 		b.locate(b.place,b.slot)
 	field.visible=true
-	var environment:Environment=field.get_child(0).environment
-	environment.background_color=Color("a3cada")
-	field.sun.light_energy=.68
-	field.sun.rotation_degrees=Vector3(-45,-33,0)
+	field.configure_world_light()
+	apply_graphics()
 	hud.visible=true
-	cam.fov=68
-	arm.spring_length=5
+	cam.fov=gameplay_fov
+	arm.spring_length=camera_distance
 	arm.rotation.x=-.21
 	cam.h_offset=0
 	active=true
 	menu("")
+func load_settings()->void:
+	var settings:=ConfigFile.new()
+	if settings.load(settings_path)!=OK:return
+	var quality:Variant=settings.get_value("graphics","quality",1)
+	var scale:Variant=settings.get_value("graphics","scale",1.0)
+	var fov:Variant=settings.get_value("camera","fov",68.0)
+	var mouse:Variant=settings.get_value("camera","sensitivity",.003)
+	if quality is int:graphics_quality=clampi(quality,0,3)
+	if scale is float and is_finite(scale):render_scale=clampf(scale,.65,1.0)
+	if fov is float and is_finite(fov):gameplay_fov=clampf(fov,60.0,84.0)
+	if mouse is float and is_finite(mouse):sensitivity=clampf(mouse,.0015,.006)
+
+func save_settings()->void:
+	var settings:=ConfigFile.new()
+	settings.set_value("graphics","quality",graphics_quality)
+	settings.set_value("graphics","scale",render_scale)
+	settings.set_value("camera","fov",gameplay_fov)
+	settings.set_value("camera","sensitivity",sensitivity)
+	if settings.save(settings_path)!=OK:note="Ошибка сохранения настроек"
+
+func switch_renderer()->void:
+	if active:return
+	var current:=RenderingServer.get_current_rendering_method()
+	var target:="gl_compatibility" if current=="forward_plus" else "forward_plus"
+	var args:=PackedStringArray(["--rendering-method",target])
+	if OS.has_feature("editor"):args.append_array(["--path",ProjectSettings.globalize_path("res://")])
+	OS.set_restart_on_exit(true,args)
+	get_tree().quit()
+
+func apply_graphics()->void:
+	get_viewport().scaling_3d_scale=render_scale
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X,Viewport.MSAA_4X][graphics_quality]
+	if active or field.visible:field.apply_graphics_quality(graphics_quality)
+
 func menu(which:String)->void:
+	if photo_mode and which!="":set_photo_mode(false)
 	card.get_parent().open_page(which)
+
+func set_photo_mode(enabled:bool)->void:
+	if enabled and (not active or page!=""):return
+	if photo_mode==enabled:return
+	photo_mode=enabled
+	if enabled:
+		photo_yaw=yaw
+		photo_distance=camera_distance
+		prior_pitch=arm.rotation.x
+	else:
+		arm.rotation.x=prior_pitch
+	card.get_parent().gauges.visible=not enabled
+	hud.visible=false
+
+func capture_photo(directory:="user://photos")->String:
+	if not photo_mode:return ""
+	await RenderingServer.frame_post_draw
+	if not photo_mode:return ""
+	if DirAccess.make_dir_recursive_absolute(directory)!=OK:
+		note="Не удалось создать каталог фотографий"
+		return ""
+	var path:=directory.path_join("postal-%d-%d.png"%[int(Time.get_unix_time_from_system()),Time.get_ticks_msec()])
+	var result:=get_viewport().get_texture().get_image().save_png(path)
+	note="Фотография сохранена: "+path.get_file() if result==OK else "Ошибка записи фотографии"
+	return path if result==OK else ""
+
 func state()->Array:
 	return [players[0].state(),players[1].state(),depot.state(),bike.state()]
 func save_world()->void:
@@ -205,19 +275,27 @@ func _unhandled_input(e:InputEvent)->void:
 		action(1,SECOND_KEYS[e.physical_keycode])
 		return
 	if e.is_action_pressed("ui_cancel"):
-		menu("Пауза" if page=="" else "")
+		if photo_mode:set_photo_mode(false)
+		else:menu("Пауза" if page=="" else "")
 		return
 	if page!="":
 		if page in ["Экипировка","Ведомость"] and e is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):orbit-=e.relative.x*.01
 		return
 	if e is InputEventMouseMotion:
-		yaw-=e.relative.x*sensitivity
+		if photo_mode:photo_yaw-=e.relative.x*sensitivity
+		else:yaw-=e.relative.x*sensitivity
 		arm.rotation.x=clampf(arm.rotation.x-e.relative.y*sensitivity,-1.2,.45)
 	if e is InputEventMouseButton and e.pressed:
-		if e.button_index==4:arm.spring_length=maxf(2,arm.spring_length-.45)
-		if e.button_index==5:arm.spring_length=minf(12,arm.spring_length+.45)
+		var zoom:=float(int(e.button_index==5)-int(e.button_index==4))*.45
+		if photo_mode:photo_distance=clampf(photo_distance+zoom,1.8,18.0)
+		else:camera_distance=clampf(camera_distance+zoom,2.0,12.0)
 	if e is InputEventKey and e.pressed and not e.echo:
-		if e.physical_keycode==KEY_N:menu("Блокнот")
+		if e.physical_keycode==KEY_F5:set_photo_mode(not photo_mode)
+		elif photo_mode:
+			if e.physical_keycode==KEY_F9:capture_photo()
+			return
+		elif e.physical_keycode==KEY_F4:shoulder=-shoulder
+		elif e.physical_keycode==KEY_N:menu("Блокнот")
 		elif e.physical_keycode==KEY_K:menu("Карта")
 		elif e.physical_keycode==KEY_L:menu("Связь")
 		elif e.physical_keycode==KEY_F2:menu("Снабжение")
@@ -360,7 +438,7 @@ func snapshot(frame:int,offset:int,last:bool,data:PackedByteArray)->void:
 func second_pressed(key:int)->int:
 	return int(page not in ["Блокнот","Пауза"] and Input.is_physical_key_pressed(key))
 func pressed(key:int)->int:
-	return int(page=="" and Input.is_physical_key_pressed(key))
+	return int(page=="" and not photo_mode and Input.is_physical_key_pressed(key))
 func _physics_process(dt:float)->void:
 	if not active:
 		if page=="Главная":players[0].animate(dt)
@@ -405,12 +483,18 @@ func _physics_process(dt:float)->void:
 	for box in depot.boxes:
 		if box.place in [0,1]:
 			box.visual.global_transform=players[box.place].motion.pack_pose(Depot.OFF[box.slot])
-	pivot.position=pivot.position.lerp(me.position+Vector3.UP*1.35,dt*12)
-	pivot.rotation.y=orbit if page in ["Экипировка","Ведомость"] else yaw
-	cam.h_offset=-.52 if page in ["Экипировка","Ведомость"] else 0.0
-	if page in ["Экипировка","Ведомость"]:arm.spring_length=3.4
+	var inventory:=page in ["Экипировка","Ведомость"]
+	var target_height:=1.35+clampf(me.moment.y/180.0,0.0,.38)
+	pivot.position=pivot.position.lerp(me.position+Vector3.UP*target_height,clampf(dt*12.0,0,1))
+	var target_yaw:=orbit if inventory else (photo_yaw if photo_mode else yaw)
+	pivot.rotation.y=lerp_angle(pivot.rotation.y,target_yaw,clampf(dt*15.0,0,1))
+	var side_offset:=-.52 if inventory else (0.0 if photo_mode else shoulder*.38)
+	cam.h_offset=lerpf(cam.h_offset,side_offset,clampf(dt*9.0,0,1))
+	var target_distance:=3.4 if inventory else (photo_distance if photo_mode else clampf(camera_distance+me.load_kg/65.0+me.moment.y/180.0,2.0,13.4))
+	arm.spring_length=lerpf(arm.spring_length,target_distance,clampf(dt*8.0,0,1))
 	if me.seat==0 and absf(me.move.y)>.01:yaw=lerp_angle(yaw,bike.rotation.y,dt*2)
 	card.get_parent().update_hud(dt)
+	if photo_mode:hud.visible=false
 	if smoke=="lab":
 		lab()
 		return
