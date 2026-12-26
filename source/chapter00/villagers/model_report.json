@@ -1,0 +1,23 @@
+{
+  "borya": {
+    "triangles": 7860,
+    "vertices": 4046,
+    "non_manifold_edges": 0,
+    "mesh_count": 7,
+    "materials": 26
+  },
+  "semyonych": {
+    "triangles": 8478,
+    "vertices": 4363,
+    "non_manifold_edges": 0,
+    "mesh_count": 8,
+    "materials": 23
+  },
+  "zina": {
+    "triangles": 7560,
+    "vertices": 3898,
+    "non_manifold_edges": 0,
+    "mesh_count": 7,
+    "materials": 26
+  }
+}

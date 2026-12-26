@@ -49,9 +49,27 @@ func run() -> void:
 	if ok:
 		ok = await walk_to(Vector2(0, -298), 150)
 		ok = (await walk_to(Vector2(-9.0, -298), 260)) and ok
-		# The player may jump over the small threshold on the original building.
-		courier.jump = true
-		ok = (await walk_to(Vector2(-12.2, -298), 180)) and ok
+		# Enter the actual building without a jump.
+		ok = (await walk_to(Vector2(-13.4, -298), 260)) and ok
+		ok = ok and region.is_inside_post(courier.position)
 	print("POST arrival: ", courier.position, " / simulated seconds ", elapsed / 60.0)
+	courier.stand_at(region.location(Vector2(region.road_x(120), 120), 0.1))
+	for z in [110, 100, 90, 80, 75, 73.4]:
+		ok = (await walk_to(Vector2(region.road_x(z, Region.TRAIL_POINTS), z), 280)) and ok
+	courier.move = Vector2.ZERO
+	for frame in 8:
+		await physics_frame
+		courier.step(1.0 / 60.0, region)
+	courier.jump = true
+	ok = (await walk_to(Vector2(region.road_x(69, Region.TRAIL_POINTS), 69), 280)) and ok
+	for z in [60, 50, 40, 30, 20, 10, 0]:
+		ok = (await walk_to(Vector2(region.road_x(z, Region.TRAIL_POINTS), z), 350)) and ok
+	print("TRAIL arrival: ", courier.position)
+	var bridge := ray_height(Vector2(10, -20))
+	ok = ok and absf(bridge - 0.02) < 0.025
+	courier.stand_at(region.location(Vector2(10, -11), 0.08))
+	for z in [-15, -20, -25, -30]:
+		ok = (await walk_to(Vector2(10, z), 280)) and ok
+	print("BRIDGE arrival: ", courier.position, " deck=", bridge)
 	print("TEST chapter route ", ok)
 	quit(0 if ok else 1)

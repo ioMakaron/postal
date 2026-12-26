@@ -1,0 +1,1371 @@
+{
+  "music_menu": {
+    "title": "Bedroom guitar",
+    "author": "Destructo20",
+    "page": "https://freesound.org/people/Destructo20/sounds/667104/",
+    "download_url": "https://cdn.freesound.org/previews/667/667104_13444791-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 76.173061,
+    "bytes": 1749793,
+    "decoded_duration": 76.136,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "53855efc725ecd79543ba0632eef54fab4ce202139a3e9f96eb9dd2ab163e8b9",
+    "peak_dbfs": -20.22,
+    "rms_dbfs": -39.95,
+    "files": [
+      {
+        "file": "music_menu.mp3",
+        "duration": 76.136,
+        "peak_dbfs": -20.22,
+        "rms_dbfs": -39.95,
+        "sha256": "53855efc725ecd79543ba0632eef54fab4ce202139a3e9f96eb9dd2ab163e8b9"
+      }
+    ]
+  },
+  "music_radio": {
+    "title": "Light Piano Retro Loop 110bpm",
+    "author": "RokZRooM",
+    "page": "https://freesound.org/people/RokZRooM/sounds/345310/",
+    "download_url": "https://cdn.freesound.org/previews/345/345310_95937-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 20.453878,
+    "bytes": 471162,
+    "decoded_duration": 20.426,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "f3bccda253a90078ccc21d80464d634397a2995445986c074c3c71a4d13e3a77",
+    "peak_dbfs": -10.79,
+    "rms_dbfs": -28.71,
+    "files": [
+      {
+        "file": "music_radio.mp3",
+        "duration": 20.426,
+        "peak_dbfs": -10.79,
+        "rms_dbfs": -28.71,
+        "sha256": "f3bccda253a90078ccc21d80464d634397a2995445986c074c3c71a4d13e3a77"
+      }
+    ]
+  },
+  "music_forest": {
+    "title": "Peaceful guitar loop for Film/TV/Game etc",
+    "author": "Destructo20",
+    "page": "https://freesound.org/people/Destructo20/sounds/759862/",
+    "download_url": "https://cdn.freesound.org/previews/759/759862_13444791-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 122.488163,
+    "bytes": 2771349,
+    "decoded_duration": 122.457,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "72976f8a4d4096d32dc75ab54722f20b3036dba492786cd4c6c2c0b4730ef088",
+    "peak_dbfs": -13.47,
+    "rms_dbfs": -28.81,
+    "files": [
+      {
+        "file": "music_forest.mp3",
+        "duration": 122.457,
+        "peak_dbfs": -13.47,
+        "rms_dbfs": -28.81,
+        "sha256": "72976f8a4d4096d32dc75ab54722f20b3036dba492786cd4c6c2c0b4730ef088"
+      }
+    ]
+  },
+  "music_view": {
+    "title": "Free Cinematic Emotional Piano [92bpm] [D Major]",
+    "author": "deadrobotmusic",
+    "page": "https://freesound.org/people/deadrobotmusic/sounds/668907/",
+    "download_url": "https://cdn.freesound.org/previews/668/668907_11532701-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 54.83102,
+    "bytes": 1228148,
+    "decoded_duration": 54.783,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "eacf6106d1ba53ef007a0baca93821bbf1368ae7b4b58af35e96ab9b8b7b3e1d",
+    "peak_dbfs": -2.94,
+    "rms_dbfs": -24.58,
+    "files": [
+      {
+        "file": "music_view.mp3",
+        "duration": 54.783,
+        "peak_dbfs": -2.94,
+        "rms_dbfs": -24.58,
+        "sha256": "eacf6106d1ba53ef007a0baca93821bbf1368ae7b4b58af35e96ab9b8b7b3e1d"
+      }
+    ]
+  },
+  "music_post": {
+    "title": "Gentle, Subtle guitar background noise for Game/film/TV etc",
+    "author": "Destructo20",
+    "page": "https://freesound.org/people/Destructo20/sounds/780545/",
+    "download_url": "https://cdn.freesound.org/previews/780/780545_13444791-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 71.053061,
+    "bytes": 1574027,
+    "decoded_duration": 71.01,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "caf3f8973c75c5b250562316dd3e65b288b816cec161be1001465f56d271e0f2",
+    "peak_dbfs": -12.15,
+    "rms_dbfs": -33.27,
+    "files": [
+      {
+        "file": "music_post.mp3",
+        "duration": 71.01,
+        "peak_dbfs": -12.15,
+        "rms_dbfs": -33.27,
+        "sha256": "caf3f8973c75c5b250562316dd3e65b288b816cec161be1001465f56d271e0f2"
+      }
+    ]
+  },
+  "music_end": {
+    "title": "Emotional Piano [116bpm] [D Major]",
+    "author": "deadrobotmusic",
+    "page": "https://freesound.org/people/deadrobotmusic/sounds/626252/",
+    "download_url": "https://cdn.freesound.org/previews/626/626252_11532701-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 39.340408,
+    "bytes": 897920,
+    "decoded_duration": 39.31,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "cbf2cf077d56149596a84cd516e6a985fb442e9f73ffcacff8dbb5f613df0e01",
+    "peak_dbfs": -7.08,
+    "rms_dbfs": -25.36,
+    "files": [
+      {
+        "file": "music_end.mp3",
+        "duration": 39.31,
+        "peak_dbfs": -7.08,
+        "rms_dbfs": -25.36,
+        "sha256": "cbf2cf077d56149596a84cd516e6a985fb442e9f73ffcacff8dbb5f613df0e01"
+      }
+    ]
+  },
+  "music_anomaly": {
+    "title": "Dark Voice Drone 02 - Loop",
+    "author": "kkenny101",
+    "page": "https://freesound.org/people/kkenny101/sounds/872936/",
+    "download_url": "https://cdn.freesound.org/previews/872/872936_17997500-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 25.056,
+    "bytes": 554256,
+    "decoded_duration": 25.018,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "505faf9048e42107b4be6fc1d9060004e035e1246f0c9609f169ca2957ea5cc1",
+    "peak_dbfs": -16.61,
+    "rms_dbfs": -26.94,
+    "files": [
+      {
+        "file": "music_anomaly.mp3",
+        "duration": 25.018,
+        "peak_dbfs": -16.61,
+        "rms_dbfs": -26.94,
+        "sha256": "505faf9048e42107b4be6fc1d9060004e035e1246f0c9609f169ca2957ea5cc1"
+      }
+    ]
+  },
+  "forest_wind": {
+    "title": "WIND AND LEAVES - 2",
+    "author": "SamuelGremaud",
+    "page": "https://freesound.org/people/SamuelGremaud/sounds/546527/",
+    "download_url": "https://cdn.freesound.org/previews/546/546527_8031303-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 68.448,
+    "bytes": 1584456,
+    "decoded_duration": 68.405,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "e1d3f1e3026c8c8d05d84dbf5096b1e3f554fa35d6ff89b0bd59e1d253571b61",
+    "peak_dbfs": -5.56,
+    "rms_dbfs": -32.14,
+    "files": [
+      {
+        "file": "forest_wind.mp3",
+        "duration": 68.405,
+        "peak_dbfs": -5.56,
+        "rms_dbfs": -32.14,
+        "sha256": "e1d3f1e3026c8c8d05d84dbf5096b1e3f554fa35d6ff89b0bd59e1d253571b61"
+      }
+    ]
+  },
+  "forest_birds": {
+    "title": "Forest birds - ambient seamless loop",
+    "author": "Magnesus",
+    "page": "https://freesound.org/people/Magnesus/sounds/723913/",
+    "download_url": "https://cdn.freesound.org/previews/723/723913_2008500-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 27.096,
+    "bytes": 637824,
+    "decoded_duration": 27.052,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "9aebcb869cf37040c4588fc05d72bed197951aaa1beacb6874b379c69e379dbb",
+    "peak_dbfs": -1.43,
+    "rms_dbfs": -22.73,
+    "files": [
+      {
+        "file": "forest_birds.mp3",
+        "duration": 27.052,
+        "peak_dbfs": -1.43,
+        "rms_dbfs": -22.73,
+        "sha256": "9aebcb869cf37040c4588fc05d72bed197951aaa1beacb6874b379c69e379dbb"
+      }
+    ]
+  },
+  "river": {
+    "title": "Relaxing river stream running water seamless loop",
+    "author": "steaq",
+    "page": "https://freesound.org/people/steaq/sounds/548767/",
+    "download_url": "https://cdn.freesound.org/previews/548/548767_1474204-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 10.03102,
+    "bytes": 237297,
+    "decoded_duration": 10.0,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "6385d52e9ffe48cc49e6009b0cf9cc5f9a1631b3a5efafc33ea7bde8795f009c",
+    "peak_dbfs": -23.46,
+    "rms_dbfs": -45.38,
+    "files": [
+      {
+        "file": "river.wav",
+        "duration": 10.0,
+        "peak_dbfs": -26.89,
+        "rms_dbfs": -46.93,
+        "playback_gain_db": 21.89,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -25.04,
+        "sha256": "6f93b818843a7d5abce8e8f0ebd43df51d6445b1e5b3812a4c8bd3cdbfbf0827"
+      }
+    ]
+  },
+  "dog": {
+    "title": "Distant Dog Bark",
+    "author": "qubodup",
+    "page": "https://freesound.org/people/qubodup/sounds/813116/",
+    "download_url": "https://cdn.freesound.org/previews/813/813116_71257-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 0.574694,
+    "bytes": 13673,
+    "decoded_duration": 0.533,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "3a135e1075fdebe18b5aa2248e17fde6ac23725b5c37a8194a1d945c6ccbe759",
+    "peak_dbfs": -0.27,
+    "rms_dbfs": -10.68,
+    "files": [
+      {
+        "file": "dog.wav",
+        "duration": 0.533,
+        "peak_dbfs": -0.27,
+        "rms_dbfs": -10.68,
+        "playback_gain_db": -8.32,
+        "processed_peak_dbfs": -8.59,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "1d315b94d3ecace96f9547b7638b9402431c9faa96321bbebc3e9136f2aaf5f4"
+      }
+    ]
+  },
+  "village": {
+    "title": "Morning Birdsong and Distant Dog Bark in the Park",
+    "author": "WhisperingEarth",
+    "page": "https://freesound.org/people/WhisperingEarth/sounds/799143/",
+    "download_url": "https://cdn.freesound.org/previews/799/799143_17200815-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 106.296,
+    "bytes": 2426400,
+    "decoded_duration": 106.269,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "ef067689905172500b42458b774cee20876b7739f3b5766fe69c711b6b3b4b22",
+    "peak_dbfs": -10.69,
+    "rms_dbfs": -41.01,
+    "files": [
+      {
+        "file": "village.mp3",
+        "duration": 106.269,
+        "peak_dbfs": -10.69,
+        "rms_dbfs": -41.01,
+        "sha256": "ef067689905172500b42458b774cee20876b7739f3b5766fe69c711b6b3b4b22"
+      }
+    ]
+  },
+  "bus_engine": {
+    "title": "Bus, Interior, Engine Idles",
+    "author": "CHallSmith",
+    "page": "https://freesound.org/people/CHallSmith/sounds/870856/",
+    "download_url": "https://cdn.freesound.org/previews/870/870856_18412227-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 110.952,
+    "bytes": 2565600,
+    "decoded_duration": 110.914,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "edf95a01796e5cbf007c5cd6e15354f15250c42938b6575d8b2b7a63d04c5d43",
+    "peak_dbfs": -0.82,
+    "rms_dbfs": -15.74,
+    "files": [
+      {
+        "file": "bus_engine.mp3",
+        "duration": 110.914,
+        "peak_dbfs": -0.82,
+        "rms_dbfs": -15.74,
+        "sha256": "edf95a01796e5cbf007c5cd6e15354f15250c42938b6575d8b2b7a63d04c5d43"
+      }
+    ]
+  },
+  "bus_old_engine": {
+    "title": "old car engine start and stop",
+    "author": "launemax",
+    "page": "https://freesound.org/people/launemax/sounds/250009/",
+    "download_url": "https://cdn.freesound.org/previews/250/250009_389377-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 16.32,
+    "bytes": 352848,
+    "decoded_duration": 16.291,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "5e53f4221bf13f0b5e872fbc8819fa945d563c8f58d2690742601248aaf80531",
+    "peak_dbfs": -3.47,
+    "rms_dbfs": -15.16,
+    "files": [
+      {
+        "file": "bus_old_engine.wav",
+        "start": 4.038,
+        "duration": 5.0,
+        "peak_dbfs": -5.44,
+        "rms_dbfs": -12.67,
+        "playback_gain_db": -6.33,
+        "processed_peak_dbfs": -11.76,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "4d01d8cd24dd589314baf223ef73dff954d2685006480c6ed949f87ea840d008"
+      }
+    ]
+  },
+  "bus_failed": {
+    "title": "G13-01-Car Starter.wav",
+    "author": "craigsmith",
+    "page": "https://freesound.org/people/craigsmith/sounds/437983/",
+    "download_url": "https://cdn.freesound.org/previews/437/437983_2524442-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 36.864,
+    "bytes": 824448,
+    "decoded_duration": 36.823,
+    "decoded_channels": 1,
+    "sample_rate": 48000,
+    "source_sha256": "002aa6973323ddabb96d4019b0591c6a51cc8afa0b5693d53e814a77b08bd2dd",
+    "peak_dbfs": -4.7,
+    "rms_dbfs": -29.35,
+    "files": [
+      {
+        "file": "bus_failed_short.wav",
+        "start": 1.25,
+        "duration": 4.0,
+        "peak_dbfs": -6.09,
+        "rms_dbfs": -29.82,
+        "playback_gain_db": 1.09,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.73,
+        "sha256": "a27b074f053e50e19cea7b10f93cf6288b475f3e0ae2ffaee26c0fbf2fc349af"
+      }
+    ]
+  },
+  "bus_door": {
+    "title": "school bus truck int front door open close.flac",
+    "author": "kyles",
+    "page": "https://freesound.org/people/kyles/sounds/451696/",
+    "download_url": "https://cdn.freesound.org/previews/451/451696_612689-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 3.456,
+    "bytes": 84576,
+    "decoded_duration": 3.412,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "3c1a3a5e18a5da8a324cbf063f39b748f773b3e47a28dd9a3ac10ccf692b608e",
+    "peak_dbfs": -1.08,
+    "rms_dbfs": -27.91,
+    "files": [
+      {
+        "file": "bus_door.wav",
+        "duration": 3.412,
+        "peak_dbfs": -3.76,
+        "rms_dbfs": -28.84,
+        "playback_gain_db": -1.24,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -30.08,
+        "sha256": "960f103677a6f422dac44888b6f1e93b992b43d763cf5c9601f1d54f503c6024"
+      }
+    ]
+  },
+  "bus_rattle": {
+    "title": "School Bus.mp3",
+    "author": "GaryQ",
+    "page": "https://freesound.org/people/GaryQ/sounds/128290/",
+    "download_url": "https://cdn.freesound.org/previews/128/128290_1931452-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 160.10449,
+    "bytes": 3623085,
+    "decoded_duration": 160.053,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "6a9380bd201dcaf73840e1170b416eaede1dd52eab442eb81ad4f1bdad0c5a1c",
+    "peak_dbfs": -0.41,
+    "rms_dbfs": -19.03,
+    "files": [
+      {
+        "file": "bus_rattle.wav",
+        "start": 60.01,
+        "duration": 8.0,
+        "peak_dbfs": -3.52,
+        "rms_dbfs": -19.49,
+        "playback_gain_db": -1.48,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -20.98,
+        "sha256": "8b1eadc2aef1aa6fd37249c137c26381dad7c13b5faf0a5dbccd1ba7c81dbc6b"
+      }
+    ]
+  },
+  "radio_static": {
+    "title": "Just Regular Radio Static - Industrial SFX",
+    "author": "9voltplasma",
+    "page": "https://freesound.org/people/9voltplasma/sounds/724703/",
+    "download_url": "https://cdn.freesound.org/previews/724/724703_14554953-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 13.400816,
+    "bytes": 294936,
+    "decoded_duration": 13.357,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "872e7919fd515da28b9fdabd5dea5938bea8b27a2b2879082facc20da65d3e71",
+    "peak_dbfs": -1.7,
+    "rms_dbfs": -18.75,
+    "files": [
+      {
+        "file": "radio_static_short.wav",
+        "start": 1.911,
+        "duration": 1.4,
+        "peak_dbfs": -2.98,
+        "rms_dbfs": -18.16,
+        "playback_gain_db": -2.02,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -20.18,
+        "sha256": "c48604a3dfeadb4b10a192165be983ee22da2a74cddeab50d48a3c7df6614c18"
+      }
+    ]
+  },
+  "ui_click": {
+    "title": "Click.wav",
+    "author": "Lashim",
+    "page": "https://freesound.org/people/Lashim/sounds/584294/",
+    "download_url": "https://cdn.freesound.org/previews/584/584294_13113118-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 0.261224,
+    "bytes": 7568,
+    "decoded_duration": 0.227,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "86daaa11fcc4d5c714a23fa45c859286e33a32b6148ea4a96fe2bf5bf50ed0e5",
+    "peak_dbfs": -11.4,
+    "rms_dbfs": -41.0,
+    "files": [
+      {
+        "file": "ui_click.wav",
+        "duration": 0.227,
+        "peak_dbfs": -11.54,
+        "rms_dbfs": -41.0,
+        "playback_gain_db": 6.54,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -34.46,
+        "sha256": "e0ffaa465e88de2999fa8d1ad498049138911c3cd8fe3d2dde402e91dc4b6231"
+      }
+    ]
+  },
+  "feet_asphalt": {
+    "title": "Footsteps",
+    "author": "artemditkovsky",
+    "page": "https://freesound.org/people/artemditkovsky/sounds/856942/",
+    "download_url": "https://cdn.freesound.org/previews/856/856942_9079786-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 15.768,
+    "bytes": 391680,
+    "decoded_duration": 15.723,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "11989522d00d5a158bdf451ad665fdb718a1490a8279ede799aa16dd861f05bc",
+    "peak_dbfs": -9.15,
+    "rms_dbfs": -43.38,
+    "files": [
+      {
+        "file": "step_asphalt_0.wav",
+        "start": 1.287,
+        "duration": 0.42,
+        "peak_dbfs": -19.72,
+        "rms_dbfs": -42.06,
+        "playback_gain_db": 14.72,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -27.34,
+        "sha256": "c0c0afc4c4e1b9ad67928963e82629eff2be321ba1923efc6933128f4e42ad2e"
+      },
+      {
+        "file": "step_asphalt_1.wav",
+        "start": 3.562,
+        "duration": 0.42,
+        "peak_dbfs": -19.79,
+        "rms_dbfs": -41.36,
+        "playback_gain_db": 14.79,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.57,
+        "sha256": "2a64ffeb3f8b279af42335dfd051e11b0c41080dbde5a375921db40dab06f338"
+      },
+      {
+        "file": "step_asphalt_2.wav",
+        "start": 4.113,
+        "duration": 0.42,
+        "peak_dbfs": -20.4,
+        "rms_dbfs": -42.42,
+        "playback_gain_db": 15.4,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -27.02,
+        "sha256": "e46698ba215ba5cba072182e03c618f0a989879f782e8e76c8a78f8e50892458"
+      },
+      {
+        "file": "step_asphalt_3.wav",
+        "start": 4.688,
+        "duration": 0.42,
+        "peak_dbfs": -19.8,
+        "rms_dbfs": -41.38,
+        "playback_gain_db": 14.8,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.59,
+        "sha256": "4e2603738086a74bf071c52ae1efa8ae24a532c2660271df903e17aa6d19da10"
+      },
+      {
+        "file": "step_asphalt_4.wav",
+        "start": 10.938,
+        "duration": 0.42,
+        "peak_dbfs": -11.99,
+        "rms_dbfs": -35.35,
+        "playback_gain_db": 6.99,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.36,
+        "sha256": "e5b58d7a0e77b57fb2a17443658e4a5b1b6e4636483fbd12125c57465cb0812c"
+      }
+    ]
+  },
+  "feet_gravel": {
+    "title": "Soft Footsteps on Gravel",
+    "author": "Colonnades",
+    "page": "https://freesound.org/people/Colonnades/sounds/856191/",
+    "download_url": "https://cdn.freesound.org/previews/856/856191_11666191-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 52.608,
+    "bytes": 1431264,
+    "decoded_duration": 52.567,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "37fc87bf0d83f3c2042c6fd8dda059f58d32976cb682ea8e183663d2a521cd20",
+    "peak_dbfs": -8.19,
+    "rms_dbfs": -42.39,
+    "files": [
+      {
+        "file": "step_gravel_0.wav",
+        "start": 3.688,
+        "duration": 0.42,
+        "peak_dbfs": -12.26,
+        "rms_dbfs": -36.38,
+        "playback_gain_db": 7.26,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -29.12,
+        "sha256": "3308d0be833e49b7eff73a3e6345086ab2a0866c4fb8e1e69e85d81ae40118d1"
+      },
+      {
+        "file": "step_gravel_1.wav",
+        "start": 43.137,
+        "duration": 0.42,
+        "peak_dbfs": -12.2,
+        "rms_dbfs": -35.65,
+        "playback_gain_db": 7.2,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.46,
+        "sha256": "24aa2588f9ad1de88320ca3f54e3a6506de79ff83980c731d5dbf5a007ecb45c"
+      },
+      {
+        "file": "step_gravel_2.wav",
+        "start": 45.663,
+        "duration": 0.42,
+        "peak_dbfs": -9.06,
+        "rms_dbfs": -35.92,
+        "playback_gain_db": 4.06,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -31.86,
+        "sha256": "b58cb4d562f4138ac70673609d2029bdf202f3fed6063981cdebde477e040fd3"
+      },
+      {
+        "file": "step_gravel_3.wav",
+        "start": 50.462,
+        "duration": 0.42,
+        "peak_dbfs": -11.71,
+        "rms_dbfs": -35.63,
+        "playback_gain_db": 6.71,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.92,
+        "sha256": "9a596f7338545b1cf4f271dc25364c68c2a9164d16b94fbcec7172ab05cf05f2"
+      },
+      {
+        "file": "step_gravel_4.wav",
+        "start": 51.637,
+        "duration": 0.42,
+        "peak_dbfs": -9.76,
+        "rms_dbfs": -35.96,
+        "playback_gain_db": 4.76,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -31.2,
+        "sha256": "d4f6a13af0be1a99665c666b53ff5d4ca0768730a5e5b970a09baa6e03aa172b"
+      }
+    ]
+  },
+  "feet_grass": {
+    "title": "Walking Footsteps on Grass",
+    "author": "sillygrizzlies",
+    "page": "https://freesound.org/people/sillygrizzlies/sounds/635055/",
+    "download_url": "https://cdn.freesound.org/previews/635/635055_5756735-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 39.504,
+    "bytes": 718704,
+    "decoded_duration": 39.462,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "aa3f8d42ceea19f4d716c5f34bd23cdc07f773cf3edeaf0c8c94ca225f095452",
+    "peak_dbfs": -5.85,
+    "rms_dbfs": -40.99,
+    "files": [
+      {
+        "file": "step_grass_0.wav",
+        "start": 3.337,
+        "duration": 0.42,
+        "peak_dbfs": -13.5,
+        "rms_dbfs": -32.72,
+        "playback_gain_db": 8.5,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -24.22,
+        "sha256": "4c356a0557351ba2dc16b733ddd26bbd6a71b0dcb37d9c6ecb7ca6f5f3337f37"
+      },
+      {
+        "file": "step_grass_1.wav",
+        "start": 4.488,
+        "duration": 0.42,
+        "peak_dbfs": -6.72,
+        "rms_dbfs": -28.74,
+        "playback_gain_db": 1.72,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -27.01,
+        "sha256": "c2db11f2258c305aee849871f78d7c95ff4103d7ce463c89f3c07d5c23ebd4e5"
+      },
+      {
+        "file": "step_grass_2.wav",
+        "start": 5.213,
+        "duration": 0.42,
+        "peak_dbfs": -13.82,
+        "rms_dbfs": -34.91,
+        "playback_gain_db": 8.82,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.1,
+        "sha256": "faa7b367ad8e26182a26e587cebd23f4e1add293013b7bdfc871922a955e2bb4"
+      },
+      {
+        "file": "step_grass_3.wav",
+        "start": 33.562,
+        "duration": 0.42,
+        "peak_dbfs": -13.01,
+        "rms_dbfs": -30.16,
+        "playback_gain_db": 8.01,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -22.15,
+        "sha256": "298ef2ee4795045ea62774d22941d5935bdcba9af4cb18132596fcd6d07bf26b"
+      },
+      {
+        "file": "step_grass_4.wav",
+        "start": 38.362,
+        "duration": 0.42,
+        "peak_dbfs": -7.49,
+        "rms_dbfs": -28.38,
+        "playback_gain_db": 2.49,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -25.89,
+        "sha256": "d1ea8ec4ed1b6ab97a76de97437deddd9271f7334305bcb1607f2d7265085c40"
+      }
+    ]
+  },
+  "feet_wood": {
+    "title": "male footsteps on wood floor 3",
+    "author": "FOSSarts",
+    "page": "https://freesound.org/people/FOSSarts/sounds/740291/",
+    "download_url": "https://cdn.freesound.org/previews/740/740291_14631530-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 10.776,
+    "bytes": 268416,
+    "decoded_duration": 10.745,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "d1552703aa3adea4c1ba7d9b0dec013631a57590c281b7f27a07963c81528167",
+    "peak_dbfs": -19.5,
+    "rms_dbfs": -43.76,
+    "files": [
+      {
+        "file": "step_wood_0.wav",
+        "start": 1.962,
+        "duration": 0.42,
+        "peak_dbfs": -28.08,
+        "rms_dbfs": -45.13,
+        "playback_gain_db": 23.08,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -22.04,
+        "sha256": "a17415ca4b10475e30eaf350dbfc1afe7839d9f0b568329854eff3bc4338d3ba"
+      },
+      {
+        "file": "step_wood_1.wav",
+        "start": 2.362,
+        "duration": 0.42,
+        "peak_dbfs": -28.97,
+        "rms_dbfs": -45.95,
+        "playback_gain_db": 23.97,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -21.98,
+        "sha256": "bb3dff9f078acdcb40ef045584ff8ad3d9f7a1c4286195c5e14d8a4d90062e65"
+      },
+      {
+        "file": "step_wood_2.wav",
+        "start": 3.137,
+        "duration": 0.42,
+        "peak_dbfs": -22.17,
+        "rms_dbfs": -43.02,
+        "playback_gain_db": 17.17,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -25.85,
+        "sha256": "2de03dc37fede99c04bbade8a7486478e06c6e3c598c5d317bb2a43094560817"
+      },
+      {
+        "file": "step_wood_3.wav",
+        "start": 3.887,
+        "duration": 0.42,
+        "peak_dbfs": -22.57,
+        "rms_dbfs": -45.58,
+        "playback_gain_db": 17.57,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.01,
+        "sha256": "368671065b23cdf45bc88a63cde6baf3ce404a0052965072ffc662a0f1000aa9"
+      },
+      {
+        "file": "step_wood_4.wav",
+        "start": 6.938,
+        "duration": 0.42,
+        "peak_dbfs": -23.09,
+        "rms_dbfs": -43.21,
+        "playback_gain_db": 18.09,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -25.13,
+        "sha256": "21b2cfdf918ef0686c73241d31ac9e54b092a6d5f998c42662ebb4c67f36c465"
+      }
+    ]
+  },
+  "feet_water": {
+    "title": "Splashing Footsteps Shallow Water",
+    "author": "ChristopherJngs",
+    "page": "https://freesound.org/people/ChristopherJngs/sounds/861369/",
+    "download_url": "https://cdn.freesound.org/previews/861/861369_8154783-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 8.907755,
+    "bytes": 221359,
+    "decoded_duration": 8.869,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "f9f67010299d84663bdaca507e1a9696fa2e659311c852db3d5e2b8b155c99e3",
+    "peak_dbfs": -5.21,
+    "rms_dbfs": -33.59,
+    "files": [
+      {
+        "file": "step_water_0.wav",
+        "start": 0.887,
+        "duration": 0.42,
+        "peak_dbfs": -7.04,
+        "rms_dbfs": -31.07,
+        "playback_gain_db": 2.04,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -29.03,
+        "sha256": "ce77d6287651166ac620c861d691f1542d4374c3da15347fd33f5d4af2b0a11b"
+      },
+      {
+        "file": "step_water_1.wav",
+        "start": 1.412,
+        "duration": 0.42,
+        "peak_dbfs": -10.42,
+        "rms_dbfs": -30.69,
+        "playback_gain_db": 5.42,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -25.27,
+        "sha256": "b897c57e94b659afd32c586dd8fe603e432dee8675fd37a33500b81344f41dfb"
+      },
+      {
+        "file": "step_water_2.wav",
+        "start": 3.561,
+        "duration": 0.42,
+        "peak_dbfs": -11.27,
+        "rms_dbfs": -28.64,
+        "playback_gain_db": 6.27,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -22.37,
+        "sha256": "f46f0b67973e12c81bf1da08e8d4408ad9867281dc3248b5063f187afc042670"
+      },
+      {
+        "file": "step_water_3.wav",
+        "start": 4.236,
+        "duration": 0.42,
+        "peak_dbfs": -8.13,
+        "rms_dbfs": -29.88,
+        "playback_gain_db": 3.13,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.75,
+        "sha256": "491d287e2fcfc130e3de32a33595a83b25962e3a23f11d080fb03b30da4875d7"
+      },
+      {
+        "file": "step_water_4.wav",
+        "start": 4.76,
+        "duration": 0.42,
+        "peak_dbfs": -5.6,
+        "rms_dbfs": -31.25,
+        "playback_gain_db": 0.6,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -30.66,
+        "sha256": "c1e670e4f32dacb040eac5189c937b27830310d9b06d74bad1ddc42b38ac427d"
+      }
+    ]
+  },
+  "cloth": {
+    "title": "Clothes movements (walking foley)",
+    "author": "xkeril",
+    "page": "https://freesound.org/people/xkeril/sounds/788342/",
+    "download_url": "https://cdn.freesound.org/previews/788/788342_13504080-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 49.32,
+    "bytes": 1146528,
+    "decoded_duration": 49.285,
+    "decoded_channels": 1,
+    "sample_rate": 48000,
+    "source_sha256": "ac775a79be0ccc347ec19bc216176968cc468f0b072f147aac2ccf847916d927",
+    "peak_dbfs": -5.42,
+    "rms_dbfs": -37.75,
+    "files": [
+      {
+        "file": "cloth_0.wav",
+        "start": 22.263,
+        "duration": 0.48,
+        "peak_dbfs": -6.76,
+        "rms_dbfs": -35.86,
+        "playback_gain_db": 1.76,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -34.09,
+        "sha256": "85d5ef2365963868a026c2a161d36c0685340024dbf7adb452bcebeef32c37d4"
+      },
+      {
+        "file": "cloth_1.wav",
+        "start": 38.413,
+        "duration": 0.48,
+        "peak_dbfs": -8.62,
+        "rms_dbfs": -30.52,
+        "playback_gain_db": 3.62,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.9,
+        "sha256": "208c90d522642331ab82074d89453915c7317964e737dd9603468ddb0f7d55e3"
+      },
+      {
+        "file": "cloth_2.wav",
+        "start": 45.188,
+        "duration": 0.48,
+        "peak_dbfs": -5.42,
+        "rms_dbfs": -34.99,
+        "playback_gain_db": 0.42,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -34.58,
+        "sha256": "eba3e870b9917eca9a3f39cdc6b5686de421dbf7cfe7549c2ab19935892129b2"
+      }
+    ]
+  },
+  "paper": {
+    "title": "paper - folding 01.wav",
+    "author": "Anthousai",
+    "page": "https://freesound.org/people/Anthousai/sounds/398896/",
+    "download_url": "https://cdn.freesound.org/previews/398/398896_5923045-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 17.136,
+    "bytes": 431520,
+    "decoded_duration": 17.091,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "575d11a423ad1d2319d8484db982288fb7635c1eb6c55ad21a6af0dfd7c81ea2",
+    "peak_dbfs": -8.12,
+    "rms_dbfs": -39.38,
+    "files": [
+      {
+        "file": "paper_0.wav",
+        "start": 6.812,
+        "duration": 0.65,
+        "peak_dbfs": -9.24,
+        "rms_dbfs": -31.0,
+        "playback_gain_db": 4.24,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -26.76,
+        "sha256": "6b9d8c6be80d64a512cf589612ada4033862196214561f230ddcd85788e337d8"
+      },
+      {
+        "file": "paper_1.wav",
+        "start": 10.562,
+        "duration": 0.65,
+        "peak_dbfs": -18.82,
+        "rms_dbfs": -37.8,
+        "playback_gain_db": 13.82,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -23.98,
+        "sha256": "fcabb3accb493cf9f7cd09b8641146a408a70d26e2455ae619fa7dd29397c6db"
+      }
+    ]
+  },
+  "creak": {
+    "title": "Wooden Creaking Door",
+    "author": "Sandwichbill",
+    "page": "https://freesound.org/people/Sandwichbill/sounds/842232/",
+    "download_url": "https://cdn.freesound.org/previews/842/842232_18288215-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 3.312,
+    "bytes": 79104,
+    "decoded_duration": 3.264,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "4475642d4f9c522dea633114611ee2439ab262444231abc13559b246b2363712",
+    "peak_dbfs": -8.35,
+    "rms_dbfs": -24.27,
+    "files": [
+      {
+        "file": "creak.wav",
+        "duration": 3.264,
+        "peak_dbfs": -9.25,
+        "rms_dbfs": -24.68,
+        "playback_gain_db": 4.25,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -20.42,
+        "sha256": "6af5172e2041f188434a4e3dd535b4f31d53761784d40af66057d34564359369"
+      }
+    ]
+  },
+  "clock": {
+    "title": "Ticking Clock Loop",
+    "author": "AppleCorey",
+    "page": "https://freesound.org/people/AppleCorey/sounds/635061/",
+    "download_url": "https://cdn.freesound.org/previews/635/635061_3727883-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 12.042449,
+    "bytes": 279079,
+    "decoded_duration": 12.0,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "498aee90ed53793847666192e7d5850e489875cb5365d13b8f6f155887e68231",
+    "peak_dbfs": -2.65,
+    "rms_dbfs": -32.33,
+    "files": [
+      {
+        "file": "clock.wav",
+        "duration": 12.0,
+        "peak_dbfs": -2.65,
+        "rms_dbfs": -32.33,
+        "playback_gain_db": -2.35,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -34.68,
+        "sha256": "d30f4a213f7d029b2c4f27e2379ea193d4df52154a326134a2ace4d949c2be0f"
+      }
+    ]
+  },
+  "voice_borya": {
+    "title": "loweush.aiff",
+    "author": "SoundCollectah",
+    "page": "https://freesound.org/people/SoundCollectah/sounds/109404/",
+    "download_url": "https://cdn.freesound.org/previews/109/109404_1868848-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 4.632,
+    "bytes": 109632,
+    "decoded_duration": 4.594,
+    "decoded_channels": 2,
+    "sample_rate": 48000,
+    "source_sha256": "f81b74b41631acb1ac2eaa8329a002be91e43e16b378aecfe421b8631a58a239",
+    "peak_dbfs": -0.26,
+    "rms_dbfs": -20.1,
+    "files": [
+      {
+        "file": "voice_borya_0.wav",
+        "start": 0.137,
+        "duration": 0.34,
+        "peak_dbfs": -0.26,
+        "rms_dbfs": -12.87,
+        "playback_gain_db": -6.13,
+        "processed_peak_dbfs": -6.39,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "ec57eed7dd2daa0e9ade59d011a5420f3b504e9f78c029db313ae0911fb8fa78"
+      },
+      {
+        "file": "voice_borya_1.wav",
+        "start": 0.363,
+        "duration": 0.34,
+        "peak_dbfs": -5.56,
+        "rms_dbfs": -15.53,
+        "playback_gain_db": -3.47,
+        "processed_peak_dbfs": -9.02,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "955fee26e65526071414a47c3ec9bd5ec405a94631facc5f2484f4ea36b16d95"
+      },
+      {
+        "file": "voice_borya_2.wav",
+        "start": 2.087,
+        "duration": 0.34,
+        "peak_dbfs": -11.9,
+        "rms_dbfs": -17.9,
+        "playback_gain_db": -1.1,
+        "processed_peak_dbfs": -13.0,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "99b5a418b9ba9fba5e5fe9d70db89ad977caa48530cf5db81fc4e71d8b242da5"
+      },
+      {
+        "file": "voice_borya_3.wav",
+        "start": 2.312,
+        "duration": 0.34,
+        "peak_dbfs": -13.8,
+        "rms_dbfs": -20.78,
+        "playback_gain_db": 1.78,
+        "processed_peak_dbfs": -12.02,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "fd598075128fe480b9f98eaf5b88f9c11142538c92fbdbc8529b02aa3bcf1334"
+      }
+    ]
+  },
+  "voice_post": {
+    "title": "Hmmmm! (Male)",
+    "author": "GotSka81",
+    "page": "https://freesound.org/people/GotSka81/sounds/275808/",
+    "download_url": "https://cdn.freesound.org/previews/275/275808_180534-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 1.253878,
+    "bytes": 34706,
+    "decoded_duration": 1.222,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "0376aaba29ee15eb3a028f0864f3b8d3c48053325aaac7409e8d4a53715d57d7",
+    "peak_dbfs": -13.18,
+    "rms_dbfs": -27.24,
+    "files": [
+      {
+        "file": "voice_post_0.wav",
+        "start": 0.062,
+        "duration": 0.34,
+        "peak_dbfs": -13.18,
+        "rms_dbfs": -24.04,
+        "playback_gain_db": 5.04,
+        "processed_peak_dbfs": -8.14,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "c5e46460a4158f26882cbfb4fe51cd8943b9db121f0fea943e70ba90234f45cd"
+      },
+      {
+        "file": "voice_post_1.wav",
+        "start": 0.287,
+        "duration": 0.34,
+        "peak_dbfs": -13.99,
+        "rms_dbfs": -24.93,
+        "playback_gain_db": 5.93,
+        "processed_peak_dbfs": -8.06,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "54033a45cc78e04073e403961402c94a463bacca5b1981cc312c927188760a9f"
+      },
+      {
+        "file": "voice_post_2.wav",
+        "start": 0.512,
+        "duration": 0.34,
+        "peak_dbfs": -13.99,
+        "rms_dbfs": -28.15,
+        "playback_gain_db": 8.99,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -19.16,
+        "sha256": "a1a2e53f655a7d6f35368e23194e7556bc92627859307f919966a48aca926076"
+      },
+      {
+        "file": "voice_post_3.wav",
+        "start": 0.737,
+        "duration": 0.34,
+        "peak_dbfs": -19.5,
+        "rms_dbfs": -36.48,
+        "playback_gain_db": 14.5,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -21.98,
+        "sha256": "9c5616aae3f6fced1e78f4089e88617245b19418e47c9f9a593a09041e0995a3"
+      }
+    ]
+  },
+  "voice_hero": {
+    "title": "Hmm Ahh.wav",
+    "author": "esperar",
+    "page": "https://freesound.org/people/esperar/sounds/170781/",
+    "download_url": "https://cdn.freesound.org/previews/170/170781_377731-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 39.836735,
+    "bytes": 909875,
+    "decoded_duration": 39.799,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "0694b57283de16b56df5b1fe45a29225135c89fc53bdc90174ed2ddcc232377a",
+    "peak_dbfs": -0.25,
+    "rms_dbfs": -24.52,
+    "files": [
+      {
+        "file": "voice_hero_0.wav",
+        "start": 3.611,
+        "duration": 0.34,
+        "peak_dbfs": -0.26,
+        "rms_dbfs": -12.55,
+        "playback_gain_db": -6.45,
+        "processed_peak_dbfs": -6.71,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "a82e831c8e2f24a1e11452b1f0e288ec5e378e18d50075d3dd422bc959699e7d"
+      },
+      {
+        "file": "voice_hero_1.wav",
+        "start": 3.911,
+        "duration": 0.34,
+        "peak_dbfs": -0.93,
+        "rms_dbfs": -14.53,
+        "playback_gain_db": -4.47,
+        "processed_peak_dbfs": -5.4,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "9a4c67f6691e216deb79790668277b86a8e70f3a2c6721b07eb014a8d8aebb27"
+      },
+      {
+        "file": "voice_hero_2.wav",
+        "start": 12.157,
+        "duration": 0.34,
+        "peak_dbfs": -0.25,
+        "rms_dbfs": -12.3,
+        "playback_gain_db": -6.7,
+        "processed_peak_dbfs": -6.95,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "5a6780a8c1e6b8cb2fe69a1bf8eaa6712792b291067c223803d32c4e69528b61"
+      },
+      {
+        "file": "voice_hero_3.wav",
+        "start": 12.532,
+        "duration": 0.34,
+        "peak_dbfs": -0.75,
+        "rms_dbfs": -13.79,
+        "playback_gain_db": -5.21,
+        "processed_peak_dbfs": -5.96,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "8694a919942a23bfb0dd4156d0c3dbdcd15cb0c6518654211f01cc4485850412"
+      }
+    ]
+  },
+  "voice_zina": {
+    "title": "Hmm question.wav",
+    "author": "esperar",
+    "page": "https://freesound.org/people/esperar/sounds/170768/",
+    "download_url": "https://cdn.freesound.org/previews/170/170768_377731-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 0.757551,
+    "bytes": 17638,
+    "decoded_duration": 0.711,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "2a49243f228d192d59c1593d10b405dc6fcc77f472ede0ecc99fc6fffbc27a0b",
+    "peak_dbfs": -4.9,
+    "rms_dbfs": -15.74,
+    "files": [
+      {
+        "file": "voice_zina_0.wav",
+        "start": 0.062,
+        "duration": 0.34,
+        "peak_dbfs": -4.9,
+        "rms_dbfs": -14.07,
+        "playback_gain_db": -4.93,
+        "processed_peak_dbfs": -9.84,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "9fb184b3a961d1b02c38d56f95d20a21547ba57b2914f7d678882ad356d3a749"
+      },
+      {
+        "file": "voice_zina_1.wav",
+        "start": 0.287,
+        "duration": 0.34,
+        "peak_dbfs": -5.07,
+        "rms_dbfs": -15.36,
+        "playback_gain_db": -3.64,
+        "processed_peak_dbfs": -8.71,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "8386c78efebadc6a3c0e2d90fd87a539bc3e3f08873c8c433331f4f5b5854b60"
+      },
+      {
+        "file": "voice_zina_2.wav",
+        "start": 0.087,
+        "duration": 0.34,
+        "peak_dbfs": -4.9,
+        "rms_dbfs": -13.79,
+        "playback_gain_db": -5.21,
+        "processed_peak_dbfs": -10.11,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "f9e97632b3d6bb8876bbfea849b60e8cda8d77ffa48565315bfcdf562817f2e8"
+      },
+      {
+        "file": "voice_zina_3.wav",
+        "start": 0.312,
+        "duration": 0.34,
+        "peak_dbfs": -5.13,
+        "rms_dbfs": -15.89,
+        "playback_gain_db": -3.11,
+        "processed_peak_dbfs": -8.24,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "69965a9ea46157b5f92fa0c5c62a5efbdf93db5736a6b9a09a39f088d3e8195b"
+      }
+    ]
+  },
+  "voice_zina_b": {
+    "title": "bla bla bla.mp3",
+    "author": "Sofia_Erzini",
+    "page": "https://freesound.org/people/Sofia_Erzini/sounds/413142/",
+    "download_url": "https://cdn.freesound.org/previews/413/413142_7325786-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 77.061224,
+    "bytes": 1853303,
+    "decoded_duration": 77.023,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "f3c951204ffe6290cd25b38a9911f47fefc9ec4430296075afaa6e4c157684db",
+    "peak_dbfs": -0.1,
+    "rms_dbfs": -25.23,
+    "files": [
+      {
+        "file": "voice_zina_alt_0.wav",
+        "start": 33.092,
+        "duration": 0.34,
+        "peak_dbfs": -0.64,
+        "rms_dbfs": -14.68,
+        "playback_gain_db": -4.36,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -19.04,
+        "sha256": "b20182dc301dff405419cc950638292cab406fe5447d431540f9ab019ef933fe"
+      },
+      {
+        "file": "voice_zina_alt_1.wav",
+        "start": 38.865,
+        "duration": 0.34,
+        "peak_dbfs": -1.49,
+        "rms_dbfs": -14.12,
+        "playback_gain_db": -4.88,
+        "processed_peak_dbfs": -6.38,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "a2e7ea60fb078cfcec3dd96825493a97182490e1868f72be186aa4299b02fe3d"
+      },
+      {
+        "file": "voice_zina_alt_2.wav",
+        "start": 49.785,
+        "duration": 0.34,
+        "peak_dbfs": -1.46,
+        "rms_dbfs": -15.06,
+        "playback_gain_db": -3.94,
+        "processed_peak_dbfs": -5.4,
+        "processed_rms_dbfs": -19.0,
+        "sha256": "80557b807af31e993e52b79d2cd1bf22eb6a8221483cbffdc36b0d46341c7b51"
+      },
+      {
+        "file": "voice_zina_alt_3.wav",
+        "start": 55.282,
+        "duration": 0.34,
+        "peak_dbfs": -0.75,
+        "rms_dbfs": -14.89,
+        "playback_gain_db": -4.25,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -19.15,
+        "sha256": "8faeacbfa5589cfcaae95e5e24e2a1db06409f9ec5ea54b27766058562d154bf"
+      }
+    ]
+  },
+  "voice_sigh": {
+    "title": "sigh.wav",
+    "author": "Ashtalon",
+    "page": "https://freesound.org/people/Ashtalon/sounds/275055/",
+    "download_url": "https://cdn.freesound.org/previews/275/275055_3943924-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 1.097143,
+    "bytes": 26718,
+    "decoded_duration": 1.067,
+    "decoded_channels": 1,
+    "sample_rate": 44100,
+    "source_sha256": "a346b5af667c10acbd21b09599dec203f33d8d3259263bca456cac45d880eb88",
+    "peak_dbfs": -1.11,
+    "rms_dbfs": -19.09,
+    "files": [
+      {
+        "file": "voice_sigh.wav",
+        "duration": 1.067,
+        "peak_dbfs": -1.11,
+        "rms_dbfs": -19.09,
+        "playback_gain_db": -3.89,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -22.99,
+        "sha256": "3a51b3fecebbcb29e1da50f36fef7842c1b120ca2cbcf8b386c77002efbcf1f8"
+      }
+    ]
+  },
+  "parcel": {
+    "title": "12 Cardboard Handling.mp3",
+    "author": "Coral_Island_Studios",
+    "page": "https://freesound.org/people/Coral_Island_Studios/sounds/459441/",
+    "download_url": "https://cdn.freesound.org/previews/459/459441_5324256-hq.mp3",
+    "license": "CC0-1.0",
+    "duration_seconds": 2.742857,
+    "bytes": 66657,
+    "decoded_duration": 2.705,
+    "decoded_channels": 2,
+    "sample_rate": 44100,
+    "source_sha256": "080458e75ac0f368354789c55c46bf9907bc6349f34d51d32c761ebe8240165d",
+    "peak_dbfs": -8.72,
+    "rms_dbfs": -37.56,
+    "files": [
+      {
+        "file": "parcel_0.wav",
+        "start": 0.612,
+        "duration": 0.42,
+        "peak_dbfs": -16.67,
+        "rms_dbfs": -40.03,
+        "playback_gain_db": 11.67,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.37,
+        "sha256": "69f7bb9caa866cbb4b45e2b8cddf397c9560ea02266af17df5593e505e8ed568"
+      },
+      {
+        "file": "parcel_1.wav",
+        "start": 1.612,
+        "duration": 0.42,
+        "peak_dbfs": -12.21,
+        "rms_dbfs": -35.69,
+        "playback_gain_db": 7.21,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -28.48,
+        "sha256": "a08a5b6c9c768bb29fe448db747796526f2e72878d2cb4503b2a3e91d73ddfb1"
+      },
+      {
+        "file": "parcel_2.wav",
+        "start": 2.436,
+        "duration": 0.268,
+        "peak_dbfs": -19.81,
+        "rms_dbfs": -42.24,
+        "playback_gain_db": 14.81,
+        "processed_peak_dbfs": -5.0,
+        "processed_rms_dbfs": -27.44,
+        "sha256": "aa89d7ca3fe506b5f31e3d2f65b7c3104f96a4b22da2cc8b72b2e72c99ea0b58"
+      }
+    ]
+  }
+}

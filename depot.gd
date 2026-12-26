@@ -35,7 +35,7 @@ func accept(i:int,j:int)->void:
 func unload(b:Parcel)->void:
 	var j:=b.order
 	if b.place!=-1 or not b.grips.is_empty():return
-	if j<0 or jobs[j]!=1 or b.position.distance_to(field.DEST[j])>3.5:return
+	if j<0 or jobs[j]!=1 or b.position.distance_to(delivery_destination(j))>3.5:return
 	var pay:=roundi(b.condition*(3+j*2))
 	b.locate(-2)
 	money+=pay
@@ -43,8 +43,12 @@ func unload(b:Parcel)->void:
 	for other in boxes:
 		if other.order==j and other.place!=-2:left+=1
 	if not left:jobs[j]=2
-	receipts.append("%s   •   %s   %d%%   +%d ₽   /   осталось %d"%[ADDRESS[j],b.spec.title,b.condition,pay,left])
+	receipts.append("%s   •   %s   %d%%   +%d ₽   /   осталось %d"%[delivery_address(j),b.spec.title,b.condition,pay,left])
 	report.emit()
+func delivery_destination(j:int)->Vector3:
+	return field.DEST[j]
+func delivery_address(j:int)->String:
+	return ADDRESS[j]
 func release(i:int,toss:=false)->void:
 	var c:=people[i]
 	if c.held<0:return

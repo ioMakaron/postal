@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="До востребования"
-run/main_scene="res://TestGround.tscn"
+run/main_scene="res://narrative/Launch.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [display]

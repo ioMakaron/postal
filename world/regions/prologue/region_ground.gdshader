@@ -33,6 +33,7 @@ void fragment() {
 	vec3 tangent = normalize(vec3(1.0, 0.0, 0.0) - n * n.x);
 	vec3 bitangent = normalize(vec3(0.0, 0.0, 1.0) - n * n.z);
 	NORMAL = (VIEW_MATRIX * vec4(normalize(n + (tangent * bump.x - bitangent * bump.y) * 0.62), 0.0)).xyz;
-	ALBEDO = base * (0.91 + 0.09 * sin(world_pos.x * 0.22 + world_pos.z * 0.13));
+	vec3 forest_tint = mix(vec3(0.80, 0.87, 0.75), vec3(1.0), max(asphalt, trail * 0.75));
+	ALBEDO = base * forest_tint * (0.86 + 0.14 * sin(world_pos.x * 0.22 + world_pos.z * 0.13));
 	ROUGHNESS = mix(0.96, 0.76, asphalt);
 }

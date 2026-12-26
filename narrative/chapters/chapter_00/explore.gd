@@ -9,6 +9,7 @@ var camera := Camera3D.new()
 var status := Label.new()
 var yaw := 0.0
 var mouse_captured := true
+var balance_help := false
 var checkpoint := Vector3.ZERO
 
 func _ready() -> void:
@@ -58,7 +59,7 @@ func key(code: Key) -> int:
 
 func _physics_process(dt: float) -> void:
 	courier.move = Vector2(key(KEY_D) - key(KEY_A), key(KEY_S) - key(KEY_W)).limit_length()
-	courier.flags = key(KEY_SHIFT) + 2 * key(KEY_CTRL)
+	courier.flags = key(KEY_SHIFT) + 2 * key(KEY_CTRL) + int(balance_help) * Courier.ASSIST
 	if mouse_captured:
 		courier.flags |= 4 * int(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
 		courier.flags |= 8 * int(Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT))

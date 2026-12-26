@@ -21,6 +21,12 @@ func run() -> void:
 		["04_creek", Vector2(0, -11), 0.0],
 		["05_village", Vector2(game.region.road_x(-225), -225), 0.0],
 		["06_post", Vector2(-4, -298), PI / 2.0],
+		["16_fallen_tree", Vector2(game.region.road_x(78, game.region.TRAIL_POINTS), 78), 0.0],
+		["17_derelict_exterior", Vector2(30, 61), -PI / 2.0],
+		["18_derelict_interior", Vector2(38.1, 61), -PI / 2.0],
+		["19_anomaly_shelter", Vector2(game.region.road_x(-69), -69), -PI / 2.0],
+		["20_village_panorama", Vector2(game.region.road_x(-190), -190), 0.0],
+		["24_bridge", Vector2(10, -12), 0.0],
 	]
 	for shot in shots:
 		game.courier.stand_at(game.region.location(shot[1], 0.05))
