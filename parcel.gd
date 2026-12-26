@@ -1,7 +1,9 @@
 class_name Parcel extends RigidBody3D
 const S=preload("res://shape.gd")
 const CARGO_SHADER=preload("res://environment/cargo_material.gdshader")
+const Harness=preload("res://characters/parcel_harness.gd")
 var visual:=Node3D.new()
+var harness_root:Node3D
 var spec:ParcelSpec
 var kind:int
 var place:=-1
@@ -41,6 +43,10 @@ func build(k:int)->void:
 		S.piece(visual,Vector3.ZERO,Vector3(.055,d.y+.007,d.z+.007),"704635")
 		S.piece(visual,Vector3.ZERO,Vector3(d.x+.009,.05,d.z+.009),"f4cb79")
 		S.piece(visual,Vector3(d.x*.22,d.y*.19,d.z*.5),Vector3(.125,.085,.014),"a62e22" if spec.fragile else "fff0dd")
+	if k<8:
+		harness_root=Harness.new().build(d)
+		visual.add_child(harness_root)
+		harness_root.visible=false
 	continuous_cd=true
 	contact_monitor=true
 	max_contacts_reported=4
@@ -52,6 +58,7 @@ func locate(who:int,where:=-1)->void:
 	visual.transform=Transform3D.IDENTITY
 	place=who
 	slot=where
+	if is_instance_valid(harness_root):harness_root.visible=who in [0,1] and where>=0 and where<3
 	visible=who!=-2
 	freeze=replica or who!=-1
 	collision_layer=4 if who==-1 and not replica else 0
@@ -72,11 +79,11 @@ func step(dt:float,field:RangeMap)->void:
 		if get_contact_count()>0:hit=maxf(0,previous.distance_to(linear_velocity)-4.4)
 		previous=linear_velocity
 		if absf(position.z+20)<6 and position.y<spec.size.y*.5:
-			var submerged:=clampf((spec.size.y*.5-position.y-.06)/spec.size.y,0,1)
+			var submerged:=clampf((spec.size.y*.5-position.y+RangeMap.WATER_LEVEL)/spec.size.y,0,1)
 			if submerged>0:
 				var buoy:=5.0 if kind in [4,9] else 17.0
 				apply_central_force(mass*submerged*(Vector3(field.flow*2,buoy,0)-linear_velocity*2))
-	if absf(position.z+20)<6 and position.y<spec.size.y*.5-.06:condition-=dt*2
+	if absf(position.z+20)<6 and position.y<spec.size.y*.5+RangeMap.WATER_LEVEL:condition-=dt*2
 	if spec.upright and basis.y.y<.75:condition-=dt*3
 	if spec.expiry and age>spec.expiry:condition-=dt*.55
 	condition=clampf(condition-hit*(5 if spec.fragile else 2),0,100)

@@ -1,0 +1,37 @@
+{
+  "model": "cat",
+  "original_vertices": 4812,
+  "original_triangles": 9636,
+  "new_triangles": 11644,
+  "rig_bones": 19,
+  "actions": [
+    "Air",
+    "BraceL",
+    "BraceR",
+    "Burden",
+    "Carry",
+    "Exit",
+    "Haul",
+    "Hold",
+    "Idle",
+    "Land",
+    "Mount",
+    "Passenger",
+    "Place",
+    "Rescue",
+    "Ride",
+    "Run",
+    "Sidecar",
+    "Sprint",
+    "Take",
+    "Together",
+    "Toss",
+    "Tumble",
+    "Walk"
+  ],
+  "surfaces": 1,
+  "uv_layers": [
+    "Expression",
+    "SurfaceDetail"
+  ]
+}

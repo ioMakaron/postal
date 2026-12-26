@@ -484,9 +484,10 @@ func _physics_process(dt:float)->void:
 		if guest and tick%3==0:send_snapshot()
 	for c in players:
 		if c.visible:c.animate(dt)
+	field.update_water_visuals(dt,players,depot.boxes,bike)
 	for box in depot.boxes:
 		if box.place in [0,1]:
-			box.visual.global_transform=players[box.place].motion.pack_pose(Depot.OFF[box.slot])
+			box.visual.global_transform=players[box.place].motion.pack_pose(Depot.OFF[box.slot],box.spec.size.z*.5)
 	var inventory:=page in ["Экипировка","Ведомость"]
 	var target_height:=1.35+clampf(me.moment.y/180.0,0.0,.38)
 	pivot.position=pivot.position.lerp(me.position+Vector3.UP*target_height,clampf(dt*12.0,0,1))

@@ -253,9 +253,11 @@ func mount()->void:
 		var shoe:=Vector3(-.39-i*.251,.098,-.29 if actor.seat==0 else .36)
 		if actor.seat==2:shoe=Vector3(.62-i*.165,.041,-.35)
 		ik.foot(str(i),inv*bike.to_global(shoe),Vector3.UP,mix)
-func pack_pose(socket:Vector3)->Transform3D:
+func pack_pose(socket:Vector3,half_depth:=0.0)->Transform3D:
 	var id:=rig.find_bone("Chest")
 	var delta:=rig.get_bone_global_pose(id)*rig.get_bone_global_rest(id).affine_inverse()
-	if socket.z>.5:socket.z-=.105
+	# The first back socket rests against the new frame. The visual-only
+	# adjustment keeps thin and thick parcels from floating or cutting into it.
+	if socket.z>.5 and socket.y<1.1 and half_depth>0:socket.z=.316+half_depth
 	var frame:=rig.global_transform*delta*rig.global_transform.affine_inverse()
 	return frame*actor.skin.global_transform.translated_local(socket)

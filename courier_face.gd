@@ -23,6 +23,8 @@ func setup(model:Node3D)->void:
 	material.set_shader_parameter("lids",PROFILE)
 	material.set_shader_parameter("features",FEATURES)
 	material.set_shader_parameter("cat",model.name=="Cat")
+	for pair in [["uniform_albedo","uniform_albedo"],["uniform_normal","uniform_normal"],["uniform_arm","uniform_arm"],["leather_albedo","leather_albedo"],["leather_normal","leather_normal"],["leather_arm","leather_arm"]]:
+		material.set_shader_parameter(pair[0],load("res://characters/textures/"+pair[1]+".jpg"))
 	face.material_override=material
 	if model.name=="Cat":
 		clock=.38

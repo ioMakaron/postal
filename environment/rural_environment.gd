@@ -4,12 +4,14 @@ const MeshBuilder = preload("res://environment/rural_mesh.gd")
 const PBRMaterials = preload("res://environment/pbr_materials.gd")
 const ForestMesh = preload("res://environment/forest_mesh.gd")
 const RiverShader = preload("res://environment/river.gdshader")
+const RiverEffects = preload("res://environment/river_effects.gd")
 const ShapeKit = preload("res://shape.gd")
 var rng := RandomNumberGenerator.new()
 var library:=PBRMaterials.new()
 var forest=ForestMesh.new(library)
 var grass_material := ShaderMaterial.new()
 var solid_material:ShaderMaterial
+var water_effects:Node3D
 var evergreen:Mesh
 var evergreen_lod:Mesh
 var birch:Mesh
@@ -70,6 +72,7 @@ func configure_environment(environment:Environment,sun:DirectionalLight3D) -> vo
 func apply_quality(quality:int,environment:Environment,sun:DirectionalLight3D) -> void:
 	var distance:float=[.64,.85,1.0,1.12][quality]
 	library.apply_quality(quality)
+	if is_instance_valid(water_effects):water_effects.quality=quality
 	for batch in vegetation_batches:
 		batch.visibility_range_end=float(batch.get_meta("base_range"))*distance
 		batch.visibility_range_begin=float(batch.get_meta("base_start"))*distance
@@ -92,13 +95,16 @@ func add_mesh(mesh:Mesh,material:Material,where:Vector3,parent:Node3D=self) -> M
 	instance.position=where
 	return instance
 
-func water() -> void:
+func water(level:float) -> void:
 	var plane:=PlaneMesh.new()
 	plane.size=Vector2(250,12)
 	var material:=ShaderMaterial.new()
 	material.shader=RiverShader
 	material.set_shader_parameter("sky_map",preload("res://environment/textures/evening_sky.hdr"))
-	add_mesh(plane,material,Vector3(0,-.06,-20))
+	add_mesh(plane,material,Vector3(0,level,-20))
+	water_effects=RiverEffects.new()
+	add_child(water_effects)
+	water_effects.setup(material,level)
 
 func grass_mesh() -> Mesh:
 	var b:=MeshBuilder.new()
@@ -463,6 +469,7 @@ func timber_house(where:Vector3,angle:float,is_post:bool) -> void:
 		add_mesh(bulb,bulb_mat,Vector3(0,2.78,3.68),body)
 
 func post_interior(body:StaticBody3D)->void:
+	preload("res://environment/post_detail.gd").build(body)
 	# Model a usable room behind the exterior. Existing cargo is collected on the loading apron.
 	var timber:=MeshBuilder.new()
 	var paint:=MeshBuilder.new()
@@ -706,8 +713,8 @@ func service_props() -> void:
 	for slat in 3:b.box(bench+Vector3(0,.44,-.23+slat*.23),Vector3(2,.08,.20),wood.lightened(.06*slat))
 	add_mesh(b.finish(),solid_material,Vector3.ZERO)
 
-func build() -> void:
-	water()
+func build(water_level:float) -> void:
+	water(water_level)
 	bridge()
 	hills()
 	training_hills()

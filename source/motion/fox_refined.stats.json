@@ -1,0 +1,37 @@
+{
+  "model": "fox",
+  "original_vertices": 4693,
+  "original_triangles": 9398,
+  "new_triangles": 11406,
+  "rig_bones": 19,
+  "actions": [
+    "Air",
+    "BraceL",
+    "BraceR",
+    "Burden",
+    "Carry",
+    "Exit",
+    "Haul",
+    "Hold",
+    "Idle",
+    "Land",
+    "Mount",
+    "Passenger",
+    "Place",
+    "Rescue",
+    "Ride",
+    "Run",
+    "Sidecar",
+    "Sprint",
+    "Take",
+    "Together",
+    "Toss",
+    "Tumble",
+    "Walk"
+  ],
+  "surfaces": 1,
+  "uv_layers": [
+    "Expression",
+    "SurfaceDetail"
+  ]
+}

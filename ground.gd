@@ -2,6 +2,7 @@ class_name RangeMap extends Node3D
 const S=preload("res://shape.gd")
 const Rural=preload("res://environment/rural_environment.gd")
 var landscape=Rural.new()
+const WATER_LEVEL:=-.06
 var flow:=2.4
 var sun:=DirectionalLight3D.new()
 const DEST:=[Vector3(0,0,-39),Vector3(24,0,-48)]
@@ -78,10 +79,13 @@ func _ready()->void:
 	block(Vector3(-3,.5,2),Vector3(1.8,1,1),"9f4939")
 	block(Vector3(-4,.24,7),Vector3(2,.48,.7),"905735")
 	block(Vector3(7,.75,-8),Vector3(.6,1.5,.6),"c04b34")
-	landscape.build()
+	landscape.build(WATER_LEVEL)
 
 func configure_world_light()->void:
 	landscape.configure_environment(get_child(0).environment,sun)
 
 func apply_graphics_quality(quality:int)->void:
 	landscape.apply_quality(quality,get_child(0).environment,sun)
+
+func update_water_visuals(dt:float,players:Array,parcels:Array,vehicle:Node3D)->void:
+	if is_instance_valid(landscape.water_effects):landscape.water_effects.advance(dt,players,parcels,vehicle,flow)
