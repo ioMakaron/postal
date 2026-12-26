@@ -221,7 +221,7 @@ func signature()->Array:
 			var v:=[c.held,roundi(c.load_kg),scene.bike.occupied(2),c.position.distance_to(scene.bike.position)<3.3]
 			for b in d.boxes:v.append(Vector2i(b.place,b.slot))
 			return v
-		"Квитанции","Заказы":return [d.jobs.duplicate(),d.receipts.size(),d.money,c.position.distance_to(Vector3(-3,0,2))<=4.5]
+		"Квитанции","Заказы":return [d.jobs.duplicate(),d.receipts.size(),d.money,scene.field.can_order(c.position)]
 		"Снабжение","Экипировка":return [d.money,c.gear,c.supplies]
 	return []
 
@@ -422,8 +422,8 @@ func orders(d:Depot,c:Courier)->void:
 		line("%s    /    %d кг    %s"%[b.spec.title,b.mass,"Хрупкое" if b.spec.fragile else ""],20)
 		if b.spec.expiry>0:line("Срок %d с"%maxf(0,b.spec.expiry-b.age),16,true)
 	if d.jobs[order_id]==0:
-		if c.position.distance_to(Vector3(-3,0,2))<=4.5:action(ui,"Принять заказ",order_action.bind(KEY_1+order_id))
-		else:line("Подойдите к стойке для получения.",17,true)
+		if scene.field.can_order(c.position):action(ui,"Принять заказ",order_action.bind(KEY_1+order_id))
+		else:line("Подойдите к стойке или войдите на почту.",17,true)
 	elif d.jobs[order_id]==1:action(ui,"Отказаться от остатка",order_action.bind(800+order_id))
 	foot("Карта",navigate.bind("Карта"))
 	foot("Квитанции",navigate.bind("Квитанции"))

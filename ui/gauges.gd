@@ -62,7 +62,7 @@ func _draw()->void:
 		elif c.held>=0:hint="E   Отпустить     F   Уложить"
 		elif c.position.distance_to(b.position)<3.3:hint="V   Сесть      C   Коляска"
 		elif d.nearest(scene.local)>=0:hint="E   Взять"
-		elif c.position.distance_to(Vector3(-3,0,2))<4.5:hint="O   Заказы"
+		elif scene.field.can_order(c.position):hint="O   Заказы"
 		title(size-Vector2(247,28),"%.0f кг    /    %s    /    %d ₽"%[c.load_kg,scene.field.surface(c.position),d.money],15)
 	if hint:title(Vector2(size.x/2-100,size.y-27),hint)
 	if scene.debug_on:title(Vector2(24,88),"%d кадр/с   %.1f м/с   %s"%[Engine.get_frames_per_second(),c.velocity.length(),scene.multiplayer.get_peers()])

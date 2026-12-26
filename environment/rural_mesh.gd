@@ -18,8 +18,31 @@ func box(center:Vector3,size:Vector3,color:Color,rotation:=Basis.IDENTITY) -> vo
 	var p:Array[Vector3]=[]
 	for v in [Vector3(-1,-1,-1),Vector3(1,-1,-1),Vector3(1,1,-1),Vector3(-1,1,-1),Vector3(-1,-1,1),Vector3(1,-1,1),Vector3(1,1,1),Vector3(-1,1,1)]:
 		p.append(center+rotation*(v*size*.5))
+	surface.set_smooth_group(-1)
 	for face in [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]:
 		quad(p[face[0]],p[face[1]],p[face[2]],p[face[3]],color)
+	surface.set_smooth_group(0)
+
+func rounded_box(center:Vector3,size:Vector3,radius:float,color:Color)->void:
+	var half:=size*.5
+	var core:=half-Vector3.ONE*radius
+	for direction in [Vector3.RIGHT,Vector3.LEFT,Vector3.UP,Vector3.DOWN,Vector3.FORWARD,Vector3.BACK]:
+		var normal:Vector3=direction
+		var u:=Vector3.UP if absf(normal.y)<.8 else Vector3.RIGHT
+		var v:=u.cross(normal)
+		var hu:=half.dot(u.abs())
+		var hv:=half.dot(v.abs())
+		var depth:=half.dot(normal.abs())
+		var u_values:=[-hu,-hu+radius*.4,-hu+radius,0.0,hu-radius,hu-radius*.4,hu]
+		var v_values:=[-hv,-hv+radius*.4,-hv+radius,0.0,hv-radius,hv-radius*.4,hv]
+		for i in 6:
+			for j in 6:
+				var corners:Array[Vector3]=[]
+				for pair in [Vector2(u_values[i],v_values[j]),Vector2(u_values[i+1],v_values[j]),Vector2(u_values[i+1],v_values[j+1]),Vector2(u_values[i],v_values[j+1])]:
+					var p:Vector3=normal*depth+u*pair.x+v*pair.y
+					var inside:=p.clamp(-core,core)
+					corners.append(center+inside+(p-inside).normalized()*radius)
+				quad(corners[0],corners[1],corners[2],corners[3],color)
 
 func tapered(a:Vector3,b:Vector3,r0:float,r1:float,color:Color,segments:=9) -> void:
 	var axis:Vector3=(b-a).normalized()

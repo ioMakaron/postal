@@ -1,0 +1,223 @@
+[
+  {
+    "asset": "forrest_ground_01",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "forest_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+        "md5": "236e7d928f5e357a194fd92de189cbe4"
+      },
+      {
+        "file": "forest_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg",
+        "md5": "ba4265df25aea293913d004b69ef9ab0"
+      },
+      {
+        "file": "forest_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_arm_1k.jpg",
+        "md5": "0bca8bef07d3c48faea4aae3fac9a757"
+      }
+    ]
+  },
+  {
+    "asset": "worn_asphalt",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "asphalt_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_diff_1k.jpg",
+        "md5": "8777234b139e454eaabcda0eb8115e45"
+      },
+      {
+        "file": "asphalt_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_nor_gl_1k.jpg",
+        "md5": "706a5c4e817c4d927029920578c01312"
+      },
+      {
+        "file": "asphalt_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_arm_1k.jpg",
+        "md5": "266dd8657cd7ead2f2fd16651e316bbf"
+      }
+    ]
+  },
+  {
+    "asset": "gravel_road",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "gravel_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_diff_1k.jpg",
+        "md5": "d259491a6cb5ca0e96d3941758f8bb47"
+      },
+      {
+        "file": "gravel_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_nor_gl_1k.jpg",
+        "md5": "6be4a6d4c869c9714c0224619d587837"
+      },
+      {
+        "file": "gravel_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_arm_1k.jpg",
+        "md5": "a318d3934405e9b33e9808edd1e31016"
+      }
+    ]
+  },
+  {
+    "asset": "mud_forest",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "mud_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_forest/mud_forest_diff_1k.jpg",
+        "md5": "d3ea8fc962bbf54d66fc5723cd0096c1"
+      },
+      {
+        "file": "mud_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_forest/mud_forest_nor_gl_1k.jpg",
+        "md5": "6e2f0d15fdf402ca5221f63d0bfbeb60"
+      },
+      {
+        "file": "mud_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mud_forest/mud_forest_arm_1k.jpg",
+        "md5": "344cbb172e258e528586ff959e84d825"
+      }
+    ]
+  },
+  {
+    "asset": "wood_peeling_paint_weathered",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "painted_wood_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_diff_1k.jpg",
+        "md5": "aefb69e623845126ade66707a6893fc2"
+      },
+      {
+        "file": "painted_wood_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_nor_gl_1k.jpg",
+        "md5": "8f00472450256df53d39481a7a91fdd8"
+      },
+      {
+        "file": "painted_wood_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_arm_1k.jpg",
+        "md5": "b40456c20ef902b128734223c7cce345"
+      }
+    ]
+  },
+  {
+    "asset": "wood_planks_dirt",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "wood_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_diff_1k.jpg",
+        "md5": "cdc685fd750a80fefdbf433dcfa7bb16"
+      },
+      {
+        "file": "wood_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_nor_gl_1k.jpg",
+        "md5": "74b51ed3f1ea4780beee3e2d0eb193e7"
+      },
+      {
+        "file": "wood_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_arm_1k.jpg",
+        "md5": "6275cbf79a4e3a8961efbd259a66de35"
+      }
+    ]
+  },
+  {
+    "asset": "worn_corrugated_iron",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "roof_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_diff_1k.jpg",
+        "md5": "dee4306e2c337afcb3a815eb3345c7bd"
+      },
+      {
+        "file": "roof_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_nor_gl_1k.jpg",
+        "md5": "b1fdf9a7fa3ca2764fe1621a6bdea0db"
+      },
+      {
+        "file": "roof_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_arm_1k.jpg",
+        "md5": "f3b57105dd0a36bac14baa49bb868264"
+      }
+    ]
+  },
+  {
+    "asset": "knotted_pine_bark",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "bark_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knotted_pine_bark/knotted_pine_bark_diff_1k.jpg",
+        "md5": "17c1ed021dd1363b0dd0f9dbc0655063"
+      },
+      {
+        "file": "bark_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knotted_pine_bark/knotted_pine_bark_nor_gl_1k.jpg",
+        "md5": "3ef7e8efda7ff66a50224d9ef0f86649"
+      },
+      {
+        "file": "bark_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knotted_pine_bark/knotted_pine_bark_arm_1k.jpg",
+        "md5": "ef190a79d81dd9c823ef496d4d2d4d05"
+      }
+    ]
+  },
+  {
+    "asset": "concrete_moss",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "concrete_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_moss/concrete_moss_diff_1k.jpg",
+        "md5": "7a867685b1d14b65020884573ae43dc4"
+      },
+      {
+        "file": "concrete_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_moss/concrete_moss_nor_gl_1k.jpg",
+        "md5": "591790eb179354959efb03c33c6fc231"
+      },
+      {
+        "file": "concrete_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_moss/concrete_moss_arm_1k.jpg",
+        "md5": "2ffc67e50b471e0bdc3455d4a7d2671b"
+      }
+    ]
+  },
+  {
+    "asset": "rock_wall_02",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "stone_albedo.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_02/rock_wall_02_diff_1k.jpg",
+        "md5": "19204f9cc44062a87bb9270c1341c237"
+      },
+      {
+        "file": "stone_normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_02/rock_wall_02_nor_gl_1k.jpg",
+        "md5": "218d1718fe8d64e096ca59e40a1a3e67"
+      },
+      {
+        "file": "stone_arm.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_02/rock_wall_02_arm_1k.jpg",
+        "md5": "b62a3a7a8d3010032f4f919b6fe21098"
+      }
+    ]
+  },
+  {
+    "asset": "evening_road_01_puresky",
+    "license": "CC0",
+    "files": [
+      {
+        "file": "evening_sky.hdr",
+        "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/evening_road_01_puresky_2k.hdr",
+        "md5": "a33ff15f2c60d2554d0f72f4563256ac"
+      }
+    ]
+  }
+]

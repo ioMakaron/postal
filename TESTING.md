@@ -24,3 +24,11 @@
 - `godot --rendering-method gl_compatibility --resolution 1280x720 --script res://environment/test_photo.gd` проверяет реальную запись PNG, удаляя временный файл после проверки.
 - `POSTAL_REVIEW_DIR=/tmp POSTAL_GRAPHICS_QUALITY=2 godot --rendering-method gl_compatibility --resolution 1920x1080 --script res://environment/review.gd` — фиксированные камеры почты, реки, адреса и модели персонажей. Повторить с Forward+.
 - `POSTAL_GRAPHICS_QUALITY=0 godot --rendering-method gl_compatibility --resolution 1920x1080 --disable-vsync --script res://benchmark.gd` — замер выбранного пресета 0–3. Методика в PERFORMANCE.md.
+
+
+## Графическая детализация
+
+- `test_environment.gd` проверяет также высоту естественного учебного склона и реальный проход `Courier` по наружным ступеням внутрь почты.
+- `test_interface.gd` проверяет принятие второго заказа внутри помещения через обычное действие.
+- `POSTAL_REVIEW_PREFIX=postal-stage1-pbr POSTAL_REVIEW_DIR=/tmp POSTAL_GRAPHICS_QUALITY=2 godot --rendering-method forward_plus --resolution 1920x1080 --script res://environment/review.gd` также сохраняет крупные виды материалов, интерьера и постановочный кадр героев из игрового viewport.
+- `POSTAL_BENCH_TRAVEL=1 POSTAL_GRAPHICS_QUALITY=1 godot --rendering-method gl_compatibility --resolution 1920x1080 --disable-vsync --script res://benchmark.gd` измеряет 12 секунд реального передвижения курьера по мосту и до адреса с обычной игровой камерой. Вывод содержит положение и число достигнутых точек.

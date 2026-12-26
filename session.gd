@@ -304,7 +304,7 @@ func _unhandled_input(e:InputEvent)->void:
 		elif e.physical_keycode==KEY_I:menu("Квитанции")
 		elif OS.is_debug_build() and e.physical_keycode==KEY_F1:debug_on=not debug_on
 		elif OS.is_debug_build() and local==0 and e.physical_keycode==KEY_F6:bike.recover()
-		elif e.physical_keycode==KEY_E and players[local].held<0 and depot.nearest(local)<0 and players[local].position.distance_to(Vector3(-3,0,2))<4.5:menu("Заказы")
+		elif e.physical_keycode==KEY_E and players[local].held<0 and depot.nearest(local)<0 and field.can_order(players[local].position):menu("Заказы")
 		else:act(e.physical_keycode)
 func act(key:int)->void:
 	if local==0:action(0,key)
@@ -379,7 +379,7 @@ func action(i:int,key:int)->void:
 	if c.seat>=0:return
 	if key==KEY_SPACE:c.jump=true
 	if key==KEY_E:
-		if c.position.distance_to(Vector3(-3,0,2))<4.5 and c.held<0 and depot.nearest(i)<0:
+		if field.can_order(c.position) and c.held<0 and depot.nearest(i)<0:
 			if i==local:menu("Заказы")
 		else:depot.grab(i)
 	if key==KEY_F:depot.auto_pack(i)
@@ -388,7 +388,11 @@ func action(i:int,key:int)->void:
 		depot.release(i,true)
 	if key==KEY_G:depot.drop(i)
 	if key==KEY_X:c.turn+=PI/2
-	if key in [KEY_1,KEY_2]:depot.accept(i,key-KEY_1)
+	if key in [KEY_1,KEY_2]:
+		var index:=key-KEY_1
+		var available:bool=depot.jobs[index]==0
+		depot.accept(i,index)
+		if i==local and available and depot.jobs[index]==1 and field.is_inside_post(c.position):note="Груз выдан на погрузочной площадке"
 	if key in [KEY_B,KEY_H]:
 		var k:=depot.nearest(i)
 		if other.visible and other.position.distance_to(c.position)<2.1:other.force=-c.basis.z*8

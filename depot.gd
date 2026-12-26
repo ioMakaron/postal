@@ -24,7 +24,7 @@ func setup(p:Array[Courier],map:RangeMap)->void:
 		if id==9:b.position=Vector3(0,1,-5)
 		if id>=10:b.locate(-2)
 func accept(i:int,j:int)->void:
-	if jobs[j]!=0 or people[i].position.distance_to(Vector3(-3,0,2))>4.5:return
+	if jobs[j]!=0 or not field.can_order(people[i].position):return
 	jobs[j]=1
 	for k in 2:
 		var b:=boxes[10+j*2+k]

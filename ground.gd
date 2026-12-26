@@ -14,6 +14,12 @@ func block(p:Vector3,d:Vector3,c:String,angle:=0.0)->void:
 	if c not in ["9f4939","905735","926442"]:
 		S.piece(b,Vector3.ZERO,d,c).material_override=landscape.ground_material(c)
 
+func is_inside_post(p:Vector3)->bool:
+	return p.x>-17.0 and p.x<-12.0 and p.z>-8.65 and p.z<-.96 and p.y>=.25 and p.y<3.2
+
+func can_order(p:Vector3)->bool:
+	return p.distance_to(Vector3(-3,0,2))<=4.5 or is_inside_post(p)
+
 func surface(p:Vector3)->String:
 	if absf(p.z+20)<6 and absf(p.x-10)>3:
 		return "Брод" if absf(p.x)<4 else "Река"
@@ -60,8 +66,6 @@ func _ready()->void:
 		var x:float=-10-i*9
 		block(Vector3(x,-.04,0),Vector3(8,.12,18),["684637","577e56","837e7a"][i])
 		S.signpost(self,Vector3(x,0,-8),surface(Vector3(x,0,0)))
-		var a:float=.18+i*.21
-		block(Vector3(19+i*6,sin(a)*5-.2,-3),Vector3(5,.4,10),"a98865",a)
 	for i in range(9):
 		block(Vector3(17,.09*i,6-i*.65),Vector3(2,.18*(i+1),.65),"ae9279")
 		block(Vector3(-29+i%3,.17,i*1.6-6),Vector3(.7,.45,.7),"766b63",i*.3)

@@ -1,5 +1,6 @@
 class_name Parcel extends RigidBody3D
 const S=preload("res://shape.gd")
+const CARGO_SHADER=preload("res://environment/cargo_material.gdshader")
 var visual:=Node3D.new()
 var spec:ParcelSpec
 var kind:int
@@ -19,10 +20,23 @@ func build(k:int)->void:
 	var d:=spec.size
 	S.hit(self,d)
 	add_child(visual)
-	S.piece(visual,Vector3.ZERO,d,["c18c50","cb9351","b67c43","eed19a","60737a","973933","dddebb","c68b46","a96637","eee8d3"][k])
+	var paint:Color=Color(["c18c50","cb9351","b67c43","eed19a","60737a","973933","dddebb","c68b46","a96637","cec5af"][k])
+	var body_material:=ShaderMaterial.new()
+	body_material.shader=CARGO_SHADER
+	body_material.set_shader_parameter("base_color",paint)
+	body_material.set_shader_parameter("enamel",k in [4,5,9])
+	var body:=S.piece(visual,Vector3.ZERO,d,paint.to_html())
+	body.material_override=body_material
 	if k==9:
-		S.piece(visual,Vector3(0,.36,0),Vector3(.94,.041,.88),"425361")
-		S.piece(visual,Vector3(-.35,0,.46),Vector3(.04,.46,.07),"536775")
+		# Worn enamel doors, gasket, handles and ventilated toe plate retain the cargo envelope.
+		S.piece(visual,Vector3(0,.38,.438),Vector3(.90,.035,.025),"4e514a")
+		for pair in [[.65,.53],[-.29,1.25]]:
+			var door:=S.piece(visual,Vector3(0,pair[0],.435),Vector3(.885,pair[1],.035),"d6cfba")
+			door.material_override=body_material
+		S.piece(visual,Vector3(-.35,.63,.464),Vector3(.045,.23,.055),"535c55")
+		S.piece(visual,Vector3(-.35,-.10,.464),Vector3(.045,.43,.055),"535c55")
+		S.piece(visual,Vector3(0,-.865,.437),Vector3(.86,.115,.025),"555c57")
+		for slot in 9:S.piece(visual,Vector3(-.34+slot*.085,-.865,.453),Vector3(.047,.072,.012),"373c38")
 	elif k!=8:
 		S.piece(visual,Vector3.ZERO,Vector3(.055,d.y+.007,d.z+.007),"704635")
 		S.piece(visual,Vector3.ZERO,Vector3(d.x+.009,.05,d.z+.009),"f4cb79")
