@@ -257,6 +257,7 @@ func open_page(which:String)->void:
 	card.visible=page not in ["","Карта"]
 	footer.visible=page not in ["","Главная"]
 	map.visible=page=="Карта"
+	if map.visible and scene.campaign:map.campaign=scene.campaign
 	art.visible=page!=""
 	gauges.visible=page=="" or (page=="Ведомость" and scene.selected>=0)
 	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED if page=="" else Input.MOUSE_MODE_VISIBLE
@@ -305,6 +306,8 @@ func focus_current()->void:
 
 func home()->void:
 	var items:=[]
+	if FileAccess.file_exists(scene.STORY_PATH) or FileAccess.file_exists(scene.STORY_PATH+".bak"):
+		items.append(action(ui,"Продолжить историю",scene.start_story.bind(true)))
 	if FileAccess.file_exists(scene.save_path) or FileAccess.file_exists(scene.save_path+".bak"):
 		items.append(action(ui,"Продолжить",resume_shift))
 	items.append(link("Новая игра","Новая игра"))
@@ -421,7 +424,8 @@ func editor()->void:
 				b.add_theme_stylebox_override("normal",plate(RED))
 			if idx>=2:b.modulate=Color(1,1,1,.48)
 	line("Для смены доступны кот и лиса.",16)
-	action(ui,"Начать смену",scene.play.bind("solo"))
+	action(ui,"Испытательный срок   •   История",scene.start_story.bind(false))
+	action(ui,"Свободная смена",scene.play.bind("solo"))
 
 func pick(i:int)->void:
 	species=i
@@ -430,6 +434,9 @@ func pick(i:int)->void:
 	open_page(page)
 
 func orders(d:Depot,c:Courier)->void:
+	if scene.campaign:
+		scene.campaign.orders_page(self)
+		return
 	for i in 2:
 		var a:Parcel=d.boxes[10+i*2]
 		var b:Parcel=d.boxes[11+i*2]
@@ -486,7 +493,8 @@ func manifest(d:Depot,c:Courier)->void:
 		if b.place!=scene.local and c.held!=k:continue
 		count+=1
 		var slot:String=d.SLOTS[b.slot] if b.place==scene.local else "Захват"
-		var address:String=d.ADDRESS[b.order] if b.order>=0 else "Склад"
+		var address:String="Склад"
+		if b.order>=0:address=scene.campaign.run.orders[b.order].address if scene.campaign else d.ADDRESS[b.order]
 		var item:=action(ui,"%s   /   %d кг\n%s   •   %s"%[address,b.mass,b.spec.title,slot],choose.bind(k))
 		if k!=selected:continue
 		first=item
@@ -577,6 +585,9 @@ func select_product(i:int)->void:
 	open_page(page)
 
 func receipt(d:Depot)->void:
+	if scene.campaign:
+		scene.campaign.receipt_page(self)
+		return
 	var total:=0
 	var count:=d.receipts.size()
 	table_row("Адрес и груз","Сохранность","Выплата")

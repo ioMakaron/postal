@@ -1,0 +1,725 @@
+[
+  {
+    "category": "courier",
+    "collider_m": [
+      0.680000007152557,
+      1.85000002384186,
+      0.680000007152557
+    ],
+    "compatible": [
+      "sidecar",
+      "parcel"
+    ],
+    "dependencies": [
+      "res://courier_face.gd",
+      "res://courier_motion.gd",
+      "res://courier_lids.png",
+      "res://courier_features.png",
+      "res://courier_face.gdshader"
+    ],
+    "errors": [],
+    "id": "fox",
+    "interaction": [
+      "Hand1",
+      "Hand-1",
+      "Body"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": null,
+    "materials": 1,
+    "model": "res://courier_fox.glb",
+    "name": "Лис",
+    "preview": "res://source/motion/fox_view0.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/10_fox.png",
+    "runtime": "res://courier.gd",
+    "runtime_m": [
+      1.1251494884491,
+      1.99738907814026,
+      1.03394258022308
+    ],
+    "source": "res://source/motion/fox_refined.blend",
+    "textures": {
+      "features": [
+        256,
+        256
+      ],
+      "leather_albedo": [
+        1024,
+        1024
+      ],
+      "leather_arm": [
+        1024,
+        1024
+      ],
+      "leather_normal": [
+        1024,
+        1024
+      ],
+      "lids": [
+        512,
+        4
+      ],
+      "uniform_albedo": [
+        1024,
+        1026
+      ],
+      "uniform_arm": [
+        1024,
+        1026
+      ],
+      "uniform_normal": [
+        1024,
+        1026
+      ]
+    },
+    "triangles": 11406,
+    "version": 1
+  },
+  {
+    "category": "courier",
+    "collider_m": [
+      0.680000007152557,
+      1.85000002384186,
+      0.680000007152557
+    ],
+    "compatible": [
+      "sidecar",
+      "parcel"
+    ],
+    "dependencies": [
+      "res://courier_face.gd",
+      "res://courier_motion.gd",
+      "res://courier_lids.png",
+      "res://courier_features.png",
+      "res://courier_face.gdshader"
+    ],
+    "errors": [],
+    "id": "cat",
+    "interaction": [
+      "Hand1",
+      "Hand-1",
+      "Body"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": null,
+    "materials": 1,
+    "model": "res://courier_cat.glb",
+    "name": "Кот",
+    "preview": "res://source/motion/cat_view0.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/couriers.png",
+    "runtime": "res://courier.gd",
+    "runtime_m": [
+      1.23434233665466,
+      1.87206268310547,
+      0.856396794319153
+    ],
+    "source": "res://source/motion/cat_refined.blend",
+    "textures": {
+      "features": [
+        256,
+        256
+      ],
+      "leather_albedo": [
+        1024,
+        1024
+      ],
+      "leather_arm": [
+        1024,
+        1024
+      ],
+      "leather_normal": [
+        1024,
+        1024
+      ],
+      "lids": [
+        512,
+        4
+      ],
+      "uniform_albedo": [
+        1024,
+        1026
+      ],
+      "uniform_arm": [
+        1024,
+        1026
+      ],
+      "uniform_normal": [
+        1024,
+        1026
+      ]
+    },
+    "triangles": 11644,
+    "version": 1
+  },
+  {
+    "category": "resident",
+    "collider_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://characters/chapter00/villager.gd",
+      "res://characters/chapter00/face.gdshader"
+    ],
+    "errors": [],
+    "id": "borya",
+    "interaction": [
+      "talking"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": null,
+    "materials": 1,
+    "model": "res://characters/chapter00/borya.glb",
+    "name": "Боря",
+    "preview": "res://source/chapter00/villagers/borya/perspective.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/art/references/chapter_00_npcs/borya_v001.png",
+    "runtime": "res://characters/chapter00/borya.tscn",
+    "runtime_m": [
+      1.32888889312744,
+      1.81759262084961,
+      0.905185163021088
+    ],
+    "source": "res://source/chapter00/villagers/borya/stage9.blend",
+    "textures": {
+      "atlas": [
+        1024,
+        1024
+      ]
+    },
+    "triangles": 7564,
+    "version": 1
+  },
+  {
+    "category": "resident",
+    "collider_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://characters/chapter00/villager.gd",
+      "res://characters/chapter00/face.gdshader"
+    ],
+    "errors": [],
+    "id": "semyonych",
+    "interaction": [
+      "talking"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": null,
+    "materials": 1,
+    "model": "res://characters/chapter00/semyonych.glb",
+    "name": "Семёныч",
+    "preview": "res://source/chapter00/villagers/semyonych/perspective.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/art/references/chapter_00_npcs/semyonych_v001.png",
+    "runtime": "res://characters/chapter00/semyonych.tscn",
+    "runtime_m": [
+      1.00049531459808,
+      1.73000001907349,
+      0.933790802955627
+    ],
+    "source": "res://source/chapter00/villagers/semyonych/stage9.blend",
+    "textures": {
+      "atlas": [
+        1024,
+        1024
+      ]
+    },
+    "triangles": 7112,
+    "version": 1
+  },
+  {
+    "category": "resident",
+    "collider_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://characters/chapter00/villager.gd",
+      "res://characters/chapter00/face.gdshader"
+    ],
+    "errors": [],
+    "id": "zina",
+    "interaction": [
+      "talking"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": null,
+    "materials": 1,
+    "model": "res://characters/chapter00/zina.glb",
+    "name": "Зина",
+    "preview": "res://source/chapter00/villagers/zina/perspective.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/art/references/chapter_00_npcs/zina_v001.png",
+    "runtime": "res://characters/chapter00/zina.tscn",
+    "runtime_m": [
+      0.931651890277863,
+      1.67999994754791,
+      0.555707693099976
+    ],
+    "source": "res://source/chapter00/villagers/zina/stage9.blend",
+    "textures": {
+      "atlas": [
+        1024,
+        1024
+      ]
+    },
+    "triangles": 7112,
+    "version": 1
+  },
+  {
+    "category": "vehicle",
+    "collider_m": [
+      1.74500000476837,
+      0.670000016689301,
+      1.99000000953674
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://bike_spec.gd",
+      "res://shape.gd"
+    ],
+    "errors": [],
+    "id": "sidecar",
+    "interaction": [
+      "Handlebars",
+      "SEATS",
+      "RACK"
+    ],
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 184.0,
+    "materials": 7,
+    "model": "res://steering.glb",
+    "name": "Мотоцикл с коляской",
+    "preview": "res://source/bike/final/three_quarter.png",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/vehicles.png",
+    "runtime": "res://bike.gd",
+    "runtime_m": [
+      2.1580126285553,
+      1.64616966247559,
+      2.52961254119873
+    ],
+    "source": "res://source/bike/final.blend",
+    "textures": {},
+    "triangles": 3632,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.340000003576279,
+      0.28999999165535,
+      0.310000002384186
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_00",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 0,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 3.0,
+    "materials": 4,
+    "name": "Малая",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.349000006914139,
+      0.296999990940094,
+      0.32150000333786
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.509999990463257,
+      0.419999986886978,
+      0.419999986886978
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_01",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 1,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 8.0,
+    "materials": 4,
+    "name": "Средняя",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.518999993801117,
+      0.426999986171722,
+      0.431499987840652
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.720000028610229,
+      0.560000002384186,
+      0.519999980926514
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_02",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 2,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 14.0,
+    "materials": 4,
+    "name": "Крупная",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.72900003194809,
+      0.567000031471252,
+      0.531499981880188
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.409999996423721,
+      0.379999995231628,
+      0.330000013113022
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_03",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 3,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 4.0,
+    "materials": 4,
+    "name": "Стекло",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.418999999761581,
+      0.386999994516373,
+      0.341500014066696
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.560000002384186,
+      0.449999988079071,
+      0.479999989271164
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_04",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 4,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 29.0,
+    "materials": 4,
+    "name": "Металл",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.569000005722046,
+      0.456999987363815,
+      0.491499990224838
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.319999992847443,
+      0.5,
+      0.230000004172325
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_05",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 5,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 10.0,
+    "materials": 4,
+    "name": "Канистра",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.328999996185303,
+      0.507000029087067,
+      0.241500005125999
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.419999986886978,
+      0.360000014305115,
+      0.379999995231628
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_06",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 6,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 6.0,
+    "materials": 4,
+    "name": "Молоко",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.428999990224838,
+      0.367000013589859,
+      0.391499996185303
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.430000007152557,
+      0.479999989271164,
+      0.370000004768372
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_07",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 7,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 9.0,
+    "materials": 4,
+    "name": "Верх",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.439000010490417,
+      0.486999988555908,
+      0.381500005722046
+    ],
+    "textures": {},
+    "triangles": 48,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      3.0,
+      0.180000007152557,
+      0.46000000834465
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_08",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 8,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 18.0,
+    "materials": 1,
+    "name": "Доска",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      3.0,
+      0.180000007152557,
+      0.46000000834465
+    ],
+    "textures": {},
+    "triangles": 12,
+    "version": 1
+  },
+  {
+    "category": "parcel",
+    "collider_m": [
+      0.930000007152557,
+      1.87999999523163,
+      0.870000004768372
+    ],
+    "compatible": [
+      "fox",
+      "cat"
+    ],
+    "dependencies": [
+      "res://parcel_spec.gd",
+      "res://characters/parcel_harness.gd",
+      "res://environment/cargo_material.gdshader"
+    ],
+    "errors": [],
+    "id": "parcel_09",
+    "interaction": [
+      "grips"
+    ],
+    "kind": 9,
+    "license_record": "res://ASSET_LICENSES.md",
+    "lod": "unverified",
+    "mass_kg": 68.0,
+    "materials": 14,
+    "name": "Холодильник",
+    "quality": "measurements_only",
+    "reference": "res://docs/Postal_Astra_Art03/art/06_cargo.png",
+    "runtime": "res://parcel.gd",
+    "runtime_m": [
+      0.930000007152557,
+      1.87999999523163,
+      0.926499962806702
+    ],
+    "textures": {},
+    "triangles": 192,
+    "version": 1
+  }
+]

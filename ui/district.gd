@@ -1,5 +1,6 @@
 extends Control
 var markers:Array[Vector2]=[]
+var campaign
 var scale_map:=1.0
 var cursor:=Vector2.ZERO
 const INK:=Color("23374c")
@@ -23,7 +24,7 @@ func mark_center()->void:
 	queue_redraw()
 
 func project(p:Vector2)->Vector2:
-	return size*.5+p*size.y*.0107*scale_map
+	return size*.5+p*size.y*(.0059 if campaign else .0107)*scale_map
 
 func _gui_input(e:InputEvent)->void:
 	if e is InputEventMouseButton and e.pressed:
@@ -67,7 +68,12 @@ func _draw()->void:
 	draw_line(project(Vector2(-10,0)),project(Vector2(-10,0))+Vector2(0,1),Color("82a7b9"),20)
 	for pair in [[Vector2(-13,22),"Почта"],[Vector2(-10,0),"Брод"],[Vector2(0,0),"Мост"],[Vector2(-3,12),"Заправка"]]:
 		point(pair[0],pair[1])
-	for i in 2:
+	if campaign:
+		point(Vector2(-14,27),"Дом")
+		for i in campaign.run.orders.size():
+			var dest:Vector3=campaign.sites.positions[i]
+			point(Vector2(dest.x-10,dest.z+20),str(i+1))
+	for i in (0 if campaign else 2):
 		var pos:Vector3=RangeMap.DEST[i]
 		point(Vector2(pos.x-10,pos.z+20),Depot.ADDRESS[i])
 	for m in markers:

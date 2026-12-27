@@ -1,6 +1,6 @@
 extends RefCounted
 const VERSION:=1
-static func checkpoint(data:Array,path:String)->bool:
+static func checkpoint(data:Array,path:String,story:=false)->bool:
 	var raw:=var_to_bytes([VERSION,data])
 	var f:=FileAccess.open(path+".tmp",FileAccess.WRITE)
 	if not f:return false
@@ -9,9 +9,9 @@ static func checkpoint(data:Array,path:String)->bool:
 	f.flush()
 	var ok:=f.get_error()==OK
 	f.close()
-	if not ok or read(path+".tmp").is_empty():return false
+	if not ok or read(path+".tmp",story).is_empty():return false
 	if FileAccess.file_exists(path):
-		if read(path).is_empty():
+		if read(path,story).is_empty():
 			# Keep the last valid backup when recovering a damaged current save.
 			if DirAccess.remove_absolute(path)!=OK:return false
 		elif DirAccess.rename_absolute(path,path+".bak")!=OK:return false
@@ -24,7 +24,7 @@ static func hash_data(raw:PackedByteArray)->PackedByteArray:
 	h.start(HashingContext.HASH_SHA256)
 	h.update(raw)
 	return h.finish()
-static func read(path:String)->Array:
+static func read(path:String,story:=false)->Array:
 	var f:=FileAccess.open(path,FileAccess.READ)
 	if not f or f.get_length()<40 or f.get_length()>200000:return []
 	var raw:=f.get_buffer(f.get_length()-32)
@@ -32,7 +32,7 @@ static func read(path:String)->Array:
 	var record:Variant=bytes_to_var(raw)
 	if not record is Array or record.size()!=2 or record[0]!=VERSION:return []
 	var a:Array=record[1]
-	if a.size()!=4 or a[0].size()!=14 or a[1].size()!=14 or a[2].size()!=17 or a[3].size()!=6:return []
+	if a.size()!=(5 if story else 4) or a[0].size()!=14 or a[1].size()!=14 or a[2].size()!=17 or a[3].size()!=6:return []
 	for i in 2:
 		if not a[i][0] is Transform3D or not a[i][0].is_finite():return []
 	for k in range(3,17):

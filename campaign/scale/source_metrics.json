@@ -1,0 +1,241 @@
+{
+  "fox": {
+    "source": "source/motion/fox_refined.blend",
+    "size_m": [
+      1.12515,
+      1.99739,
+      1.03394
+    ],
+    "unit_scale": 1.0,
+    "fps": 60.0,
+    "bones": 19,
+    "clips": [
+      "Air",
+      "BraceL",
+      "BraceR",
+      "Burden",
+      "Carry",
+      "Exit",
+      "Haul",
+      "Hold",
+      "Idle",
+      "Land",
+      "Mount",
+      "Passenger",
+      "Place",
+      "Rescue",
+      "Ride",
+      "Run",
+      "Sidecar",
+      "Sprint",
+      "Take",
+      "Together",
+      "Toss",
+      "Tumble",
+      "Walk"
+    ],
+    "boot_m": [
+      0.2611,
+      0.29243,
+      0.39164
+    ],
+    "shoulder_span_m": 0.3499,
+    "arm_to_wrist_m": 0.2956,
+    "knee_m": 0.4178,
+    "pelvis_m": 0.6162,
+    "eye_m": 1.4178,
+    "Idle_m": [
+      1.04963,
+      1.96775,
+      0.99975
+    ],
+    "Ride_m": [
+      1.04963,
+      1.85277,
+      1.13623
+    ],
+    "Sidecar_m": [
+      1.04963,
+      1.89682,
+      1.01174
+    ],
+    "walk": {
+      "rig": "CourierRig",
+      "frames": [
+        1,
+        33
+      ],
+      "fps": 60.0,
+      "contacts": [
+        {
+          "bone": "Sole1",
+          "interval": [
+            4,
+            13
+          ],
+          "max_drift": 6.604577245586388e-06,
+          "worst_frame": 13
+        },
+        {
+          "bone": "Sole-1",
+          "interval": [
+            20,
+            29
+          ],
+          "max_drift": 6.6575013022218405e-06,
+          "worst_frame": 29
+        }
+      ],
+      "loop_flags": [],
+      "review": false
+    }
+  },
+  "cat": {
+    "source": "source/motion/cat_refined.blend",
+    "size_m": [
+      1.23434,
+      1.87206,
+      0.8564
+    ],
+    "unit_scale": 1.0,
+    "fps": 60.0,
+    "bones": 19,
+    "clips": [
+      "Air",
+      "BraceL",
+      "BraceR",
+      "Burden",
+      "Carry",
+      "Exit",
+      "Haul",
+      "Hold",
+      "Idle",
+      "Land",
+      "Mount",
+      "Passenger",
+      "Place",
+      "Rescue",
+      "Ride",
+      "Run",
+      "Sidecar",
+      "Sprint",
+      "Take",
+      "Together",
+      "Toss",
+      "Tumble",
+      "Walk"
+    ],
+    "boot_m": [
+      0.2611,
+      0.29243,
+      0.39164
+    ],
+    "shoulder_span_m": 0.3499,
+    "arm_to_wrist_m": 0.2956,
+    "knee_m": 0.4178,
+    "pelvis_m": 0.6162,
+    "eye_m": 1.4178,
+    "Idle_m": [
+      1.17441,
+      1.84159,
+      0.94728
+    ],
+    "Ride_m": [
+      1.21094,
+      1.72741,
+      1.13517
+    ],
+    "Sidecar_m": [
+      1.21094,
+      1.77145,
+      1.02496
+    ],
+    "walk": {
+      "rig": "CourierRig",
+      "frames": [
+        1,
+        33
+      ],
+      "fps": 60.0,
+      "contacts": [
+        {
+          "bone": "Sole1",
+          "interval": [
+            4,
+            13
+          ],
+          "max_drift": 6.604577245586388e-06,
+          "worst_frame": 13
+        },
+        {
+          "bone": "Sole-1",
+          "interval": [
+            20,
+            29
+          ],
+          "max_drift": 6.6575013022218405e-06,
+          "worst_frame": 29
+        }
+      ],
+      "loop_flags": [],
+      "review": false
+    }
+  },
+  "sidecar": {
+    "source": "source/bike/final.blend",
+    "size_m": [
+      2.15801,
+      1.49117,
+      2.52961
+    ],
+    "unit_scale": 1.0,
+    "fps": 24.0,
+    "bones": 0,
+    "clips": []
+  },
+  "borya": {
+    "source": "source/chapter00/villagers/borya/stage9.blend",
+    "size_m": [
+      1.32889,
+      1.81759,
+      0.90519
+    ],
+    "unit_scale": 1.0,
+    "fps": 30.0,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Talk"
+    ]
+  },
+  "semyonych": {
+    "source": "source/chapter00/villagers/semyonych/stage9.blend",
+    "size_m": [
+      1.0005,
+      1.73,
+      0.93379
+    ],
+    "unit_scale": 1.0,
+    "fps": 30.0,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Talk"
+    ]
+  },
+  "zina": {
+    "source": "source/chapter00/villagers/zina/stage9.blend",
+    "size_m": [
+      0.93165,
+      1.68,
+      0.55571
+    ],
+    "unit_scale": 1.0,
+    "fps": 30.0,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Talk"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "triangles": 43920,
+  "meshes": 8,
+  "materials": 17,
+  "length": 8.6,
+  "width": 2.5,
+  "height": 3.0,
+  "wheel_nodes": [
+    "WheelFL",
+    "WheelFR",
+    "WheelRL",
+    "WheelRR"
+  ]
+}

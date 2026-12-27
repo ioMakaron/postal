@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkm187s32dl2a"
-path="res://.godot/imported/semyonych_atlas.png-1c2a99807810a93489454d96021b779f.ctex"
+path.s3tc="res://.godot/imported/semyonych_atlas.png-1c2a99807810a93489454d96021b779f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3259c78e3ac687bbb859db47062ca10a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/chapter00/semyonych_atlas.png"
-dest_files=["res://.godot/imported/semyonych_atlas.png-1c2a99807810a93489454d96021b779f.ctex"]
+dest_files=["res://.godot/imported/semyonych_atlas.png-1c2a99807810a93489454d96021b779f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

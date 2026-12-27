@@ -5,6 +5,7 @@ const ADDRESS:=["Лесная, 4","Полевая, 7"]
 var boxes:Array[Parcel]=[]
 var people:Array[Courier]
 var money:=0
+var manual_handoff:=false
 var jobs:=[0,0]
 var receipts:Array=[]
 var field:RangeMap
@@ -33,6 +34,7 @@ func accept(i:int,j:int)->void:
 		b.order=j
 		b.position=Vector3(-1.5+k,1.1,1.8-j*1.1)
 func unload(b:Parcel)->void:
+	if manual_handoff:return
 	var j:=b.order
 	if b.place!=-1 or not b.grips.is_empty():return
 	if j<0 or jobs[j]!=1 or b.position.distance_to(field.DEST[j])>3.5:return

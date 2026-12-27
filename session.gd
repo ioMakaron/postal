@@ -47,6 +47,18 @@ var ui:=VBoxContainer.new()
 var ip:=LineEdit.new()
 var hud:=Label.new()
 var note:=""
+var campaign
+const STORY_PATH="user://probation_solo_v1.dat"
+
+func start_story(resume:=false)->void:
+	play("solo")
+	save_path=STORY_PATH
+	campaign=preload("res://campaign/shift.gd").new()
+	add_child(campaign)
+	campaign.setup(self)
+	if resume:load_world()
+	else:campaign.arrive()
+
 func _ready()->void:
 	load_settings()
 	add_child(field)
@@ -223,6 +235,7 @@ func apply_graphics()->void:
 	if active or field.visible:field.apply_graphics_quality(graphics_quality)
 
 func menu(which:String)->void:
+	if campaign and which=="Заказы" and campaign.greet():return
 	if photo_mode and which!="":set_photo_mode(false)
 	card.get_parent().open_page(which)
 
@@ -255,10 +268,16 @@ func capture_photo(directory:="user://photos")->String:
 func state()->Array:
 	return [players[0].state(),players[1].state(),depot.state(),bike.state()]
 func save_world()->void:
+	if campaign:
+		note="Смена сохранена" if campaign.save_game() else "Ошибка записи"
+		return
 	note="Смена сохранена" if Archive.checkpoint(state(),save_path) else "Ошибка записи"
 func load_world()->void:
-	var a:=Archive.read(save_path)
-	if not a:a=Archive.read(save_path+".bak")
+	var a:Array
+	if campaign:
+		a=campaign.load_game()
+	else:a=Archive.read(save_path)
+	if not campaign and not a:a=Archive.read(save_path+".bak")
 	if not a:
 		note="Нет исправного сохранения"
 		return
@@ -360,6 +379,7 @@ func interact(i:int,command:int,target:int)->void:
 
 func _unhandled_input(e:InputEvent)->void:
 	if not active:return
+	if campaign and campaign.dialog.is_open():return
 	if e.is_action_pressed("ui_cancel"):
 		if photo_mode:set_photo_mode(false)
 		else:menu("Пауза" if page=="" else "")
@@ -383,6 +403,9 @@ func _unhandled_input(e:InputEvent)->void:
 		else:camera_distance=clampf(camera_distance+zoom,2.0,12.0)
 	if e is InputEventKey and not e.echo:
 		var key:int=e.physical_keycode
+		if campaign and key==KEY_R and e.pressed and not photo_mode:
+			campaign.handoff()
+			return
 		if not photo_mode:
 			if key in [KEY_E,KEY_F]:
 				use_key(local,key,e.pressed)
@@ -458,6 +481,7 @@ func action(i:int,key:int)->void:
 		var price:int=SHOP_PRICES[item]
 		if not (c.supplies & (1<<item)) and depot.money>=price:
 			depot.money-=price
+			if campaign:campaign.run.balance=depot.money
 			c.supplies|=1<<item
 		return
 	if key>=900 and key<900+depot.boxes.size():
@@ -470,6 +494,9 @@ func action(i:int,key:int)->void:
 		c.fatigue=maxf(0,c.fatigue-[4,0,8,12][key-811])
 		c.stamina=minf(100-c.fatigue,c.stamina+30)
 	if key==KEY_Z and c.position.distance_to(Vector3(-4,0,7))<3:
+		if campaign:
+			campaign.rest()
+			return
 		c.stamina=100
 		c.fatigue=0
 		save_world()
@@ -488,6 +515,7 @@ func action(i:int,key:int)->void:
 		depot.release(i,true)
 	if key==KEY_G:depot.drop(i)
 	if key==KEY_X:c.turn+=PI/2
+	if campaign and key in [KEY_1,KEY_2]:return
 	if key in [KEY_1,KEY_2]:
 		var index:=key-KEY_1
 		var available:bool=depot.jobs[index]==0
@@ -570,6 +598,7 @@ func snapshot(frame:int,offset:int,last:bool,data:PackedByteArray)->void:
 func second_pressed(key:int)->int:
 	return int(page not in ["Блокнот","Пауза"] and Input.is_physical_key_pressed(key))
 func pressed(key:int)->int:
+	if campaign and campaign.dialog.is_open():return 0
 	return int(page=="" and not photo_mode and Input.is_physical_key_pressed(key))
 func _physics_process(dt:float)->void:
 	if not active:
@@ -630,6 +659,7 @@ func _physics_process(dt:float)->void:
 	var target_distance:=3.4 if inventory else (photo_distance if photo_mode else clampf(camera_distance+me.load_kg/65.0+me.moment.y/180.0,2.0,13.4))
 	arm.spring_length=lerpf(arm.spring_length,target_distance,clampf(dt*8.0,0,1))
 	if me.seat==0 and absf(me.move.y)>.01:yaw=lerp_angle(yaw,bike.rotation.y,dt*2)
+	if campaign:campaign.advance(dt)
 	card.get_parent().update_hud(dt)
 	if photo_mode:hud.visible=false
 	if smoke=="lab":
