@@ -15,6 +15,9 @@ func _ready()->void:
 	var surface:=mesh.mesh.surface_get_material(0) as StandardMaterial3D
 	face.shader=load(get_script().resource_path.get_base_dir()+"/face.gdshader")
 	face.set_shader_parameter("atlas",surface.albedo_texture)
+	face.set_shader_parameter("rest_map",preload("res://characters/rest_pixels.gd").rest_map(mesh.mesh))
+	face.set_shader_parameter("coat_pixels",preload("res://characters/textures/coat_pixels.png"))
+	face.set_shader_parameter("stitches",preload("res://characters/textures/stitch_pixels.png"))
 	face.set_shader_parameter("character",character)
 	mesh.material_override=face
 	player=find_children("*","AnimationPlayer",true,false)[0]
@@ -58,6 +61,6 @@ func _process(dt:float)->void:
 		var y:=drive("Pupil"+side+"Y",sin(clock*.87)*.18,dt)
 		face.set_shader_parameter("left_eye" if side=="L" else "right_eye",Vector4(opening,lid,x,y))
 	var syllable:=(.54+.46*sin(elapsed*19.0))*(.7+.3*sin(elapsed*7.0))
-	var jaw:=drive("MouthOpen",(syllable*1.5-.64 if character==2 else syllable) if talking else 0.0,dt,24)
+	var jaw:=drive("MouthOpen",syllable if talking else 0.0,dt,24)
 	var smile:=drive("MouthSmile",.4 if talking else 0.0,dt)
 	face.set_shader_parameter("lips",Vector2(jaw,smile))

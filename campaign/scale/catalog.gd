@@ -27,7 +27,7 @@ static func entries() -> Array[Dictionary]:
 				"interaction": ["Hand1", "Hand-1", "Body"], "compatible": ["sidecar", "parcel"]
 			})
 			row.dependencies = ["res://courier_face.gd", "res://courier_motion.gd",
-				"res://courier_lids.png", "res://courier_features.png", "res://courier_face.gdshader"]
+				"res://courier_lids.png", "res://courier_features.png", "res://courier_face.gdshader", "res://characters/textures/coat_pixels.png", "res://characters/textures/stitch_pixels.png"]
 		elif id == "sidecar":
 			row.merge({
 				"category": "vehicle", "model": "res://steering.glb", "runtime": "res://bike.gd",
@@ -43,7 +43,7 @@ static func entries() -> Array[Dictionary]:
 				"preview": "res://source/chapter00/villagers/%s/perspective.png" % id,
 				"interaction": ["talking"], "compatible": ["fox", "cat"]
 			})
-			row.dependencies = [NPC_DIR + "villager.gd", NPC_DIR + "face.gdshader"]
+			row.dependencies = [NPC_DIR + "villager.gd", NPC_DIR + "face.gdshader", "res://characters/textures/coat_pixels.png", "res://characters/textures/stitch_pixels.png"]
 		result.append(row)
 	for i in ParcelSpec.DATA.size():
 		var spec := ParcelSpec.make(i)

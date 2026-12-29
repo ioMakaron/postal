@@ -37,7 +37,7 @@ func setup(scene):
 		land.tree_collision(t)
 		for offset in [-12,-3,5,12]:
 			for side in [-1,1]:
-				var tree:=Transform3D(Basis(Vector3.UP,float(offset)),Vector3(-7 if side==-1 else 15,0,z+offset))
+				var tree:=Transform3D(Basis(Vector3.UP,float(offset)),Vector3(-9.5 if side==-1 else 15,0,z+offset))
 				pines.append(tree)
 				land.tree_collision(tree)
 		if z!=61 and ResourceLoader.exists("res://campaign/arrival/shelter.gd"):

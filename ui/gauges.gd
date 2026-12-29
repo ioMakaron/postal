@@ -32,8 +32,22 @@ func _draw()->void:
 				draw_line(p+Vector2(17,-17),p+Vector2(58,-63),GOLD,2,true)
 				title(p+Vector2(58,-66),"%s • %d кг"%[box.spec.title,box.mass])
 		return
-	var p:=Vector2(26,size.y-58)
+	draw_instruments(c,b,d,scene.local,d.money)
 	var choice:=scene.options(scene.local) as Focus
+	draw_actions(choice)
+	if scene.duo:
+		var second:=scene.options(1) as Focus
+		if second.primary!=Focus.NONE:
+			var key:="Держать Enter" if second.primary==Focus.LIFT else "Enter"
+			var hint:="Кот    %s   %s"%[key,second.label]
+			if second.secondary in [Focus.PUSH,Focus.PULL,Focus.SHOVE,Focus.TUG]:
+				hint+="     .   Толкнуть     ↓ + .   Тянуть"
+			elif second.secondary!=Focus.NONE:hint+="     .   "+second.extra
+			title(Vector2(24,62),hint,16)
+	if scene.debug_on:title(Vector2(24,88),"%d кадр/с   %.1f м/с   %s"%[Engine.get_frames_per_second(),c.velocity.length(),scene.multiplayer.get_peers()])
+
+func draw_instruments(c:Courier,b:Sidecar,d:Depot,local:int,balance:int)->void:
+	var p:=Vector2(26,size.y-58)
 	if c.seat>=0:
 		if c.seat==0:
 			var center:=size-Vector2(134,101)
@@ -55,7 +69,7 @@ func _draw()->void:
 		if c.held>=0 and d.boxes[c.held].kind>=8:
 			var box:=d.boxes[c.held]
 			var mode:="Вдвоём" if box.grips.size()==2 else ("Нужен напарник" if box.mass>Courier.CAPACITY else "Один")
-			title(Vector2(26,size.y-88),"%s   •   %.0f / %.0f кг"%[mode,box.share(scene.local),box.mass],16)
+			title(Vector2(26,size.y-88),"%s   •   %.0f / %.0f кг"%[mode,box.share(local),box.mass],16)
 		if absf(c.lean)>.22:
 			var center:=Vector2(size.x/2,size.y-510)
 			draw_arc(center,430,1.12,2.02,42,INK,7,true)
@@ -66,20 +80,9 @@ func _draw()->void:
 			if c.flags&Courier.ASSIST:mouse="Авто"
 			title(center+Vector2(-28,400),mouse,23)
 			if absf(c.lean)>.60:
-				var reason:="Перекос груза" if absf(c.moment.x)>8 else ("Скользко" if scene.field.grip(c.position)<.65 else "Крен")
+				var reason:="Перекос груза" if absf(c.moment.x)>8 else ("Скользко" if d.field.grip(c.position)<.65 else "Крен")
 				title(center+Vector2(-63,367),reason,16)
-		title(size-Vector2(247,28),"%.0f кг    /    %s    /    %d ₽"%[c.load_kg,scene.field.surface(c.position),d.money],15)
-	draw_actions(choice)
-	if scene.duo:
-		var second:=scene.options(1) as Focus
-		if second.primary!=Focus.NONE:
-			var key:="Держать Enter" if second.primary==Focus.LIFT else "Enter"
-			var hint:="Кот    %s   %s"%[key,second.label]
-			if second.secondary in [Focus.PUSH,Focus.PULL,Focus.SHOVE,Focus.TUG]:
-				hint+="     .   Толкнуть     ↓ + .   Тянуть"
-			elif second.secondary!=Focus.NONE:hint+="     .   "+second.extra
-			title(Vector2(24,62),hint,16)
-	if scene.debug_on:title(Vector2(24,88),"%d кадр/с   %.1f м/с   %s"%[Engine.get_frames_per_second(),c.velocity.length(),scene.multiplayer.get_peers()])
+		title(size-Vector2(247,28),"%.0f кг    /    %s    /    %d ₽"%[c.load_kg,d.field.surface(c.position),balance],15)
 
 func draw_actions(choice:Focus)->void:
 	var slots:Array[Array]=[]
@@ -97,6 +100,10 @@ func draw_actions(choice:Focus)->void:
 	if choice.primary==Focus.EXIT and choice.target==0:
 		slots.append(["W / S","Тяга"])
 		slots.append(["Ctrl","Тормоз"])
+	var hold:float=scene.lift_time[scene.local]/Focus.LIFT_SECONDS if choice.primary==Focus.LIFT else -1.
+	draw_keys(slots,hold)
+
+func draw_keys(slots:Array[Array],hold:float=-1.)->void:
 	if slots.is_empty():return
 	var font:=get_theme_default_font()
 	var total:=0.0
@@ -114,7 +121,6 @@ func draw_actions(choice:Focus)->void:
 		draw_rect(key_box,GOLD)
 		draw_string(font,pos+Vector2(18,26),slot[0],HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("152331"))
 		draw_string(font,pos+Vector2(20+slot[2],26),slot[1],HORIZONTAL_ALIGNMENT_LEFT,-1,16,LIT)
-		if choice.primary==Focus.LIFT and slot==slots.front():
-			var progress:float=scene.lift_time[scene.local]/Focus.LIFT_SECONDS
-			draw_rect(Rect2(pos+Vector2(0,37),Vector2(slot[3]*progress,3)),GOLD)
+		if hold>=0 and slot==slots.front():
+			draw_rect(Rect2(pos+Vector2(0,37),Vector2(slot[3]*hold,3)),GOLD)
 		pos.x+=slot[3]

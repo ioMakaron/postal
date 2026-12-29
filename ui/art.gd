@@ -8,7 +8,9 @@ var page:=""
 var width:=0.0
 var address:=""
 var product:=0
+var product_label:=""
 var channel:=3
+var contact:="Напарник"
 var phone_charge:=100
 var radio_charge:=100
 
@@ -39,6 +41,10 @@ func patch(key:String,dst:Rect2,src:Rect2)->void:
 	draw_texture_rect_region(picture(key),dst,src)
 
 func panel(r:Rect2)->void:
+	stationery(r)
+	draw_header(r)
+
+func stationery(r:Rect2)->void:
 	draw_rect(r.grow(4),Color("30211888"))
 	draw_rect(r,PAPER)
 	# Reuse the neutral, unprinted margin of the portrait sheet as stationery grain.
@@ -47,12 +53,14 @@ func panel(r:Rect2)->void:
 			var tile:=Vector2(minf(134,r.size.x-x),minf(47,r.size.y-y))
 			patch("02_editor",Rect2(r.position+Vector2(x,y),tile),Rect2(Vector2(83,832),tile))
 	draw_rect(r,Color("fff0dd33"))
-	if page not in ["Квитанции","Управление","Пауза","Ведомость"]:
+	if page not in ["Квитанции","Управление","Пауза","Ведомость","Карта"]:
 		patch("02_editor",Rect2(r.end-Vector2(176,98),Vector2(160,84)),Rect2(390,820,201,104))
 	draw_rect(r.grow(-3),Color("bc8d5f"),false,1)
 	for y in range(94,int(r.size.y)-20,132):
 		draw_circle(r.position+Vector2(13,y),6,Color("56331e"))
 		draw_circle(r.position+Vector2(13,y),4,Color("211d18"))
+
+func draw_header(r:Rect2)->void:
 	patch("02_editor",Rect2(r.position+Vector2(33,23),Vector2(88,30)),Rect2(61,25,139,50))
 	draw_line(r.position+Vector2(139,16),r.position+Vector2(139,62),INK,1)
 	var title:String=TITLES.get(page,page).to_upper()
@@ -87,7 +95,7 @@ func _draw()->void:
 			draw_rect(tag,PAPER)
 			draw_rect(tag,INK,false,1)
 			draw_string(font,tag.position+Vector2(0,tag.size.y*.39),"Со склада",HORIZONTAL_ALIGNMENT_CENTER,tag.size.x,22,INK)
-			draw_string(font,tag.position+Vector2(0,tag.size.y*.73),["Кофе","Энергетик","Батончик","Протеин"][product],HORIZONTAL_ALIGNMENT_CENTER,tag.size.x,24,INK)
+			draw_string(font,tag.position+Vector2(0,tag.size.y*.73),product_label if product_label!="" else ["Кофе","Энергетик","Батончик","Протеин"][product],HORIZONTAL_ALIGNMENT_CENTER,tag.size.x,24,INK)
 			draw_set_transform(Vector2.ZERO)
 		"Блокнот":
 			patch("10_notes",frame,Rect2(0,0,1586,928))
@@ -109,7 +117,7 @@ func _draw()->void:
 			draw_string(font,Vector2(-69,-62),"Заряд   %d%%"%phone_charge,HORIZONTAL_ALIGNMENT_LEFT,-1,21,dark)
 			draw_string(font,Vector2(-69,-22),"Контакты",HORIZONTAL_ALIGNMENT_LEFT,-1,25,dark)
 			draw_rect(Rect2(-76,-7,152,39),dark)
-			draw_string(font,Vector2(-69,20),"Напарник",HORIZONTAL_ALIGNMENT_LEFT,-1,24,lcd)
+			draw_string(font,Vector2(-69,20),contact,HORIZONTAL_ALIGNMENT_LEFT,-1,24,lcd)
 			draw_string(font,Vector2(-69,64),"Почта",HORIZONTAL_ALIGNMENT_LEFT,-1,24,dark)
 			draw_set_transform(Vector2(width+(size.x-width)*.695,h*.486),.14,Vector2((size.x-width)/819,h/748))
 			draw_rect(Rect2(-60,-30,120,60),lcd)

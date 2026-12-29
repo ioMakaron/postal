@@ -60,9 +60,11 @@ func build_splash_pool()->void:
 		emitters.append(emitter)
 
 func capture_depth()->void:
+	if not is_inside_tree():return
 	# Wait for the static collision bodies. One small map is shared by all
 	# fragments, including freely flowing water and the shallow ford.
 	await get_tree().physics_frame
+	if not is_inside_tree():return
 	await get_tree().physics_frame
 	if not is_inside_tree():return
 	depth_image=Image.create_empty(WIDTH,HEIGHT,false,Image.FORMAT_RF)

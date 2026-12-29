@@ -273,7 +273,13 @@ func open_page(which:String)->void:
 	var c:Courier=scene.players[scene.local]
 	match page:
 		"Главная":home()
+		"Долина":
+			action(ui,"День 1",scene.open_day.bind(false))
+			if FileAccess.file_exists("user://valley_day1.cfg"):
+				action(ui,"Продолжить",scene.open_day.bind(true))
+			action(ui,"Свободный осмотр",scene.open_valley)
 		"Новая игра":
+			link("Долина","Долина")
 			link("Один курьер","Личное дело")
 			action(ui,"Вдвоём на одной клавиатуре",scene.play.bind("duo"))
 			action(ui,"Создать сетевую смену",scene.play.bind("host"))
@@ -311,6 +317,7 @@ func home()->void:
 	if FileAccess.file_exists(scene.save_path) or FileAccess.file_exists(scene.save_path+".bak"):
 		items.append(action(ui,"Продолжить",resume_shift))
 	items.append(link("Новая игра","Новая игра"))
+	items.append(link("Долина","Долина"))
 	items.append(link("Присоединиться","Присоединиться"))
 	items.append(link("Настройки","Управление"))
 	items.append(action(ui,"Выйти",get_tree().quit))
@@ -347,12 +354,22 @@ func checkpoint(restore:bool)->void:
 
 func controls()->void:
 	action(ui,"Чувствительность   × %.1f"%(scene.sensitivity/.003),sensitivity_change)
-	line("Графика    /    "+RenderingServer.get_current_rendering_method(),17,true)
+	var method_name:=RenderingServer.get_current_rendering_method()
+	var driver:=RenderingServer.get_current_rendering_driver_name()
+	line("Графика    /    "+driver+"   •   "+method_name,17,true)
 	if not scene.active:
-		var renderer:="Compatibility" if RenderingServer.get_current_rendering_method()=="forward_plus" else "Forward+"
-		action(ui,"Перезапуск    •    "+renderer,scene.switch_renderer)
+		var render_row:=row()
+		var selector:=OptionButton.new()
+		render_row.add_child(selector)
+		selector.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		for option in scene.renderer_options():
+			selector.add_item(option[0])
+			if method_name==option[1] and driver==option[2]:
+				selector.select(selector.item_count-1)
+		action(render_row,"Перезапустить",func():scene.switch_renderer(selector.selected))
 	action(ui,"Качество    •    "+["Низкое","Среднее","Высокое","Максимальное"][scene.graphics_quality],graphics_change)
 	action(ui,"Масштаб рендера    •    %d %%"%roundi(scene.render_scale*100),scale_change)
+	action(ui,"Пиксельный фильтр    •    "+scene.PixelFilter.LABELS[scene.filter_index],filter_change)
 	action(ui,"Поле зрения    •    %d°"%scene.gameplay_fov,fov_change)
 	action(ui,"Помощь с балансом    •    "+("Вкл" if scene.balance_assist else "Выкл"),toggle_balance)
 	line("Движение",19,true)
@@ -387,6 +404,12 @@ func sensitivity_change()->void:
 func graphics_change()->void:
 	scene.graphics_quality=(scene.graphics_quality+1)%4
 	scene.apply_graphics()
+	scene.save_settings()
+	open_page(page)
+
+func filter_change()->void:
+	scene.filter_index=(scene.filter_index+1)%scene.PixelFilter.LABELS.size()
+	scene.pixel_filter.configure(scene.filter_index if scene.active else 0)
 	scene.save_settings()
 	open_page(page)
 

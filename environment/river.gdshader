@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 
-uniform sampler2D sky_map : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D sky_map : source_color, filter_nearest_mipmap, repeat_enable;
 uniform sampler2D depth_map : filter_linear, repeat_disable;
 uniform bool depth_ready = false;
 uniform vec4 ripple_sources[12]; // world x/z, age, strength
@@ -23,10 +23,12 @@ void vertex() {
 vec3 panorama(vec3 dir) {
 	float theta = atan(dir.x, dir.z);
 	vec2 uv = vec2(theta / (2.0 * PI) + 0.5 + 38.0 / 360.0, acos(clamp(dir.y,-1.0,1.0)) / PI);
-	return textureLod(sky_map, uv, 1.5).rgb;
+	vec2 pixels = vec2(256.0,128.0);
+	return textureLod(sky_map, (floor(uv*pixels)+0.5)/pixels, 2.0).rgb;
 }
 void fragment() {
-	vec2 p = world_pos.xz;
+	// The ford is seen at foot level. Keep 16 texels/m for narrow wake rings.
+	vec2 p = (floor(world_pos.xz*16.0)+0.5)/16.0;
 	vec2 flow = p - vec2(TIME * flow_speed * 0.32, 0.0);
 	float broad = noise2(flow * vec2(0.35, 1.13));
 	float fine = noise2(flow * vec2(2.1, 6.7) + broad * 1.8);
@@ -44,12 +46,13 @@ void fragment() {
 			float fade = 1.0 - smoothstep(0.46, 1.85, ripple.z);
 			float crest = (1.0 - smoothstep(0.035,0.17,abs(band))) * fade * ripple.w;
 			disturbance += normalize(delta + vec2(0.0001)) * sin(band * 27.0) * crest * 0.18;
-			float line = (1.0 - smoothstep(0.018,0.065,abs(band))) * fade;
-			moving_foam = max(moving_foam,line * ripple.w * smoothstep(0.2,0.65,fine) * 0.42);
+			float line = (1.0 - smoothstep(0.032,0.094,abs(band))) * fade;
+			moving_foam = max(moving_foam,line * ripple.w * mix(0.32,1.0,step(0.36,fine)));
 		}
 	}
 	vec3 n = normalize(vec3((fine - 0.5) * 0.09 + cross_wave * 0.027 + disturbance.x, 1.0, wave * 0.045 + (broad - 0.5) * 0.09 + disturbance.y));
-	vec3 view_ray = normalize(CAMERA_POSITION_WORLD - world_pos);
+	n = normalize(round(n*64.0)/64.0);
+	vec3 view_ray = normalize(CAMERA_POSITION_WORLD - vec3(p.x,world_pos.y,p.y));
 	float fresnel = 0.028 + 0.72 * pow(1.0 - max(dot(view_ray, n), 0.0), 5.0);
 	vec3 reflected_sky = min(panorama(reflect(-view_ray,n)),vec3(0.9));
 	float shoreline = abs(p.y + 20.0) + (noise2(vec2(p.x*0.49,p.y)) - 0.5) * 0.35;
@@ -61,11 +64,15 @@ void fragment() {
 	float foam_strip = (1.0-smoothstep(0.28,0.68,depth))*smoothstep(0.02,0.10,depth);
 	float shore_foam = smoothstep(0.62,0.85,fine)*foam_strip*smoothstep(0.28,0.70,broad);
 	float foam = clamp(shore_foam*0.50 + moving_foam,0.0,0.80);
+	foam = round(foam*8.0)/8.0;
+	shallow = round(shallow*6.0)/6.0;
 	vec3 depth_color = mix(vec3(0.020,0.045,0.050),vec3(0.085,0.107,0.080),shallow);
-	ALBEDO = mix(depth_color + (fine - 0.5) * 0.023,vec3(0.48,0.52,0.47),foam*.72);
+	ALBEDO = mix(depth_color + (round(fine*5.0)*0.2 - 0.5) * 0.023,vec3(0.48,0.52,0.47),foam*.72);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n,0.0)).xyz);
 	ROUGHNESS = mix(0.24, 0.42,foam);
 	METALLIC = 0.0;
 	SPECULAR = 0.53;
-	EMISSION = reflected_sky * fresnel * 0.075;
+	float glint = step(0.9,0.65*wave+0.35*cross_wave)*step(0.32,fine);
+	EMISSION = reflected_sky * (round(fresnel*32.0)/32.0 * 0.075 + glint*0.16)
+		+ vec3(0.17,0.21,0.19) * (round(moving_foam*8.0)/8.0);
 }

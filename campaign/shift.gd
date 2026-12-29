@@ -8,6 +8,12 @@ var run := Ledger.new()
 var sites := preload("res://campaign/sites.gd").new()
 var dialog := preload("res://campaign/dialogue/panel.gd").new()
 var scene
+const Arrival = preload("res://campaign/arrival/arrival.gd")
+var arrival
+var road := preload("res://campaign/road.gd").new()
+var clean_record := true
+var visits := {}
+var visitors := {}
 var weather
 var camera_rig
 var hour := 8.0
@@ -23,6 +29,8 @@ func setup(world):
 	world.depot.manual_handoff=true
 	add_child(sites)
 	sites.setup(world)
+	Arrival.install_shelter(world)
+	road.setup(world)
 	add_child(dialog)
 	dialog.chosen.connect(_answer)
 	world.panel.add_child(clock)
@@ -40,6 +48,8 @@ func setup(world):
 	prepare()
 
 func prepare():
+	road.schedule(run.day)
+	road.tracked=false
 	var depot:Depot=scene.depot
 	scene.selected=-1
 	depot.receipts.clear()
@@ -71,8 +81,19 @@ func prepare():
 		b.previous=Vector3.ZERO
 		b.order=i
 	sites.refresh(run.orders)
+	for npc in visitors.values():npc.queue_free()
+	visitors.clear()
+	var stops={"Мастерская":sites.PLACES["Мастерская"],"Магазин":sites.PLACES["Магазин"],
+		"Река":Vector3(14,0,-12),"Улица":Vector3(-3,0,15)}
+	for place in stops:
+		if Lines.visit(run.day,place).is_empty() and not (place=="Улица" and run.day==2):continue
+		var key:String={"Мастерская":"borya","Река":"semyonych","Магазин":"zina","Улица":"semyonych"}[place]
+		visitors[place]=sites.actor(key,stops[place]+Vector3(0,0,-1.45))
 
 func arrive():
+	arrival=Arrival.new()
+	add_child(arrival)
+	arrival.setup(scene)
 	say(Lines.arrival())
 
 func say(lines:Array,done:=Callable(),actor=null):
@@ -107,7 +128,7 @@ func greet()->bool:
 	if greeted or not at_post():return false
 	greeted=true
 	scene.menu("")
-	say(Lines.morning(run.day),scene.menu.bind("Заказы"),sites.hostess)
+	say(Lines.morning(run.day,clean_record),scene.menu.bind("Заказы"),sites.hostess)
 	return true
 
 func orders_page(p):
@@ -144,10 +165,10 @@ func accept(i:int):
 
 func handoff()->bool:
 	var c:Courier=scene.players[0]
-	if run.closed or c.seat>=0 or c.down>0 or dialog.is_open():return false
+	if c.seat>=0 or c.down>0 or dialog.is_open():return false
 	for i in run.orders.size():
 		var o:Dictionary=run.orders[i]
-		if run.status(o.id)!="accepted" or c.position.distance_to(sites.positions[i])>3.6:continue
+		if run.closed or run.status(o.id)!="accepted" or c.position.distance_to(sites.positions[i])>3.6:continue
 		var b:Parcel=scene.depot.boxes[i]
 		if c.held!=i and (o.personal or b.place!=0):
 			scene.note="Возьмите в руки: "+o.title
@@ -157,8 +178,9 @@ func handoff()->bool:
 		if c.held==i:scene.depot.release(0)
 		b.locate(-2)
 		scene.depot.receipts.append("%s   •   %s   %d%%   +%d ₽   /   принято"%[o.address,o.title,roundi(quality*100),amount])
-		say(Lines.recipient(run.day,o.address,quality),Callable(),sites.actors[i])
+		say(Lines.recipient(run.day,o.address,quality,o.perishable and hour>=12),Callable(),sites.actors[i])
 		return true
+	if visit_nearby():return false
 	scene.note="Сверьте адрес и номер на карте. Груз возьмите из коляски."
 	return false
 
@@ -182,6 +204,7 @@ func settle():
 	var good:=true
 	for o in run.orders:
 		if run.status(o.id)!="available" and run.condition(o.id)<.999:good=false
+	clean_record=clean_record and good
 	run.settle()
 	scene.depot.money=run.balance
 	scene.save_world()
@@ -209,6 +232,7 @@ func rest():
 	if not run.next_day():return
 	c.fatigue=0
 	c.stamina=100
+	visits.clear()
 	hour=7
 	greeted=false
 	prepare()
@@ -216,10 +240,14 @@ func rest():
 
 func advance(dt:float):
 	hour+=dt*HOURS_PER_SECOND
-	if weather:weather.advance(dt,run.day,fmod(hour,24.0))
+	road.step(scene,hour)
+	if weather:
+		weather.event_day=run.day if hour<24 else -1
+		weather.event_start=road.silence_start
+		weather.advance(dt,run.day,fmod(hour,24.0))
 	if camera_rig:camera_rig.advance(dt)
 	clock.visible=scene.page=="" and not scene.photo_mode and not dialog.is_open()
-	var hint:="O  Заказы    K  Карта    R  Вручить"
+	var hint:="O  Заказы    K  Карта    R  Вручить / говорить"
 	if run.closed:hint="E  Отдых у дома за почтой"
 	elif not greeted:hint="E  Поговорить на почте"
 	clock.text="День %d    %02d:%02d     %s"%[run.day,int(hour)%24,int(hour*60)%60,hint]
@@ -231,7 +259,8 @@ func advance(dt:float):
 
 func save_game()->bool:
 	var data:Array=scene.state()
-	data.append({"run":run.snapshot(),"hour":hour,"greeted":greeted,"cat":scene.is_cat})
+	data.append({"run":run.snapshot(),"hour":hour,"greeted":greeted,"cat":scene.is_cat,
+		"seed":road.layout_seed,"clean":clean_record,"visits":visits.duplicate()})
 	return Archive.checkpoint(data,scene.save_path,true)
 
 func load_game()->Array:
@@ -242,6 +271,11 @@ func load_game()->Array:
 		if not meta.get("run") is Dictionary or not meta.get("hour") is float or not is_finite(meta.hour):continue
 		var restored:=Ledger.new()
 		if not restored.restore(meta.run) or restored.balance!=a[2][0]:continue
+		if is_instance_valid(arrival):arrival.queue_free()
+		road.layout_seed=meta.get("seed",1)
+		road.scheduled_day=0
+		clean_record=meta.get("clean",true)
+		visits=meta.get("visits",{})
 		run=restored
 		hour=meta.hour
 		greeted=meta.greeted
@@ -254,3 +288,20 @@ func load_game()->Array:
 		prepare()
 		return a
 	return []
+
+func visit_nearby()->bool:
+	var p:Vector3=scene.players[0].position
+	for key in visitors:
+		var npc:Node3D=visitors[key]
+		if p.distance_to(npc.position)>3.6:continue
+		var place:String=key
+		if place=="Улица" and run.day==2 and hour>=21:place="Сияние"
+		if place=="Улица" and run.day==5 and hour>=21:place="Возвращение"
+		if place=="Магазин" and run.day==3 and hour<17:continue
+		if visits.has(place):continue
+		var lines:=Lines.visit(run.day,place)
+		if lines.is_empty():continue
+		visits[place]=true
+		say(lines,Callable(),npc)
+		return true
+	return false

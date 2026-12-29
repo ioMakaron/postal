@@ -7,6 +7,9 @@ var settings_path:="user://graphics_settings.cfg"
 var sensitivity:=.003
 var graphics_quality:=1
 var render_scale:=1.0
+const PixelFilter=preload("res://campaign/valley/pixel_filter.gd")
+var filter_index:=0
+var pixel_filter=PixelFilter.new()
 var gameplay_fov:=68.0
 var camera_distance:=5.0
 var shoulder:=1.0
@@ -89,6 +92,7 @@ func _ready()->void:
 	multiplayer.peer_disconnected.connect(left)
 	multiplayer.server_disconnected.connect(stop)
 	multiplayer.connection_failed.connect(stop)
+	add_child(pixel_filter)
 	add_child(panel)
 	card=Paper.setup(panel,ui,hud)
 	pivot.rotation.y=PI-.40
@@ -151,6 +155,7 @@ func left(id:int)->void:
 		enable_guest(false)
 func stop()->void:
 	active=false
+	pixel_filter.hide()
 	multiplayer.multiplayer_peer=OfflineMultiplayerPeer.new()
 	guest=0
 	local=0
@@ -201,6 +206,7 @@ func play(mode:String)->void:
 func load_settings()->void:
 	var settings:=ConfigFile.new()
 	if settings.load(settings_path)!=OK:return
+	filter_index=PixelFilter.read_index(settings)
 	balance_assist=settings.get_value("gameplay","balance_assist",false)==true
 	var quality:Variant=settings.get_value("graphics","quality",1)
 	var scale:Variant=settings.get_value("graphics","scale",1.0)
@@ -216,20 +222,33 @@ func save_settings()->void:
 	settings.set_value("gameplay","balance_assist",balance_assist)
 	settings.set_value("graphics","quality",graphics_quality)
 	settings.set_value("graphics","scale",render_scale)
+	settings.set_value("graphics","pixel_filter",filter_index)
 	settings.set_value("camera","fov",gameplay_fov)
 	settings.set_value("camera","sensitivity",sensitivity)
 	if settings.save(settings_path)!=OK:note="Ошибка сохранения настроек"
 
-func switch_renderer()->void:
+func renderer_options()->Array:
+	var options:=[
+		["Vulkan Mobile","mobile","vulkan"],
+		["Vulkan Forward+","forward_plus","vulkan"],
+		["OpenGL Compatibility","gl_compatibility","opengl3"]]
+	if OS.get_name()=="Windows":
+		options.append(["DirectX 12 Mobile","mobile","d3d12"])
+		options.append(["DirectX 12 Forward+","forward_plus","d3d12"])
+	return options
+
+func switch_renderer(index:int)->void:
 	if active:return
-	var current:=RenderingServer.get_current_rendering_method()
-	var target:="gl_compatibility" if current=="forward_plus" else "forward_plus"
-	var args:=PackedStringArray(["--rendering-method",target])
+	var options:=renderer_options()
+	if index<0 or index>=options.size():return
+	var target:Array=options[index]
+	var args:=PackedStringArray(["--rendering-method",target[1],"--rendering-driver",target[2]])
 	if OS.has_feature("editor"):args.append_array(["--path",ProjectSettings.globalize_path("res://")])
 	OS.set_restart_on_exit(true,args)
 	get_tree().quit()
 
 func apply_graphics()->void:
+	pixel_filter.configure(filter_index if active or field.visible else 0)
 	get_viewport().scaling_3d_scale=render_scale
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X,Viewport.MSAA_4X][graphics_quality]
 	if active or field.visible:field.apply_graphics_quality(graphics_quality)
@@ -600,9 +619,28 @@ func second_pressed(key:int)->int:
 func pressed(key:int)->int:
 	if campaign and campaign.dialog.is_open():return 0
 	return int(page=="" and not photo_mode and Input.is_physical_key_pressed(key))
+func open_day(resume:bool)->void:
+	if active or page!="Долина":return
+	var tree:=get_tree()
+	tree.set_meta("day1_resume",resume)
+	var err:=tree.change_scene_to_file("res://campaign/valley/day1/DayOne.tscn")
+	if err!=OK:
+		tree.remove_meta("day1_resume")
+		hud.text="Не удалось открыть первый день. "+error_string(err)
+		hud.show()
+
+func open_valley()->void:
+	if active or page not in ["Главная","Долина"]:return
+	var err:=get_tree().change_scene_to_file("res://campaign/valley/Valley.tscn")
+	if err!=OK:
+		hud.text="Не удалось открыть Долину. "+error_string(err)
+		hud.show()
+
 func _physics_process(dt:float)->void:
 	if not active:
-		if page=="Главная":players[0].animate(dt)
+		if page=="Главная":
+			players[0].animate(dt)
+			if Input.is_action_just_pressed("ui_left"):open_valley()
 		return
 	if page=="Пауза" and multiplayer.multiplayer_peer is OfflineMultiplayerPeer:return
 	tick+=1

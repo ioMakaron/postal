@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://campaign/valley/autumn_sky.gdshader" id="1"]
+
+[ext_resource type="ImageTexture3D" path="res://campaign/valley/cumulus.res" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/cumulus = ExtResource("2")

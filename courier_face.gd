@@ -3,8 +3,6 @@ extends RefCounted
 # Eye opens 0..1.25, Lid closes 0..1, pupil X/Y goes right/up -1..1.
 # MouthOpen 0..1, MouthSmile -1 (frown) to 1 (grin).
 const FACE_SHADER=preload("res://courier_face.gdshader")
-const PROFILE=preload("res://courier_lids.png")
-const FEATURES=preload("res://courier_features.png")
 var material:=ShaderMaterial.new()
 var controls:={"EyeL":1.0,"EyeR":1.0,"LidL":0.0,"LidR":0.0,
 	"PupilLX":0.0,"PupilLY":0.0,"PupilRX":0.0,"PupilRY":0.0,
@@ -20,11 +18,13 @@ func setup(model:Node3D)->void:
 	assert(meshes.size()==1)
 	var face:MeshInstance3D=meshes[0]
 	material.shader=FACE_SHADER
-	material.set_shader_parameter("lids",PROFILE)
-	material.set_shader_parameter("features",FEATURES)
-	material.set_shader_parameter("cat",model.name=="Cat")
-	for pair in [["uniform_albedo","uniform_albedo"],["uniform_normal","uniform_normal"],["uniform_arm","uniform_arm"],["leather_albedo","leather_albedo"],["leather_normal","leather_normal"],["leather_arm","leather_arm"]]:
-		material.set_shader_parameter(pair[0],load("res://characters/textures/"+pair[1]+".jpg"))
+	var cat:=model.name=="Cat"
+	material.set_shader_parameter("cat",cat)
+	material.set_shader_parameter("rest_map",preload("res://characters/rest_pixels.gd").rest_map(face.mesh))
+	material.set_shader_parameter("uniform_sheet",preload("res://characters/textures/fox_uniform.png"))
+	material.set_shader_parameter("fox_eyes",preload("res://characters/textures/fox_eyes.png"))
+	material.set_shader_parameter("fox_ink",preload("res://characters/textures/cat_ink.png") if cat else preload("res://characters/textures/fox_ink.png"))
+	material.set_shader_parameter("muzzle",preload("res://characters/textures/cat_muzzle.png") if cat else preload("res://characters/textures/fox_muzzle.png"))
 	face.material_override=material
 	if model.name=="Cat":
 		clock=.38
